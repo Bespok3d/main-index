@@ -1,0 +1,47 @@
+{
+  "name": "pushraker",
+  "title": "pushraker",
+  "version": "0.4.2",
+  "description": "Push and email notifications for your print jobs: started, first layer, progress, paused, upcoming pause, complete, cancelled, errors, filament and calibrations, with a camera picture or the model preview. Sent through ntfy, Pushover, Gotify, Telegram, Discord, a webhook or email.\n\nEvery notification's title and text are editable templates, and you can write your own notifications that fire when a condition you set is true, or from G-code. Set it up on its own settings page (Notifications, under the printer's links).\n\nThe print-end and cancel pictures are taken before the printer parks: pushraker's macros run at the start of PRINT_END and CANCEL_PRINT, without changing the printer's own macros.",
+  "tagline": "Notifications for your print jobs, with pictures, fully customizable.",
+  "category": "printing",
+  "channel": "experiment",
+  "publisher": "3e3d7df8a2ee788b8d9852e853d5b82b0a3e48fa",
+  "printer_specific": false,
+  "published_at": "",
+  "updated_at": "",
+  "author": "noon92",
+  "attributions": "# Attributions - pushraker\n\n**Plugin author:** noon92\n\npushraker itself, and the Python packages it needs that the printer does not already have, ship inside this package, unmodified from PyPI: Apprise (BSD-2-Clause), Jinja2 and MarkupSafe (BSD-3-Clause), requests (Apache-2.0), Pillow (MIT-CMU) and their dependencies. Each carries its licence in its own `.dist-info` folder.\n",
+  "license_url": "https://github.com/noon92/pushraker/blob/main/LICENSE",
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ]
+  },
+  "provides": [],
+  "conflicts": [],
+  "min_daemon_version": "0.14.0",
+  "homepage": "https://github.com/noon92/pushraker",
+  "macros": [
+    {
+      "name": "_PRINT_END_NTFY",
+      "description": "Run at the start of PRINT_END: lifts the toolhead and reports print complete, so the snapshot shows the part."
+    },
+    {
+      "name": "_CANCEL_PRINT_NTFY",
+      "description": "Run at the start of CANCEL_PRINT: lifts the toolhead and reports the cancel, so the snapshot shows the part."
+    }
+  ],
+  "sw_version": "pushraker 0.4.2",
+  "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.2/pushraker-bespok3d-0.4.2-CHANGELOG.md",
+  "endpoints": [
+    {
+      "label": "Notifications",
+      "path": "/server/pushraker/page"
+    }
+  ],
+  "require": [],
+  "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.2/pushraker-bespok3d-0.4.2-README.md",
+  "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.2/pushraker-bespok3d-0.4.2-signed.b3",
+  "fingerprint": "e6688bc60d5fb741d9e10aafc07a23f45592e599a78634dae1b1ea4e42301db4"
+}
