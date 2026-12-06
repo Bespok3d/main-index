@@ -1,0 +1,31 @@
+{
+  "name": "layer-intervalometer-usb",
+  "title": "Layer Intervalometer: camera on USB",
+  "version": "0.2.0",
+  "description": "Lets Layer Intervalometer take its pictures with a camera plugged into the printer by the camera's own USB cable, with no box.\n\nPlug the camera into the printer and switch it on. This package finds it through gphoto2, which knows a very long list of cameras, and presses its shutter whenever Layer Intervalometer asks: to Layer Intervalometer it is one more box, with the output \"usb\". The pictures stay on the camera's card. A box plugged in still comes first. It only opens a camera that gphoto2 lists on a USB port, never a serial device, and it never changes the camera's settings except to keep the pictures on the card.",
+  "tagline": "Pictures from a camera on the printer's USB, with no box.",
+  "category": "camera",
+  "channel": "testing",
+  "publisher": "ebea5883b6b78915f54ce04155d4a458dd7e71ba",
+  "printer_specific": false,
+  "published_at": "",
+  "updated_at": "",
+  "author": "Mauker",
+  "attributions": "# Attributions - layer-intervalometer-usb\n\n**Plugin author:** Mauker\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| python-gphoto2 | Jim Easterbrook | LGPL-3.0-or-later | yes | yes, as a wheel |\n| libgphoto2 (inside that wheel) | the gphoto team | LGPL-2.1-or-later | yes | yes, inside the wheel |\n\ngphoto2 is declared in `requirements.txt` and ships as a wheel built for the printer's architecture, installed unmodified into a virtual environment belonging to this package alone. It is a separate work under its own licence, aggregated with this package's code rather than relicensed by it.\n",
+  "license_url": "https://github.com/Mauker1/Layer_Intervalometer/blob/main/LICENSE",
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ]
+  },
+  "provides": [],
+  "conflicts": [],
+  "min_daemon_version": "0.14.0",
+  "config": [],
+  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929903",
+  "require": [],
+  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929908",
+  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929907",
+  "fingerprint": "e08fb85c93fcbdfb645d94899072804d6874a37b0b8fc245896e09ad37955d4c",
+  "release_kind": "live"
+}
