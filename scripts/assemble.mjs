@@ -114,12 +114,15 @@ export function assemble(atoms, lists = [], publisher = 'PLACEHOLDER', knownProv
   const pluginAtoms = sorted.filter((atom) => !isCollectionAtom(atom))
   const collectionAtoms = sorted.filter(isCollectionAtom)
   const providers = providerByService([...providersInAtoms(pluginAtoms), ...knownProviders])
+  // Each entry keeps the publisher its atom declares: the key that signed THAT package (b3-builder
+  // writes it). The list key only proves the org curated the list; stamping it on every entry made
+  // each accepted third-party plugin read as the org's own.
   const atomPlugins = pluginAtoms.map((atom) => {
     const { require: _require, ...entry } = atom
-    return { ...entry, deps: resolveDeps(atom.name, requiredServiceNames(atom), providers), publisher }
+    return { ...entry, deps: resolveDeps(atom.name, requiredServiceNames(atom), providers) }
   })
   const plugins = withPublishedDependencies(atomPlugins, publishedDependencies)
-  const collections = collectionAtoms.map((atom) => ({ ...toCollectionEntry(atom), publisher }))
+  const collections = collectionAtoms.map((atom) => toCollectionEntry(atom))
   const updated = [...plugins, ...collections].reduce((latest, entry) => (entry.updated_at > latest ? entry.updated_at : latest), '')
   const sortedLists = [...lists]
     .sort((earlier, later) => earlier.name.localeCompare(later.name))
