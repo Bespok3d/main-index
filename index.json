@@ -1316,6 +1316,34 @@
       "deps": []
     },
     {
+      "name": "u1-audio",
+      "title": "U1 Audio",
+      "version": "0.3.2",
+      "description": "USB Audio Class chimes for print start, completion, pause and errors, with Radio Browser search, countries and favorites.",
+      "tagline": "Print chimes and internet radio over USB Audio.",
+      "category": "system",
+      "channel": "stable",
+      "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+      "printer_specific": true,
+      "published_at": "",
+      "updated_at": "",
+      "author": "AlphaStudioDE",
+      "requires": {
+        "capabilities": [
+          "snapmaker-u1"
+        ]
+      },
+      "provides": [],
+      "conflicts": [],
+      "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.3.2/README.md",
+      "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v0.3.2/u1-audio-0.3.2-signed.b3",
+      "fingerprint": "231db91a4666c5242ade3303e66c814f40f2c3acc586a9ffc9a02b6e2be1a308",
+      "release_kind": "live",
+      "homepage": "https://github.com/AlphaStudioDE/U1-Audio",
+      "license_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.3.2/LICENSE",
+      "deps": []
+    },
+    {
       "name": "u1-base-filament-detect",
       "title": "U1 Base: filament detect",
       "version": "0.1.1",
