@@ -1,0 +1,28 @@
+{
+  "name": "u1-audio",
+  "title": "U1 Audio",
+  "version": "0.3.2",
+  "description": "USB Audio Class chimes for print start, completion, pause and errors, with Radio Browser search, countries and favorites.",
+  "tagline": "Print chimes and internet radio over USB Audio.",
+  "category": "system",
+  "channel": "stable",
+  "publisher": "84a6f3d59b1fbc697fa031fd82d4f380f1f8a753",
+  "printer_specific": true,
+  "published_at": "",
+  "updated_at": "",
+  "author": "AlphaStudioDE",
+  "requires": {
+    "capabilities": [
+      "snapmaker-u1"
+    ]
+  },
+  "provides": [],
+  "conflicts": [],
+  "require": [],
+  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.3.2/README.md",
+  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v0.3.2/u1-audio-0.3.2-signed.b3",
+  "fingerprint": "231db91a4666c5242ade3303e66c814f40f2c3acc586a9ffc9a02b6e2be1a308",
+  "release_kind": "live",
+  "homepage": "https://github.com/AlphaStudioDE/U1-Audio",
+  "license_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.3.2/LICENSE"
+}
