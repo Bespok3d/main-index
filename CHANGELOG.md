@@ -9,6 +9,14 @@ This file starts with the index as it stood for app alpha 33. Anything before th
 
 ## Unreleased
 
+### Print Scheduler is listed by its atom on dev too
+
+Print Scheduler stopped publishing a sub-list at 0.6.2: its releases carry an atom instead, and
+`main` already lists it that way. `dev` still pointed at the old sub-list address, which answers 404
+since the latest release has no `index.json`, so every candidate pull request against `dev` failed
+its assembly check. `dev` now carries the same atom as `main`, and the old list ref and the test that
+pinned it are gone.
+
 ### A Staging plugin can carry a build number
 
 A Staging atom's version may now end in `-pre.N` (for example `1.2.3-pre.4`) as well as `-pre`.
