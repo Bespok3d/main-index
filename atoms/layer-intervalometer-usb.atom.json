@@ -1,7 +1,7 @@
 {
   "name": "layer-intervalometer-usb",
   "title": "Layer Intervalometer: camera on USB",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Lets Layer Intervalometer take its pictures with a camera plugged into the printer by the camera's own USB cable, with no box.\n\nPlug the camera into the printer and switch it on. This package finds it through gphoto2, which knows a very long list of cameras, and presses its shutter whenever Layer Intervalometer asks: to Layer Intervalometer it is one more box, with the output \"usb\". The pictures stay on the camera's card. A box plugged in still comes first. It only opens a camera that gphoto2 lists on a USB port, never a serial device, and it never changes the camera's settings except to keep the pictures on the card.",
   "tagline": "Pictures from a camera on the printer's USB, with no box.",
   "category": "camera",
@@ -22,10 +22,10 @@
   "conflicts": [],
   "min_daemon_version": "0.14.0",
   "config": [],
-  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929903",
+  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/855149932",
   "require": [],
-  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929908",
-  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929907",
-  "fingerprint": "e08fb85c93fcbdfb645d94899072804d6874a37b0b8fc245896e09ad37955d4c",
+  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/855149931",
+  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/855149934",
+  "fingerprint": "d888270c2da6f0cfdf905b7bcafba73bf8a70476b77b53c4e7ecb2034f3ede8b",
   "release_kind": "live"
 }
