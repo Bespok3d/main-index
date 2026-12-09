@@ -201,8 +201,8 @@
     {
       "name": "layer-intervalometer",
       "title": "Layer Intervalometer",
-      "version": "0.2.1",
-      "description": "An intervalometer whose interval is one layer, or a few seconds: the printer presses your own camera's shutter during the print, so the timelapse comes from a real camera rather than the built-in one.\n\nSwitch Take pictures on in the plugin's settings, plug the box into the printer, and every print gets a picture at each new layer, every few layers, or every few seconds, as you choose, or as many as a video of the length you choose needs, the empty bed at layer 0 included, and one more when the print is over, however it ended. It starts switched off. A free-running timer, started and stopped from the page, takes a picture every so often whether a print is running or not, for timelapses of anything at the bench. A minimum gap keeps two pictures from coming too close for your camera. The page shows what the box is, how the print is going, and for each recent print the shots asked for, sent and missed, with the reason, kept across restarts. With the companion package layer-intervalometer-park and one line in the slicer, it can also move the head out of the way for each picture. With the companion package layer-intervalometer-usb, a camera plugged into the printer by its own USB cable takes the pictures, with no box. It reads the print's progress and sends no G-code, except, when parked pictures are on, the values of its own park macro; it changes nothing else on the printer.",
+      "version": "0.3.2",
+      "description": "An intervalometer whose interval is one layer, or a few seconds: the printer presses your own camera's shutter during the print, so the timelapse comes from a real camera rather than the built-in one.\n\nSwitch Take pictures on in the plugin's settings, plug the box into the printer, and every print gets a picture at each new layer, every few layers, or every few seconds, as you choose, or as many as a video of the length you choose needs, the empty bed at layer 0 included, and one more when the print is over, however it ended. It starts switched off. A free-running timer, started and stopped from the page, takes a picture every so often whether a print is running or not, for timelapses of anything at the bench. A minimum gap keeps two pictures from coming too close for your camera. The page shows what the box is, how the print is going, and for each recent print the shots asked for, sent and missed, with the reason, kept across restarts. With the companion package layer-intervalometer-park and one line in the slicer, it can also move the head out of the way for each picture, and on a Snapmaker U1 for every frame of the printer's own timelapse too. With the companion package layer-intervalometer-usb, a camera plugged into the printer by its own USB cable takes the pictures, with no box. It reads the print's progress and sends no G-code, except, when parked pictures are on, the values of its own park macro; it changes nothing else on the printer.",
       "tagline": "One photo per layer, on your own camera.",
       "category": "camera",
       "channel": "testing",
@@ -222,24 +222,24 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "config": [],
-      "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/849715566",
+      "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854124721",
       "endpoints": [
         {
           "label": "Layer intervalometer",
           "path": "/layer-intervalometer/"
         }
       ],
-      "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/849715561",
-      "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/849715563",
-      "fingerprint": "8c2e7b78bb1d7c025b2c85106c7acf2a0e3b0fee728b2f20b13e0b93c33225da",
+      "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854124718",
+      "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854124722",
+      "fingerprint": "0d8471b2f11e08df42052c98fc621e4bebf49f71138fa6feb4bce152aac8a8bb",
       "release_kind": "live",
       "deps": []
     },
     {
       "name": "layer-intervalometer-park",
       "title": "Layer Intervalometer: park the head",
-      "version": "0.2.0",
-      "description": "The Klipper macro that moves the head out of the camera's way for each picture of Layer Intervalometer.\n\nAdd LI_PARK_SHOT LAYER={layer_num} to your slicer's Timelapse G-code once. From then on the macro does nothing at all unless Layer Intervalometer asks: when a picture is due it lifts the head a little, moves it to the spot set on the plugin's page, waits for the picture, and puts the head back where it was. It never retracts (the slicer already has) and never changes the print otherwise. It lives apart from the plugin so that the plugin can be updated without restarting Klipper; installing this one restarts Klipper once.",
+      "version": "0.3.2",
+      "description": "The Klipper macro that moves the head out of the camera's way for each picture of Layer Intervalometer.\n\nAdd LI_PARK_SHOT LAYER={layer_num} to your slicer's Timelapse G-code once. From then on the macro parks nothing unless Layer Intervalometer asks: when a picture is due it lifts the head a little, moves it to the spot set on the plugin's page, waits for the picture, and puts the head back where it was. On a Snapmaker U1 it also takes the frames of the printer's own timelapse, in place as the stock profile does, or parked at every layer while Layer Intervalometer's parked pictures are on; take TIMELAPSE_TAKE_FRAME out of the slicer's Before layer change G-code. It never retracts (the slicer already has) and never changes the print otherwise. It lives apart from the plugin so that the plugin can be updated without restarting Klipper; installing this one restarts Klipper once.",
       "tagline": "Moves the head out of the frame for each picture.",
       "category": "camera",
       "channel": "testing",
@@ -259,10 +259,10 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "config": [],
-      "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929106",
-      "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929104",
-      "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929103",
-      "fingerprint": "9825141415fbd374062699e82934d7972ff88faeb0bf3ad79fe96471aa6a5ec1",
+      "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854124700",
+      "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854124699",
+      "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854124698",
+      "fingerprint": "82c787ad8ed029e1d4ef31c7be5560616ddb11d47e92b701042600317aeddb97",
       "release_kind": "live",
       "deps": []
     },
