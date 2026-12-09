@@ -1,8 +1,8 @@
 {
   "name": "layer-intervalometer-park",
   "title": "Layer Intervalometer: park the head",
-  "version": "0.2.0",
-  "description": "The Klipper macro that moves the head out of the camera's way for each picture of Layer Intervalometer.\n\nAdd LI_PARK_SHOT LAYER={layer_num} to your slicer's Timelapse G-code once. From then on the macro does nothing at all unless Layer Intervalometer asks: when a picture is due it lifts the head a little, moves it to the spot set on the plugin's page, waits for the picture, and puts the head back where it was. It never retracts (the slicer already has) and never changes the print otherwise. It lives apart from the plugin so that the plugin can be updated without restarting Klipper; installing this one restarts Klipper once.",
+  "version": "0.3.3",
+  "description": "The Klipper macro that moves the head out of the camera's way for each picture of Layer Intervalometer.\n\nAdd LI_PARK_SHOT LAYER={layer_num} to your slicer's Timelapse G-code once. From then on the macro parks nothing unless Layer Intervalometer asks: when a picture is due it lifts the head a little, moves it to the spot set on the plugin's page, waits for the picture, and puts the head back where it was. On a Snapmaker U1 it also takes the frames of the printer's own timelapse, in place as the stock profile does, or parked at every layer while Layer Intervalometer's parked pictures are on; take TIMELAPSE_TAKE_FRAME out of the slicer's Before layer change G-code. It never retracts (the slicer already has) and never changes the print otherwise. It lives apart from the plugin so that the plugin can be updated without restarting Klipper; installing this one restarts Klipper once.",
   "tagline": "Moves the head out of the frame for each picture.",
   "category": "camera",
   "channel": "testing",
@@ -22,10 +22,10 @@
   "conflicts": [],
   "min_daemon_version": "0.14.0",
   "config": [],
-  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929106",
+  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854984903",
   "require": [],
-  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929104",
-  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/842929103",
-  "fingerprint": "9825141415fbd374062699e82934d7972ff88faeb0bf3ad79fe96471aa6a5ec1",
+  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854984899",
+  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/854984908",
+  "fingerprint": "3b43914dc05c999310d54a9111dc4ec709ba1f5a12971562fa464b4940eb5772",
   "release_kind": "live"
 }
