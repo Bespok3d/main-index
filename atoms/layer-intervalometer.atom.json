@@ -1,7 +1,7 @@
 {
   "name": "layer-intervalometer",
   "title": "Layer Intervalometer",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "description": "An intervalometer whose interval is one layer, or a few seconds: the printer presses your own camera's shutter during the print, so the timelapse comes from a real camera rather than the built-in one.\n\nSwitch Take pictures on in the plugin's settings, plug the box into the printer, and every print gets a picture at each new layer, every few layers, or every few seconds, as you choose, or as many as a video of the length you choose needs, the empty bed at layer 0 included, and one more when the print is over, however it ended. It starts switched off. A free-running timer, started and stopped from the page, takes a picture every so often whether a print is running or not, for timelapses of anything at the bench. A minimum gap keeps two pictures from coming too close for your camera. The page shows what the box is, how the print is going, and for each recent print the shots asked for, sent and missed, with the reason, kept across restarts. With the companion package layer-intervalometer-park and one line in the slicer, it can also move the head out of the way for each picture, and on a Snapmaker U1 for every frame of the printer's own timelapse too. With the companion package layer-intervalometer-usb, a camera plugged into the printer by its own USB cable takes the pictures, with no box. It reads the print's progress and sends no G-code, except, when parked pictures are on, the values of its own park macro; it changes nothing else on the printer.",
   "tagline": "One photo per layer, on your own camera.",
   "category": "camera",
@@ -22,7 +22,7 @@
   "conflicts": [],
   "min_daemon_version": "0.14.0",
   "config": [],
-  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866015365",
+  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866738506",
   "endpoints": [
     {
       "label": "Layer intervalometer",
@@ -30,8 +30,8 @@
     }
   ],
   "require": [],
-  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866015350",
-  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866015366",
-  "fingerprint": "c1411d899663fc166ddaa31fa7c634a503f819c7d77a38b43d05f1c3446e5efb",
+  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866738505",
+  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866738504",
+  "fingerprint": "dddcb7c1a0ed4bf7df12a73cce2b681762078b792710bb7ed376da9922c41781",
   "release_kind": "live"
 }
