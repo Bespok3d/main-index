@@ -1,7 +1,7 @@
 {
   "name": "pushraker",
   "title": "pushraker",
-  "version": "0.4.4.1",
+  "version": "0.4.5",
   "description": "Push and email notifications for your print jobs: started, first layer, progress, paused, upcoming pause, complete, cancelled, errors, filament and calibrations, with a camera picture or the model preview. Sent through ntfy, Pushover, Gotify, Telegram, Discord, a webhook or email.\n\nEvery notification's title and text are editable templates, and you can write your own notifications that fire when a condition you set is true, or from G-code. Set it up on its own settings page (Notifications, under the printer's links).\n\nThe print-end and cancel pictures are taken before the printer parks: pushraker's macros run at the start of PRINT_END and CANCEL_PRINT, without changing the printer's own macros.",
   "tagline": "Notifications for your print jobs, with pictures, fully customizable.",
   "category": "printing",
@@ -32,8 +32,8 @@
       "description": "Run at the start of CANCEL_PRINT: lifts the toolhead and reports the cancel, so the snapshot shows the part."
     }
   ],
-  "sw_version": "pushraker 0.4.4.1",
-  "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.4.1/pushraker-bespok3d-0.4.4.1-CHANGELOG.md",
+  "sw_version": "pushraker 0.4.5",
+  "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.5/pushraker-bespok3d-0.4.5-CHANGELOG.md",
   "endpoints": [
     {
       "label": "Notifications",
@@ -41,7 +41,7 @@
     }
   ],
   "require": [],
-  "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.4.1/pushraker-bespok3d-0.4.4.1-README.md",
-  "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.4.1/pushraker-bespok3d-0.4.4.1-signed.b3",
-  "fingerprint": "5a6444efbc55879820ce818fc6b2e3abc48c5a8695560c0b0ce4415bd8d51005"
+  "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.5/pushraker-bespok3d-0.4.5-README.md",
+  "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.5/pushraker-bespok3d-0.4.5-signed.b3",
+  "fingerprint": "a30e82ed383ab780f9b90374b980a49a1482c88224a56f0db65e6a004d0d0508"
 }
