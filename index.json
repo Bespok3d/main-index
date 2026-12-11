@@ -201,7 +201,7 @@
     {
       "name": "layer-intervalometer",
       "title": "Layer Intervalometer",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "description": "An intervalometer whose interval is one layer, or a few seconds: the printer presses your own camera's shutter during the print, so the timelapse comes from a real camera rather than the built-in one.\n\nSwitch Take pictures on in the plugin's settings, plug the box into the printer, and every print gets a picture at each new layer, every few layers, or every few seconds, as you choose, or as many as a video of the length you choose needs, the empty bed at layer 0 included, and one more when the print is over, however it ended. It starts switched off. A free-running timer, started and stopped from the page, takes a picture every so often whether a print is running or not, for timelapses of anything at the bench. A minimum gap keeps two pictures from coming too close for your camera. The page shows what the box is, how the print is going, and for each recent print the shots asked for, sent and missed, with the reason, kept across restarts. With the companion package layer-intervalometer-park and one line in the slicer, it can also move the head out of the way for each picture, and on a Snapmaker U1 for every frame of the printer's own timelapse too. With the companion package layer-intervalometer-usb, a camera plugged into the printer by its own USB cable takes the pictures, with no box. It reads the print's progress and sends no G-code, except, when parked pictures are on, the values of its own park macro; it changes nothing else on the printer.",
       "tagline": "One photo per layer, on your own camera.",
       "category": "camera",
@@ -222,16 +222,16 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "config": [],
-      "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/861710443",
+      "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866015365",
       "endpoints": [
         {
           "label": "Layer intervalometer",
           "path": "/layer-intervalometer/"
         }
       ],
-      "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/861710441",
-      "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/861710446",
-      "fingerprint": "8e59560ec08dde199258b07825202979ada5c7de97d34844d7399511c069b09c",
+      "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866015350",
+      "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866015366",
+      "fingerprint": "c1411d899663fc166ddaa31fa7c634a503f819c7d77a38b43d05f1c3446e5efb",
       "release_kind": "live",
       "deps": []
     },
@@ -663,7 +663,7 @@
     {
       "name": "pushraker",
       "title": "pushraker",
-      "version": "0.4.4.1",
+      "version": "0.4.5",
       "description": "Push and email notifications for your print jobs: started, first layer, progress, paused, upcoming pause, complete, cancelled, errors, filament and calibrations, with a camera picture or the model preview. Sent through ntfy, Pushover, Gotify, Telegram, Discord, a webhook or email.\n\nEvery notification's title and text are editable templates, and you can write your own notifications that fire when a condition you set is true, or from G-code. Set it up on its own settings page (Notifications, under the printer's links).\n\nThe print-end and cancel pictures are taken before the printer parks: pushraker's macros run at the start of PRINT_END and CANCEL_PRINT, without changing the printer's own macros.",
       "tagline": "Notifications for your print jobs, with pictures, fully customizable.",
       "category": "printing",
@@ -694,17 +694,17 @@
           "description": "Run at the start of CANCEL_PRINT: lifts the toolhead and reports the cancel, so the snapshot shows the part."
         }
       ],
-      "sw_version": "pushraker 0.4.4.1",
-      "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.4.1/pushraker-bespok3d-0.4.4.1-CHANGELOG.md",
+      "sw_version": "pushraker 0.4.5",
+      "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.5/pushraker-bespok3d-0.4.5-CHANGELOG.md",
       "endpoints": [
         {
           "label": "Notifications",
           "path": "/server/pushraker/page"
         }
       ],
-      "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.4.1/pushraker-bespok3d-0.4.4.1-README.md",
-      "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.4.1/pushraker-bespok3d-0.4.4.1-signed.b3",
-      "fingerprint": "5a6444efbc55879820ce818fc6b2e3abc48c5a8695560c0b0ce4415bd8d51005",
+      "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.5/pushraker-bespok3d-0.4.5-README.md",
+      "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.5/pushraker-bespok3d-0.4.5-signed.b3",
+      "fingerprint": "a30e82ed383ab780f9b90374b980a49a1482c88224a56f0db65e6a004d0d0508",
       "deps": []
     },
     {
