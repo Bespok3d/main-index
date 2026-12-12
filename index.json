@@ -1669,6 +1669,7 @@
       "changelog_url": "materials-tracker-plus/doc/CHANGELOG.md"
     }
   ],
+  "adapters": [],
   "lists": [
     {
       "name": "Material Tags",
@@ -1747,5 +1748,6 @@
       "author": "bespoked",
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
-  ]
+  ],
+  "expires": "2027-01-11T13:48:17.862Z"
 }
