@@ -4,6 +4,8 @@
   "description": "The Bespok3d org's published plugin index and the scripts that assemble, sign and verify it.",
   "license": "AGPL-3.0-or-later",
   "dependencies": {
-    "@bespok3d/builder": "0.1.1"
+    "@bespok3d/builder": "0.1.1",
+    "adm-zip": "0.6.1",
+    "openpgp": "6.3.3"
   }
 }

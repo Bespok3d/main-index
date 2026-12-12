@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { importBuilderCore } from './assemble.mjs'
-import { verificationFiles, verifyPublishedIndex } from './verify-index.mjs'
+import { indexExpiryProblem, verificationFiles, verifyPublishedIndex } from './verify-index.mjs'
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const repoDir = dirname(scriptDir)
@@ -44,4 +44,16 @@ test('both branches verify the same index.json contract', () => {
   assert.throws(() => verificationFiles(['--unknown']), /usage/)
   const checks = readFile(new URL('../.github/workflows/checks.yml', import.meta.url), 'utf8')
   return checks.then((source) => assert.match(source, /run: node scripts\/verify-index\.mjs\s/))
+})
+
+// The app refuses an index past its `expires`, so publishing one is publishing a dead store.
+test('an index past its expiry is reported, one still inside it is not', () => {
+  const now = new Date('2026-12-10T08:00:00.000Z')
+  assert.equal(indexExpiryProblem({ expires: '2027-01-09T08:00:00.000Z' }, now), null)
+  assert.match(indexExpiryProblem({ expires: '2026-12-10T08:00:00.000Z' }, now), /expired/)
+  assert.match(indexExpiryProblem({ expires: 'next month' }, now), /not a date/)
+})
+
+test('an index signed before expiry existed stays readable', () => {
+  assert.equal(indexExpiryProblem({}, new Date()), null)
 })

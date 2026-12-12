@@ -87,11 +87,17 @@ function isCollectionAtom(atom) {
   return atom.kind === 'collection'
 }
 
+function isAdapterAtom(atom) {
+  return atom.kind === 'adapter'
+}
+
 // A collection atom carries `kind` only so the assembler can route it; strip it from the published
 // entry (a collection's type is the collections[] array it sits in). Collections are
 // install-orchestration metadata (a members[] list), never resolved to a .b3; trust is stamped at
 // load time from the source ref, exactly like plugins, not declared here.
-function toCollectionEntry(atom) {
+// An adapter atom sheds its `kind` the same way and lands in adapters[], the section an app before
+// 0.7.8 never reads, so an adapter can never be offered to it as a plugin.
+function withoutKind(atom) {
   const { kind: _kind, ...entry } = atom
   return entry
 }
@@ -108,20 +114,32 @@ function toCollectionEntry(atom) {
 export function assemble(atoms, lists = [], publisher = 'PLACEHOLDER', knownProviders = [], publishedDependencies = []) {
   const sorted = [...atoms].sort((earlier, later) => earlier.name.localeCompare(later.name))
   if (new Set(sorted.map((atom) => atom.name)).size !== sorted.length) throw new Error('duplicate atom name in index')
-  const pluginAtoms = sorted.filter((atom) => !isCollectionAtom(atom))
+  const pluginAtoms = sorted.filter((atom) => !isCollectionAtom(atom) && !isAdapterAtom(atom))
   const collectionAtoms = sorted.filter(isCollectionAtom)
+  const adapterAtoms = sorted.filter(isAdapterAtom)
   const providers = providerByService([...providersInAtoms(pluginAtoms), ...knownProviders])
   const atomPlugins = pluginAtoms.map((atom) => {
     const { require: _require, ...entry } = atom
     return { ...entry, deps: resolveDeps(atom.name, requiredServiceNames(atom), providers), publisher }
   })
   const plugins = withPublishedDependencies(atomPlugins, publishedDependencies)
-  const collections = collectionAtoms.map((atom) => ({ ...toCollectionEntry(atom), publisher }))
-  const updated = [...plugins, ...collections].reduce((latest, entry) => (entry.updated_at > latest ? entry.updated_at : latest), '')
+  const collections = collectionAtoms.map((atom) => ({ ...withoutKind(atom), publisher }))
+  const adapters = adapterAtoms.map((atom) => ({ ...withoutKind(atom), publisher }))
+  const updated = [...plugins, ...collections, ...adapters].reduce((latest, entry) => (entry.updated_at > latest ? entry.updated_at : latest), '')
   const sortedLists = [...lists]
     .sort((earlier, later) => earlier.name.localeCompare(later.name))
     .map((ref) => stampListRef(ref, publisher))
-  return { schema_version: 1, name: 'Bespok3d Official', publisher, author: LIST_AUTHOR, updated, plugins, collections, lists: sortedLists }
+  return { schema_version: 1, name: 'Bespok3d Official', publisher, author: LIST_AUTHOR, updated, plugins, collections, adapters, lists: sortedLists }
+}
+
+// How long a signed index stays good. The app refuses an index past its `expires` like a bad
+// signature, so an old signed copy cannot be served back to it forever to hide a pulled package. The
+// weekly re-sign workflow keeps a live index well inside this window.
+export const INDEX_LIFETIME_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export function withExpiry(index, signedAt) {
+  return { ...index, expires: new Date(signedAt.getTime() + INDEX_LIFETIME_DAYS * DAY_MS).toISOString() }
 }
 
 // An atom can depend on a package in a referenced sub-list. Keep the exact released package entry
@@ -187,8 +205,8 @@ async function readJsonDir(dir, suffix) {
   return Promise.all(names.map((name) => readFile(join(dir, name), 'utf8').then(JSON.parse)))
 }
 
-export async function assembleSignedIndex(repoDir, atoms, lists, publisher, knownProviders, signingKey, builder, publishedDependencies = []) {
-  const index = assemble(atoms, lists, publisher, knownProviders, publishedDependencies)
+export async function assembleSignedIndex(repoDir, atoms, lists, publisher, knownProviders, signingKey, builder, publishedDependencies = [], signedAt = new Date()) {
+  const index = withExpiry(assemble(atoms, lists, publisher, knownProviders, publishedDependencies), signedAt)
   await writeSignedIndex(repoDir, `${JSON.stringify(index, null, 2)}\n`, signingKey, builder)
   return index
 }

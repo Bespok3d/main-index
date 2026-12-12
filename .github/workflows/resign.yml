@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: resign-index
+
+# The signed index.json carries an `expires` date, so an old signed copy cannot be replayed forever to
+# hide a fix. A quiet week with no atom changes would otherwise let the live index run out, so this
+# re-assembles and re-signs both branches on a schedule, well inside the index lifetime.
+#
+# A schedule only fires on the default branch, so the matrix names both branches the apps read:
+# Live reads main, Staging reads dev.
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  resign:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main, dev]
+    concurrency:
+      group: resign-${{ matrix.branch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
+          path: main-index
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: Install the builder from npm
+        working-directory: main-index
+        run: npm install
+      - name: Commit the re-signed index.json
+        working-directory: main-index
+        env:
+          REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
+          INDEX_BRANCH: ${{ matrix.branch }}
+        run: |
+          git config user.name "bespok3d-bot"
+          git config user.email "bot@bespok3d.local"
+          for attempt in 1 2 3 4 5; do
+            node scripts/assemble.mjs
+            # The same real check as assembly: the signature must verify over the exact bytes about to
+            # be committed, and the new expiry must lie in the future.
+            node scripts/verify-index.mjs
+            git add -f index.json index.json.sig
+            if git diff --cached --quiet; then
+              echo "index unchanged; nothing to commit"
+              break
+            fi
+            git commit -m "re-sign index.json"
+            git push origin "HEAD:${INDEX_BRANCH}" && { echo "pushed index.json (attempt ${attempt})"; break; }
+            [ "$attempt" = 5 ] && { echo "index.json push failed after ${attempt} attempts"; exit 1; }
+            echo "index.json push rejected; resyncing to remote ${INDEX_BRANCH} (attempt ${attempt})"
+            git fetch origin "$INDEX_BRANCH"
+            git reset --hard "origin/$INDEX_BRANCH"
+          done

@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-import { assemble } from './assemble.mjs'
+import { INDEX_LIFETIME_DAYS, assemble, withExpiry } from './assemble.mjs'
 
 const COLLECTION_ATOM = {
   kind: 'collection',
@@ -56,7 +56,33 @@ test('assemble keeps stamping list trust and always emits a collections[] slot',
 test('assemble stamps the org author on the store envelope', () => {
   const index = assemble([PLUGIN_ATOM], [], 'AABBCCDD')
   assert.equal(index.author, 'bespoked')
-  assert.deepEqual(Object.keys(index), ['schema_version', 'name', 'publisher', 'author', 'updated', 'plugins', 'collections', 'lists'])
+  assert.deepEqual(Object.keys(index), ['schema_version', 'name', 'publisher', 'author', 'updated', 'plugins', 'collections', 'adapters', 'lists'])
+})
+
+// Adapters sit in their own top-level section: a 0.7.7 app reads only plugins, collections and lists,
+// so an adapter anywhere else in reach of that app would be offered to it as a plugin.
+test('assemble always emits an adapters[] slot of its own', () => {
+  assert.deepEqual(assemble([PLUGIN_ATOM], []).adapters, [])
+})
+
+test('assemble routes an adapter atom into adapters[], never plugins[], stamped and without its kind', () => {
+  const adapterAtom = { kind: 'adapter', name: 'snapmaker-u1', version: '0.1.0', updated_at: '2026-12-10', sdk_version: 1, download_url: 'snapmaker-u1-0.1.0.b3', publisher: 'PLACEHOLDER' }
+  const index = assemble([PLUGIN_ATOM, adapterAtom], [], 'AABBCCDD')
+  assert.deepEqual(index.plugins.map((entry) => entry.name), ['spoolman'])
+  assert.deepEqual(index.adapters, [{ name: 'snapmaker-u1', version: '0.1.0', updated_at: '2026-12-10', sdk_version: 1, download_url: 'snapmaker-u1-0.1.0.b3', publisher: 'AABBCCDD' }])
+  assert.equal(index.updated, '2026-12-10')
+})
+
+test('assemble carries an entry\'s app floor onto the published entry', () => {
+  const index = assemble([{ ...PLUGIN_ATOM, min_app_version: '0.7.8' }, { ...COLLECTION_ATOM, min_app_version: '0.7.8' }], [])
+  assert.equal(index.plugins[0].min_app_version, '0.7.8')
+  assert.equal(index.collections[0].min_app_version, '0.7.8')
+})
+
+test('a signed index expires thirty days after it was signed', () => {
+  const index = withExpiry(assemble([PLUGIN_ATOM], []), new Date('2026-12-10T08:00:00.000Z'))
+  assert.equal(INDEX_LIFETIME_DAYS, 30)
+  assert.equal(index.expires, '2027-01-09T08:00:00.000Z')
 })
 
 test('assemble stamps org author and the signer publisher onto an org-owned list ref', () => {
