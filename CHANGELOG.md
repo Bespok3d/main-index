@@ -9,6 +9,11 @@ This file starts with the index as it stood for app alpha 33. Anything before th
 
 ## Unreleased
 
+### The index repository points to the Discord
+
+The README, the contributing guide and the issue page now link to the Bespok3d Discord, where
+Botspok3d answers questions about the docs.
+
 ### Print Scheduler is listed by its atom on dev too
 
 Print Scheduler stopped publishing a sub-list at 0.6.2: its releases carry an atom instead, and
