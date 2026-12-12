@@ -64,11 +64,11 @@ test('assemble always emits an adapters[] slot of its own', () => {
   assert.deepEqual(assemble([PLUGIN_ATOM], []).adapters, [])
 })
 
-test('assemble routes an adapter atom into adapters[], never plugins[], stamped and without its kind', () => {
-  const adapterAtom = { kind: 'adapter', name: 'snapmaker-u1', version: '0.1.0', updated_at: '2026-12-10', sdk_version: 1, download_url: 'snapmaker-u1-0.1.0.b3', publisher: 'PLACEHOLDER' }
+test('assemble routes an adapter atom into adapters[], never plugins[], with its own publisher and without its kind', () => {
+  const adapterAtom = { kind: 'adapter', name: 'snapmaker-u1', version: '0.1.0', updated_at: '2026-12-10', sdk_version: 1, download_url: 'snapmaker-u1-0.1.0.b3', publisher: 'EE55' }
   const index = assemble([PLUGIN_ATOM, adapterAtom], [], 'AABBCCDD')
   assert.deepEqual(index.plugins.map((entry) => entry.name), ['spoolman'])
-  assert.deepEqual(index.adapters, [{ name: 'snapmaker-u1', version: '0.1.0', updated_at: '2026-12-10', sdk_version: 1, download_url: 'snapmaker-u1-0.1.0.b3', publisher: 'AABBCCDD' }])
+  assert.deepEqual(index.adapters, [{ name: 'snapmaker-u1', version: '0.1.0', updated_at: '2026-12-10', sdk_version: 1, download_url: 'snapmaker-u1-0.1.0.b3', publisher: 'EE55' }])
   assert.equal(index.updated, '2026-12-10')
 })
 
@@ -109,10 +109,16 @@ test('assemble leaves a third-party list ref without an org author or publisher,
   assert.equal(pinned.lists[0].publisher, 'EE55')
 })
 
-test('assemble overrides each plugin and collection publisher with the derived signer identity', () => {
-  const index = assemble([PLUGIN_ATOM, COLLECTION_ATOM], [], 'AABBCCDD')
-  assert.equal(index.plugins[0].publisher, 'AABBCCDD')
-  assert.equal(index.collections[0].publisher, 'AABBCCDD')
+// Shipped live in 0.7.7: assembly stamped the org fingerprint on every entry, so pushraker, u1-audio
+// and the Mauker plugins all read as the org's own project plugins.
+test('assemble keeps the publisher each plugin and collection atom declares, not the list signer', () => {
+  const thirdPartyFingerprint = '3e3d7df8a2ee788b8d9852e853d5b82b0a3e48fa'
+  const thirdPartyPlugin = { ...PLUGIN_ATOM, name: 'pushraker', publisher: thirdPartyFingerprint }
+  const thirdPartyCollection = { ...COLLECTION_ATOM, publisher: thirdPartyFingerprint }
+  const index = assemble([thirdPartyPlugin, thirdPartyCollection], [], 'AABBCCDD')
+  assert.equal(index.plugins[0].publisher, thirdPartyFingerprint)
+  assert.equal(index.collections[0].publisher, thirdPartyFingerprint)
+  assert.equal(index.publisher, 'AABBCCDD')
 })
 
 // The defect this pair pins shipped live on 2026-08-30: rfid-ntag requires three doors the u1-base

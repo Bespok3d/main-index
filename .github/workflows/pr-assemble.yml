@@ -3,7 +3,7 @@
 name: prospective-tier-assembly
 on:
   pull_request:
-    branches: [dev]
+    branches: [dev, main]
     paths:
       - atoms/**
       - lists/**
@@ -24,9 +24,9 @@ jobs:
       - name: Install the builder from npm
         working-directory: main-index
         run: npm install
-      - name: Validate the prospective dev index assembly without publication credentials
+      - name: Validate the prospective index assembly without publication credentials
         working-directory: main-index
         run: |
-          node scripts/assemble.mjs
+          env -u REGISTRY_SIGNING_KEY node scripts/assemble.mjs
           test -s index.json
           node --test scripts/release-kind.test.mjs

@@ -38,8 +38,33 @@ A Live plugin CI commits its atom to `main`. A draft or prerelease opens an atom
 after merge the same `assemble-index` workflow signs `dev/index.json`. Live reads `main/index.json`;
 Staging also reads `dev/index.json` as a separate source. Neither index filters by release kind.
 
-Adding/updating a plugin = a change to one `atoms/<name>.atom.json`. Atom sub-categorization may be
+Adding/updating a plugin = a change to one `atoms/<name>.atom.json` (the org's plugin CIs register
+theirs directly; contributors submit theirs from a fork by pull request). Atom sub-categorization may be
 introduced later; for now they live flat under `atoms/`.
+
+## Atom registration
+
+The [publisher guide](https://github.com/Bespok3d/b3-builder/blob/main/doc/publishing-a-plugin.md)
+has separate full paths for a root plugin and a repository of plugin directories, including signed
+package inspection and the development-build key publication step. Check the public file on GitHub.
+
+The [register-atoms Action](.github/actions/register-atoms/action.yml) registers the `selected-ids`
+from the finalized `*.atom.json` files in `atoms-dir` (default `dist`). `release-kind` picks the
+branch on both paths: `live` targets `main`, `prerelease` and `draft` target `dev`.
+`submission: direct` is the default maintainer path and requires `token` with upstream write access:
+a Live release pushes to `main` with a rebase retry, a candidate opens a PR to `dev`.
+`submission: pull-request` requires only `contributor-token`, owned by the publisher; do not pass the
+maintainer `token`. The Action creates or reuses that account's fork, validates the prospective index
+assembly, pushes a unique branch there, and opens a PR against the `Bespok3d/main-index` branch its
+release kind picks. The branch is
+`atom-submission/<source-owner>-<source-repo>-<run-id>-<run-attempt>` and its commit is signed off.
+The PR title is `Submit atoms from <source-owner>/<source-repo>`; its body names that source and
+states that prospective assembly passed. An unchanged atom set produces no PR.
+
+An atom PR changes only `atoms/*.atom.json`. It never includes a package, a generated `index.json`,
+or a signature. The PR check assembles a temporary unsigned index to catch unresolved services;
+the signed index is published only after an accepted atom reaches upstream `main` or `dev`. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the DCO and review contract.
 
 `index.json` is published with a detached signature (`index.json.sig`) made by the org registry key,
 whose public half is committed at `keys/bespok3d-list.pub.asc` and pinned in the app. The app checks

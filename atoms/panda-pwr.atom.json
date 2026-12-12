@@ -1,0 +1,78 @@
+{
+  "name": "panda-pwr",
+  "title": "Panda PWR",
+  "version": "0.1.0",
+  "description": "Brings the BIQU Panda PWR smart power controller into your printer's web interface.\n\nIts page shows your Panda PWR's live readings: voltage, current, power, the energy used, and whether the printer's power and the USB ports are on. Its USB ports show as switches in Fluidd and Mainsail, locked while a print runs, so a light or a small accessory can follow the printer. The readings are kept for as many days as you choose, one row a minute, shown on its page as charts for the last hour, 6 hours, 24 hours or 7 days, and can be fetched as JSON or scraped by Prometheus, for Grafana and similar tools. It works with the Panda PWR V2, with a V1 on BIQU's own firmware, and with a V1 on the DragonPWR community firmware, and finds out by itself which one you have. Enter the Panda PWR's IP address in this plugin's settings.\n\nSwitching the printer off safely after a print comes in a later version.\n\nIt never cuts the power to a running printer. The Panda PWR feeds the printer's own computer, so the plugin has no switch for the printer's power, and the only way it will ever switch the printer off is after a clean shutdown, and only if you turn that on.",
+  "tagline": "Your Panda PWR's live readings and USB switches, in your printer's web interface.",
+  "category": "system",
+  "channel": "testing",
+  "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+  "printer_specific": false,
+  "published_at": "",
+  "updated_at": "",
+  "author": "bespoked",
+  "attributions": "# Attributions - panda-pwr\n\n**Plugin author:** the Bespok3d contributors\n\nNo third-party code ships in this package.\n\nPanda PWR is a product of BIQU / BIGTREETECH, who supplied the hardware this plugin was developed on. For the V1 the plugin follows the HTTP interface BIQU documents (https://github.com/bigtreetech/PandaPWR/blob/master/pwr_api.md); for the V2, the interface its own web page uses, as observed on the device.\n",
+  "license_url": "https://github.com/Bespok3d/panda-pwr/blob/main/LICENSE",
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ]
+  },
+  "provides": [],
+  "conflicts": [],
+  "min_daemon_version": "0.14.0",
+  "config": [
+    {
+      "key": "PANDA_PWR_HOST",
+      "label": "Panda PWR address",
+      "type": "text",
+      "placeholder": "192.0.2.10",
+      "hint": "The Panda PWR's IP address on your network, for example 192.0.2.10. Find it in your router or on the Panda PWR's own page, and reserve it in your router so it does not change. A name ending in .local usually does not work: many printers cannot look those up. Add a port only if you changed it.",
+      "required": true,
+      "userEditable": true,
+      "scope": "printer"
+    },
+    {
+      "key": "DRAGONPWR_CONTROL_TOKEN",
+      "label": "DragonPWR control token",
+      "type": "text",
+      "default": "web",
+      "hint": "Only for a Panda PWR V1 on the DragonPWR firmware. Keep web if no control token is set on the DragonPWR; otherwise enter that token. Do not leave it empty. Stored in plain text; use only a trusted printer and network.",
+      "required": false,
+      "userEditable": true,
+      "scope": "printer"
+    },
+    {
+      "key": "HISTORY_DAYS",
+      "label": "Days of history",
+      "type": "number",
+      "placeholder": "7",
+      "default": 7,
+      "hint": "How many days of readings to keep, one row a minute, for the plugin's history and its JSON at /panda-pwr/history. 0 keeps none. The history stays on the printer if you uninstall the plugin.",
+      "required": false,
+      "userEditable": true,
+      "scope": "printer"
+    },
+    {
+      "key": "V2_HIGH_SECURITY_LOGIN",
+      "label": "Log in with High Security on (experiment)",
+      "type": "toggle",
+      "default": false,
+      "hint": "For a Panda PWR V2 with High Security on in its own Settings. When on, the plugin's page asks for the Panda PWR's password once, tries it, and keeps a key made from it on the printer, never the password itself. Off: the plugin reads the V2 only with High Security off.",
+      "required": false,
+      "userEditable": true,
+      "scope": "printer"
+    }
+  ],
+  "changelog_url": "https://github.com/Bespok3d/panda-pwr/releases/download/plugin-panda-pwr-v0.1.0/panda-pwr-0.1.0-CHANGELOG.md",
+  "endpoints": [
+    {
+      "label": "Panda PWR",
+      "path": "/panda-pwr/"
+    }
+  ],
+  "require": [],
+  "doc_url": "https://github.com/Bespok3d/panda-pwr/releases/download/plugin-panda-pwr-v0.1.0/panda-pwr-0.1.0-README.md",
+  "download_url": "https://github.com/Bespok3d/panda-pwr/releases/download/plugin-panda-pwr-v0.1.0/panda-pwr-0.1.0.b3",
+  "fingerprint": "47b41c62115f02efd45fcf09627a146ac021b76cbeaa669f5f2782d5443d73e8"
+}

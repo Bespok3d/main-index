@@ -118,13 +118,16 @@ export function assemble(atoms, lists = [], publisher = 'PLACEHOLDER', knownProv
   const collectionAtoms = sorted.filter(isCollectionAtom)
   const adapterAtoms = sorted.filter(isAdapterAtom)
   const providers = providerByService([...providersInAtoms(pluginAtoms), ...knownProviders])
+  // Each entry keeps the publisher its atom declares: the key that signed THAT package (b3-builder
+  // writes it). The list key only proves the org curated the list; stamping it on every entry made
+  // each accepted third-party plugin read as the org's own.
   const atomPlugins = pluginAtoms.map((atom) => {
     const { require: _require, ...entry } = atom
-    return { ...entry, deps: resolveDeps(atom.name, requiredServiceNames(atom), providers), publisher }
+    return { ...entry, deps: resolveDeps(atom.name, requiredServiceNames(atom), providers) }
   })
   const plugins = withPublishedDependencies(atomPlugins, publishedDependencies)
-  const collections = collectionAtoms.map((atom) => ({ ...withoutKind(atom), publisher }))
-  const adapters = adapterAtoms.map((atom) => ({ ...withoutKind(atom), publisher }))
+  const collections = collectionAtoms.map(withoutKind)
+  const adapters = adapterAtoms.map(withoutKind)
   const updated = [...plugins, ...collections, ...adapters].reduce((latest, entry) => (entry.updated_at > latest ? entry.updated_at : latest), '')
   const sortedLists = [...lists]
     .sort((earlier, later) => earlier.name.localeCompare(later.name))
@@ -222,7 +225,6 @@ async function main() {
   const knownProviders = await readProviderSources(lists.map((ref) => servedListUrl(ref.url)))
   const dependencies = await publishedDependencyEntries(lists)
   await assembleSignedIndex(repoDir, atoms, lists, publisher, knownProviders, process.env.REGISTRY_SIGNING_KEY, builder, dependencies)
-
 }
 
 if (process.argv[1] && process.argv[1].endsWith('assemble.mjs')) {
