@@ -51,8 +51,8 @@ tests. That is what you change here.
 4. **Run the gate and make it green:** `bash scripts/check.sh`. It runs `node --test` over the assemble,
    assemble-sign, verify-index, and verify-lists tooling, the workflow-pinning check, the em-dash guard
    over `scripts/` + `atoms/` + the lists + `index.json` + this README, and shellcheck. The gate uses the
-   shared detectors, so it needs the `lib_bespok3d` repo checked out as a workspace sibling (at
-   `../lib_bespok3d`); clone it alongside this repo, and run `npm install` once to fetch the builder from npm, before running the gate.
+   shared detectors from the `@bespok3d/tooling` npm package, so run `npm install` once to fetch them and
+   the builder before running the gate.
 5. **On a gate failure, fix the cause.** Never hand-wave a real smell away. If a detector is genuinely
    wrong about a line, the fix is a per-instance justified allow at the smell
    (`# gate-allow <metric>: <reason>`, with a reason that survives "why is THIS one ok?"), never a blanket

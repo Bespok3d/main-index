@@ -3,9 +3,8 @@
 name: pr-gate
 
 # Every pull request and every push to dev or main runs this repo's own gate. main-index's gate reuses
-# the shared detectors that live in lib_bespok3d, so that sibling is checked out beside this repo at the
-# path check.sh expects (../lib_bespok3d). lib_bespok3d is public, so that checkout is anonymous and this
-# gate holds no secret, which is what lets a pull request from a fork pass it.
+# the shared detectors, which ship in the public npm package @bespok3d/tooling pinned in package.json,
+# so `npm install` fetches them with no secret, which is what lets a pull request from a fork pass it.
 on:
   pull_request:
   push:
@@ -19,18 +18,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: main-index
-      - uses: actions/checkout@v7
-        with:
-          repository: Bespok3d/lib_bespok3d
-          # Pinned to a commit, not a branch: the shared-tooling checkout must be immutable or whoever
-          # can push to lib_bespok3d changes what this gate executes. Bump this SHA when the shared
-          # detectors move. The workflow-pinning guard fails the gate on any non-40-hex ref here.
-          ref: 94724bda4ce0fc13438460601a7177ec194bd12a
-          path: lib_bespok3d
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
-      - name: Install the builder from npm
+      - name: Install the builder and the shared gate tools from npm
         working-directory: main-index
         run: npm install
       # Passed in because the sign/verify round trip SKIPS without a key, and a test that skips in CI
