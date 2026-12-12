@@ -21,6 +21,23 @@ export async function verifyPublishedIndex(repoDir, builder, filename = 'index.j
   return builder.verifyDetached(servedBytes, armoredSignature, armoredPublicKey)
 }
 
+// Why the app would refuse this index as expired, or null when it would not. An index signed before
+// expiry existed carries no `expires` and stays readable. A run that would publish an index the app
+// already refuses must fail here, not in every user's store.
+export function indexExpiryProblem(index, now) {
+  if (index.expires === undefined) return null
+  const expiresAt = Date.parse(index.expires)
+  if (Number.isNaN(expiresAt)) return `expires is not a date: ${index.expires}`
+  if (expiresAt <= now.getTime()) return `the index expired at ${index.expires}`
+
+  return null
+}
+
+async function expiryProblems(repoDir, filenames) {
+  const indexes = await Promise.all(filenames.map((filename) => readFile(join(repoDir, filename), 'utf8').then(JSON.parse)))
+  return indexes.map((index) => indexExpiryProblem(index, new Date())).filter((problem) => problem !== null)
+}
+
 export function verificationFiles(args) {
   if (args.length === 0) return ['index.json']
   throw new Error('usage: verify-index.mjs')
@@ -30,9 +47,15 @@ async function main() {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const repoDir = join(scriptDir, '..')
   const builder = await importBuilderCore()
-  const verified = (await Promise.all(verificationFiles(process.argv.slice(2)).map((filename) => verifyPublishedIndex(repoDir, builder, filename)))).every(Boolean)
+  const filenames = verificationFiles(process.argv.slice(2))
+  const verified = (await Promise.all(filenames.map((filename) => verifyPublishedIndex(repoDir, builder, filename)))).every(Boolean)
   if (!verified) {
     process.stderr.write(`requested index signatures do not check out against ${ORG_PUBLIC_KEY}\n`)
+    process.exit(1)
+  }
+  const problems = await expiryProblems(repoDir, filenames)
+  if (problems.length > 0) {
+    process.stderr.write(`${problems.join('\n')}\n`)
     process.exit(1)
   }
   process.stdout.write(`requested indexes verify against ${ORG_PUBLIC_KEY}\n`)
