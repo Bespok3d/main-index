@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The submission check runs with the target branch's code on a pull request from a fork. It stays safe
+// The submission check runs with the default branch's code on a pull request from a fork. It stays safe
 // only while it never checks out, installs or runs the pull request, holds no secret and no write access,
 // and keeps the pull request's values out of the shell text. Each of those is held here.
 // Run with: node --test scripts/submission-workflow.test.mjs
@@ -59,8 +59,10 @@ test('only a pull request into main reports the submission check a Live release 
   assert.match(workflow, /\n {4}name: \$\{\{ github\.event\.pull_request\.base\.ref == 'main' && 'submission' \|\| 'submission-dev' \}\}\n/)
 })
 
-test('it checks out the target branch only, without keeping a token', () => {
-  assert.match(workflow, /ref: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/)
+// pull_request_target runs from the default branch; the target branch may not hold the scripts yet,
+// so the checkout names no ref and takes the default branch's code.
+test('it checks out the default branch only, without keeping a token', () => {
+  assert.doesNotMatch(workflow, /^\s*ref:/m)
   assert.match(workflow, /persist-credentials: false/)
   assert.equal(workflow.match(/actions\/checkout@/g).length, 1)
   assert.doesNotMatch(workflow, /ref: \$\{\{ (github\.event\.pull_request\.head|github\.head_ref)/)

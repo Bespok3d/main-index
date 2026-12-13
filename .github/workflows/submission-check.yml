@@ -7,14 +7,16 @@ name: submission-check
 # atom and its key. A Live release of the org's own, a pull request into main that the account in the
 # MAIN_INDEX_TOKEN_LOGIN variable opened or last changed, is checked here too, and its release merges it
 # only once this job has passed (see scripts/submission-org.mjs and scripts/register-direct.sh).
-# pull_request_target runs this file and the scripts as they are on the target branch, so a submission
-# cannot rewrite the check that judges it. The pull request's files are only fetched and read as data
-# by git; nothing from the pull request is checked out, installed or run, and the job holds no secret
-# but the workflow's own read-only token. The check logs in to the GitHub API with it, so it is not cut
-# off by the API's limit for anonymous calls. `edited` reruns the check when a pull request is moved to
-# the other branch. A check counts for every pull request with the same newest commit, and a pull
-# request into dev is checked less strictly, so its check carries its own name, `submission-dev`: only
-# a run into main is the `submission` check that main's ruleset and a Live release wait for.
+# pull_request_target runs this file from the default branch, so the checkout takes the scripts from
+# there too: the target branch may not hold them yet, and a submission cannot rewrite the check that
+# judges it. The target branch's commit is read only as data, through its sha. The pull request's
+# files are only fetched and read as data by git; nothing from the pull request is checked out,
+# installed or run, and the job holds no secret but the workflow's own read-only token. The check logs
+# in to the GitHub API with it, so it is not cut off by the API's limit for anonymous calls. `edited`
+# reruns the check when a pull request is moved to the other branch. A check counts for every pull
+# request with the same newest commit, and a pull request into dev is checked less strictly, so its
+# check carries its own name, `submission-dev`: only a run into main is the `submission` check that
+# main's ruleset and a Live release wait for.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
@@ -30,14 +32,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
           path: main-index
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
-      - name: Install the target branch's dependencies
+      - name: Install the check's dependencies
         working-directory: main-index
         run: npm ci --ignore-scripts
       - name: Fetch the pull request's commits as data
