@@ -5,6 +5,7 @@
 // looks the publisher's key up under the account in download_url, and it shows the author's name
 // beside the plugin, so these fields are held here.
 import { LIST_SIGNER_FINGERPRINT } from './list-signer.mjs'
+import { atomReleaseKind } from './release-kind.mjs'
 import { atomNameOfPath } from './submission-files.mjs'
 import { isNewerVersion, isReleaseVersion } from './submission-version.mjs'
 
@@ -71,6 +72,24 @@ function conflictsProblem(atom) {
   return isNameList ? null : 'conflicts is not a list of plugin names'
 }
 
+// The app reads the doc and changelog links as text, so any other value breaks the plugin's page.
+const LINK_FIELDS = ['doc_url', 'changelog_url']
+
+function linkProblem(atom) {
+  const brokenLink = LINK_FIELDS.find((field) => field in atom && typeof atom[field] !== 'string')
+  return brokenLink === undefined ? null : `${brokenLink} is not a link`
+}
+
+// The index is published with each atom's release kind, which must agree with its version.
+function releaseKindProblem(atom) {
+  try {
+    atomReleaseKind(atom)
+    return null
+  } catch {
+    return 'release_kind is not live, prerelease or draft, or does not match the version'
+  }
+}
+
 function downloadProblem(atom) {
   const account = releaseAccountOf(atom.download_url)
   if (account === null) return 'download_url is not a GitHub release url'
@@ -85,5 +104,6 @@ export function atomFormProblem(path, atom, baseAtom, targetBranch) {
   const fileName = atomNameOfPath(path)
   if (atom.name !== fileName) return `the atom is named ${atom.name}, not ${fileName} as its file is`
   if (atom.kind !== undefined) return 'only plugins can be submitted; collections and adapters are listed by the org'
-  return publisherProblem(atom, baseAtom) ?? versionProblem(atom, baseAtom) ?? branchProblem(atom, targetBranch) ?? authorProblem(atom) ?? conflictsProblem(atom) ?? downloadProblem(atom)
+  return publisherProblem(atom, baseAtom) ?? versionProblem(atom, baseAtom) ?? branchProblem(atom, targetBranch) ?? authorProblem(atom) ?? conflictsProblem(atom) ?? linkProblem(atom)
+    ?? releaseKindProblem(atom) ?? downloadProblem(atom)
 }

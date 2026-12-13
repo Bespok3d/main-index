@@ -65,8 +65,9 @@ submission through the key bucket. It never includes a package, a generated `ind
 signature. The `prospective-tier-assembly` check assembles a temporary unsigned index to catch
 unresolved services. The `submission-check` workflow runs this repository's own code on every PR
 from a fork: it checks the changed files, each atom's publisher, release and conflicts, the package
-signature against the publisher's key, that the atom carries only the fields the builder writes from
-its signed package (so a root flag can only say what the package says), and that no two plugins, in
+signature against the publisher's key, that the atom carries exactly the fields the builder writes from
+its signed package, as the package says them (so it cannot claim a service, drop a dependency or hide
+a root flag), and that no two plugins, in
 the index or in the PR, provide the same service. The signed index is published only after an accepted atom
 reaches upstream `main` or `dev`.
 

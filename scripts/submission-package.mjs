@@ -4,6 +4,7 @@
 // install: found under the account that released it, signed by exactly the key the atom names as
 // publisher, and holding the plugin and version the atom lists. The app installs an unsigned package
 // at the unknown tier, so the index never lists one from outside the org.
+import { isDeepStrictEqual } from 'node:util'
 import AdmZip from 'adm-zip'
 import { readKeys } from 'openpgp'
 import { jsonOrNull } from './json-or-null.mjs'
@@ -109,24 +110,52 @@ function manifestProblem(manifest, atom) {
   return null
 }
 
-// The atom fields the builder writes beside the ones it derives from the manifest: the raw service
-// requirements, where the package and its readme are, and the source fingerprint.
-const ATOM_ONLY_FIELDS = ['require', 'doc_url', 'download_url', 'fingerprint']
-// The store tells a user whether a plugin runs as root from these fields, so they must say what the
-// signed manifest says. An atom alone could otherwise hide a plugin that runs as root.
+// The atom fields the builder writes beside the ones it derives from the manifest: where the package and
+// its readme are, the source fingerprint, and the release kind its publish step stamps on the atom.
+const ATOM_ONLY_FIELDS = ['doc_url', 'download_url', 'fingerprint', 'release_kind']
+// The release step rewrites these derived links into release asset urls, so only their presence can be
+// held to the signed package.
+const RELEASE_LINK_FIELDS = ['changelog_url']
+// The store tells a user whether a plugin runs as root from these fields.
 const ROOT_FLAG_FIELDS = ['declares_root', 'runas_classes']
+// manifestProblem holds these to the package already, the publisher without regard to case, as the app
+// reads it.
+const IDENTITY_FIELDS = ['name', 'version', 'publisher']
 
-// The builder's own derivation of the catalog fields is the list of fields an atom may carry, so a
-// field the index has no use for, or one the signed package does not give, cannot ride in on a fork.
-// A root flag the builder derives must be in the atom as derived: left out, the store could not say
-// the plugin runs as root.
+// The builder writes the manifest's raw service requirements into the atom too, a missing list or a
+// non-array as none, and the builder core does not export that step. The assembler turns them into the
+// plugin's dependencies, so they are held to the package like every derived field.
+function requireOf(manifest) {
+  return Array.isArray(manifest.require) ? manifest.require : []
+}
+
+function derivedAtomFields(manifest, builder) {
+  return { ...builder.sharedEntryFields(manifest), require: requireOf(manifest) }
+}
+
+// Key order is not compared: a contributor may format the atom with sorted keys.
+function atomSaysWhatPackageSays(atom, derivedEntry, field) {
+  if (IDENTITY_FIELDS.includes(field)) return true
+  if (RELEASE_LINK_FIELDS.includes(field)) return field in atom
+  return isDeepStrictEqual(atom[field], derivedEntry[field])
+}
+
+function differingFieldProblem(atom, field) {
+  if (!(field in atom)) return `it leaves out ${field}, which its signed package gives`
+  if (ROOT_FLAG_FIELDS.includes(field)) return `its ${field} differs from what its signed package says about running as root`
+  return `its ${field} differs from what its signed package says`
+}
+
+// The index lists what an atom says, so every field the builder derives from the signed manifest must be
+// in the atom exactly as derived: an atom could otherwise claim a service, drop a dependency or hide a
+// plugin that runs as root. A field the builder does not write cannot ride in on a fork either.
 function entryFieldsProblem(manifest, atom, builder) {
-  const derivedEntry = builder.sharedEntryFields(manifest)
+  const derivedEntry = derivedAtomFields(manifest, builder)
   const knownFields = new Set([...Object.keys(derivedEntry), ...ATOM_ONLY_FIELDS])
   const unknownField = Object.keys(atom).find((field) => !knownFields.has(field))
   if (unknownField !== undefined) return `the atom carries ${unknownField}, which this index's builder does not write from its signed package`
-  const forgedFlag = ROOT_FLAG_FIELDS.find((field) => field in derivedEntry && !sameJson(atom[field], derivedEntry[field]))
-  return forgedFlag === undefined ? null : `its ${forgedFlag} differs from what its signed package says about running as root`
+  const differingField = Object.keys(derivedEntry).find((field) => !atomSaysWhatPackageSays(atom, derivedEntry, field))
+  return differingField === undefined ? null : differingFieldProblem(atom, differingField)
 }
 
 // Why the app would not install this package as the atom's, or null.

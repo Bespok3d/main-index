@@ -135,8 +135,11 @@ code and only reads your files. It refuses the pull request when:
 - your key cannot be found under that account, or the package is not signed by it;
 - the package holds another plugin, version, publisher, source fingerprint or conflicts list than
   the atom says, or `conflicts` is not a list of plugin names;
-- the atom carries a field the builder does not write from your signed package, or says something
-  about running as root that your signed package does not say;
+- the atom carries a field the builder does not write from your signed package, or leaves out or
+  changes a field the builder writes from it (what it provides and requires, its title, description,
+  whether it runs as root, and the rest);
+- `doc_url` or `changelog_url` is not text, or `release_kind` is not `live`, `prerelease` or `draft`
+  as the version says;
 - an added key file is not exactly one public key, or no atom in the pull request proves it is yours;
 - the version is not `MAJOR.MINOR.PATCH` (with `-pre` or `-pre.N` for Staging), or is not newer than
   the version already listed, or a Staging version goes to `main`;

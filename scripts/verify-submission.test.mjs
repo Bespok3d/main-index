@@ -36,8 +36,11 @@ async function throwawayKey() {
 const authorKey = await throwawayKey()
 const strangerKey = await throwawayKey()
 
+// What the builder writes into the atom of the demo package: every field it derives from the manifest,
+// then where the package is.
 function demoAtom(atomChanges = {}) {
-  return { name: 'demo-plugin', version: '0.1.0', publisher: authorKey.fingerprint, download_url: DOWNLOAD_URL, fingerprint: SOURCE_FINGERPRINT, ...atomChanges }
+  const derivedFields = builder.sharedEntryFields(demoManifest({}))
+  return { ...derivedFields, require: [], download_url: DOWNLOAD_URL, fingerprint: SOURCE_FINGERPRINT, ...atomChanges }
 }
 
 function demoManifest(manifestChanges) {
@@ -192,7 +195,8 @@ test('a publisher that is not a full fingerprint is refused', async () => {
 
 test('the listed publisher written in capitals is the same publisher', async () => {
   const listedAtom = demoAtom({ name: 'listed-plugin', version: '0.2.0', publisher: authorKey.fingerprint.toUpperCase(), provides: ['atom-service'] })
-  const problems = await problemsOf({ 'atoms/listed-plugin.atom.json': JSON.stringify(listedAtom) }, { packageOptions: { manifestChanges: { name: 'listed-plugin', version: '0.2.0' } } })
+  const manifestChanges = { name: 'listed-plugin', version: '0.2.0', provides: ['atom-service'] }
+  const problems = await problemsOf({ 'atoms/listed-plugin.atom.json': JSON.stringify(listedAtom) }, { packageOptions: { manifestChanges } })
   assert.deepEqual(problems, [])
 })
 
@@ -290,6 +294,41 @@ test('an atom field its signed package does not give is refused', async () => {
   assert.deepEqual(await problemsOf(demoAtomFile({ homepage: 'https://example.com' }), { packageOptions }), [])
 })
 
+test('every field the builder derives must be in the atom as its signed package says', async () => {
+  const cases = [
+    [demoAtomFile({ provides: ['claimed-service'] }), {}, /its provides differs from what its signed package says/],
+    [demoAtomFile(), { manifestChanges: { require: [{ service: 'list-service' }] } }, /its require differs/],
+    [demoAtomFile({ description: 'Not what the package says.' }), {}, /its description differs/],
+    [demoAtomFile({ title: undefined }), {}, /it leaves out title, which its signed package gives/],
+    [demoAtomFile({ requires: { capabilities: [] }, printer_specific: true }), {}, /its printer_specific differs/],
+  ]
+  const problems = await Promise.all(cases.map(([headFiles, packageOptions]) => problemsOf(headFiles, { packageOptions })))
+  cases.forEach(([, , expected], position) => assert.match(problems[position].join('\n'), expected))
+})
+
+test('a changelog link the release rewrote passes, and one left out is refused', async () => {
+  const packageOptions = { manifestChanges: { changelog: 'CHANGELOG.md' } }
+  const releasedChangelog = 'https://github.com/someone/demo-plugin/releases/download/v0.1.0/demo-plugin-0.1.0-CHANGELOG.md'
+  assert.deepEqual(await problemsOf(demoAtomFile({ changelog_url: releasedChangelog }), { packageOptions }), [])
+  assert.match((await problemsOf(demoAtomFile(), { packageOptions })).join('\n'), /it leaves out changelog_url/)
+})
+
+test('the release kind the publish step stamps on an atom passes only when it fits the version', async () => {
+  assert.deepEqual(await problemsOf(demoAtomFile({ release_kind: 'live' })), [])
+  assert.match((await problemsOf(demoAtomFile({ release_kind: 'prerelease' }))).join('\n'), /release_kind is not live, prerelease or draft, or does not match the version/)
+  assert.match((await problemsOf(demoAtomFile({ release_kind: 'nightly' }))).join('\n'), /release_kind is not live/)
+})
+
+test('a doc or changelog link that is not text is refused', async () => {
+  assert.match((await problemsOf(demoAtomFile({ doc_url: 5 }))).join('\n'), /doc_url is not a link/)
+  assert.match((await problemsOf(demoAtomFile({ changelog_url: null }))).join('\n'), /changelog_url is not a link/)
+})
+
+test('a derived field with its keys in another order passes', async () => {
+  const packageOptions = { manifestChanges: { config: { volume: 5, muted: false } } }
+  assert.deepEqual(await problemsOf(demoAtomFile({ config: { muted: false, volume: 5 } }), { packageOptions }), [])
+})
+
 const ROOT_FLAG_FIELDS = ['declares_root', 'runas_classes']
 
 // A builder that derives no root flag, the way the builders before the root flags do.
@@ -319,7 +358,7 @@ test('a root flag must say what the signed package says', async () => {
   const options = { builderCore: rootDerivingBuilder }
   assert.match((await problemsOf(demoAtomFile({ declares_root: false }), options)).join('\n'), /its declares_root differs from what its signed package says about running as root/)
   assert.match((await problemsOf(demoAtomFile({ declares_root: true, runas_classes: [] }), options)).join('\n'), /its runas_classes differs/)
-  assert.match((await problemsOf(demoAtomFile(), options)).join('\n'), /its declares_root differs/)
+  assert.match((await problemsOf(demoAtomFile(), options)).join('\n'), /it leaves out declares_root/)
   assert.deepEqual(await problemsOf(demoAtomFile({ declares_root: true, runas_classes: ['root'] }), options), [])
 })
 
@@ -347,7 +386,7 @@ test('a pull request that touches neither atoms nor keys is left to the ordinary
 test('a new version of a listed plugin passes', async () => {
   const listedAtomPath = 'atoms/listed-plugin.atom.json'
   const headFiles = { [listedAtomPath]: JSON.stringify(demoAtom({ name: 'listed-plugin', version: '0.2.0', provides: ['atom-service'] })) }
-  const problems = await problemsOf(headFiles, { packageOptions: { manifestChanges: { name: 'listed-plugin', version: '0.2.0' } } })
+  const problems = await problemsOf(headFiles, { packageOptions: { manifestChanges: { name: 'listed-plugin', version: '0.2.0', provides: ['atom-service'] } } })
   assert.deepEqual(problems, [])
 })
 
@@ -381,7 +420,8 @@ test('a service one listed plugin hands over to a new plugin in the same pull re
   const listedAtom = demoAtom({ name: 'listed-plugin', version: '0.2.0', download_url: listedDownloadUrl, provides: [] })
   const headFiles = { ...demoAtomFile({ provides: ['atom-service'] }), 'atoms/listed-plugin.atom.json': JSON.stringify(listedAtom) }
   const listedPackage = await demoPackage({ manifestChanges: { name: 'listed-plugin', version: '0.2.0' } })
-  assert.deepEqual(await problemsOf(headFiles, { served: { ...DEFAULT_SERVED, [listedDownloadUrl]: listedPackage } }), [])
+  const packageOptions = { manifestChanges: { provides: ['atom-service'] } }
+  assert.deepEqual(await problemsOf(headFiles, { packageOptions, served: { ...DEFAULT_SERVED, [listedDownloadUrl]: listedPackage } }), [])
 })
 
 test('conflicts the package agrees with pass', async () => {
