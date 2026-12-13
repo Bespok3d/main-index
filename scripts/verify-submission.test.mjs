@@ -342,8 +342,8 @@ const flaglessBuilder = {
 
 test('an atom saying its plugin does not run as root is refused when the builder derives no such flag', async () => {
   const options = { builderCore: flaglessBuilder }
-  assert.match((await problemsOf(demoAtomFile({ declares_root: false }), options)).join('\n'), /carries declares_root/)
-  assert.match((await problemsOf(demoAtomFile({ runas_classes: [] }), options)).join('\n'), /carries runas_classes/)
+  assert.match((await problemsOf(demoAtomFile({ declares_root: false, runas_classes: undefined }), options)).join('\n'), /carries declares_root/)
+  assert.match((await problemsOf(demoAtomFile({ declares_root: undefined, runas_classes: [] }), options)).join('\n'), /carries runas_classes/)
 })
 
 // A builder that derives the root flags from the signed manifest, the way a newer builder does.
@@ -358,7 +358,7 @@ test('a root flag must say what the signed package says', async () => {
   const options = { builderCore: rootDerivingBuilder }
   assert.match((await problemsOf(demoAtomFile({ declares_root: false }), options)).join('\n'), /its declares_root differs from what its signed package says about running as root/)
   assert.match((await problemsOf(demoAtomFile({ declares_root: true, runas_classes: [] }), options)).join('\n'), /its runas_classes differs/)
-  assert.match((await problemsOf(demoAtomFile(), options)).join('\n'), /it leaves out declares_root/)
+  assert.match((await problemsOf(demoAtomFile({ declares_root: undefined }), options)).join('\n'), /it leaves out declares_root/)
   assert.deepEqual(await problemsOf(demoAtomFile({ declares_root: true, runas_classes: ['root'] }), options), [])
 })
 

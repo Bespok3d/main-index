@@ -32,14 +32,20 @@ async function throwawayKey() {
 const listKey = await throwawayKey()
 const strangerKey = await throwawayKey()
 
+function demoManifest() {
+  const files = [{ path: 'files/demo.cfg', sha256: '0'.repeat(64), mode: '644' }]
+  return { name: 'demo-plugin', version: '0.2.0', publisher: listKey.fingerprint, fingerprint: SOURCE_FINGERPRINT, files }
+}
+
+// What the builder writes into the atom of the demo package: every field it derives from the manifest,
+// then where the package is.
 function demoAtom(atomChanges = {}) {
-  return { name: 'demo-plugin', version: '0.2.0', publisher: listKey.fingerprint, download_url: DOWNLOAD_URL, fingerprint: SOURCE_FINGERPRINT, ...atomChanges }
+  const derivedFields = builder.sharedEntryFields(demoManifest())
+  return { ...derivedFields, require: [], download_url: DOWNLOAD_URL, fingerprint: SOURCE_FINGERPRINT, ...atomChanges }
 }
 
 async function demoPackage(signingKey) {
-  const files = [{ path: 'files/demo.cfg', sha256: '0'.repeat(64), mode: '644' }]
-  const manifest = { name: 'demo-plugin', version: '0.2.0', publisher: listKey.fingerprint, fingerprint: SOURCE_FINGERPRINT, files }
-  const manifestBytes = Buffer.from(JSON.stringify(manifest))
+  const manifestBytes = Buffer.from(JSON.stringify(demoManifest()))
   const zip = new AdmZip()
   zip.addFile('manifest.json', manifestBytes)
   zip.addFile('manifest.json.sig', Buffer.from(await builder.signDetached(manifestBytes, signingKey)))
