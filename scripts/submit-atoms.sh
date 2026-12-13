@@ -52,7 +52,7 @@ add_publisher_key() {
     local key_file="$1" owner bucket_key key_fingerprint
     [ -n "$key_file" ] || return 0
     owner="$(tr '[:upper:]' '[:lower:]' <<< "${GITHUB_REPOSITORY%%/*}")"
-    bucket_key="keys/${owner}-publisher.pub.asc"
+    bucket_key="$(node scripts/bucket-key-path.mjs "$owner")"
     key_fingerprint="$(node scripts/key-fingerprint.mjs "$key_file")"
     if [ -e "$bucket_key" ]; then
         [ "$(node scripts/key-fingerprint.mjs "$bucket_key")" = "$key_fingerprint" ] || { echo "${bucket_key} already holds a different key; ask a maintainer to replace it" >&2; return 1; }

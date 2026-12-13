@@ -41,6 +41,7 @@ run_check "submission check"    node --test scripts/verify-submission.test.mjs
 run_check "submission workflow" node --test scripts/submission-workflow.test.mjs
 run_check "submission version"  node --test scripts/submission-version.test.mjs
 run_check "submission package"  node --test scripts/submission-package.test.mjs
+run_check "github api fetch"   node --test scripts/github-api-fetch.test.mjs
 
 workflow_pinning_check "$REPO_ROOT"
 # The atoms and lists carry the plugin descriptions users read in the app, so RULE ZERO covers the

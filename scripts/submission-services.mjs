@@ -21,14 +21,15 @@ export function providedServices(plugin, builder) {
   }
 }
 
-function atomProviderAt(context, path) {
-  const atom = jsonOrNull(fileAt(context.repoDir, context.baseSha, path))
+function atomProviderAt(context, sha, path) {
+  const atom = jsonOrNull(fileAt(context.repoDir, sha, path))
   return { name: atom?.name, provides: providedServices(atom, context.builder) ?? [] }
 }
 
-function atomProviders(context) {
-  const atomPaths = filesIn(context.repoDir, context.baseSha, 'atoms').filter((path) => atomNameOfPath(path) !== null)
-  return atomPaths.map((path) => atomProviderAt(context, path))
+// The target branch's atoms this pull request leaves as they are; the ones it changes count as submitted.
+function untouchedAtomProviders(context, submittedAtomPaths) {
+  const atomPaths = filesIn(context.repoDir, context.baseSha, 'atoms').filter((path) => atomNameOfPath(path) !== null && !submittedAtomPaths.includes(path))
+  return atomPaths.map((path) => atomProviderAt(context, context.baseSha, path))
 }
 
 function servedUrlOf(listRef) {
@@ -53,13 +54,15 @@ async function listProvidersAt(context, path) {
 }
 
 // The plugins already listed: the target branch's atoms and every published list's plugins, plus a
-// problem for each list that cannot be read, so a check that could not see a list never passes.
-export async function listedProviders(context) {
+// problem for each list that cannot be read, so a check that could not see a list never passes. The
+// atoms this pull request submits come too, so two of them cannot claim the same service.
+export async function listedProviders(context, submittedAtomPaths) {
   const listPaths = filesIn(context.repoDir, context.baseSha, 'lists').filter((path) => path.endsWith('.json'))
   const lists = await Promise.all(listPaths.map((path) => listProvidersAt(context, path)))
   return {
-    atoms: atomProviders(context),
+    atoms: untouchedAtomProviders(context, submittedAtomPaths),
     listed: lists.flatMap((list) => list.plugins),
+    submitted: submittedAtomPaths.map((path) => atomProviderAt(context, context.headSha, path)),
     problems: lists.flatMap((list) => (list.problem === undefined ? [] : [list.problem])),
   }
 }
@@ -74,7 +77,7 @@ export function serviceProblem(atom, isNew, providers, builder) {
   const services = providedServices(atom, builder)
   if (services === null) return 'provides is not a list of services'
   if (isNew && providers.listed.some((plugin) => plugin.name === atom.name)) return `the name ${atom.name} is already taken by a plugin on a published list`
-  const otherPlugins = [...providers.atoms, ...providers.listed].filter((plugin) => plugin.name !== atom.name)
+  const otherPlugins = [...providers.atoms, ...providers.listed, ...providers.submitted].filter((plugin) => plugin.name !== atom.name)
   const taken = takenServices(services, otherPlugins)
   return taken.length === 0 ? null : `it provides ${taken.join(', ')}, which another plugin already provides`
 }

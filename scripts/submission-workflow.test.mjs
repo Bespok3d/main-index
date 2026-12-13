@@ -68,6 +68,11 @@ test('it holds read access and no secret', () => {
   assert.doesNotMatch(workflow, /:\s*write/)
 })
 
+test('the check logs in to the GitHub API with the read-only workflow token', () => {
+  const checkStep = workflow.split('      - name: Check the submission\n')[1]
+  assert.match(checkStep, /^ {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}$/m)
+})
+
 test('install scripts never run', () => {
   assert.match(workflow, /npm install --ignore-scripts/)
 })

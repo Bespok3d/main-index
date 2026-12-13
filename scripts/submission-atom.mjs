@@ -64,6 +64,13 @@ function authorProblem(atom) {
   return ORG_AUTHOR_NAMES.includes(comparedName) ? 'the author is Bespok3d' : null
 }
 
+// The app refuses to install a plugin beside one it conflicts with, both ways, by these names.
+function conflictsProblem(atom) {
+  if (atom.conflicts === undefined) return null
+  const isNameList = Array.isArray(atom.conflicts) && atom.conflicts.every((name) => typeof name === 'string')
+  return isNameList ? null : 'conflicts is not a list of plugin names'
+}
+
 function downloadProblem(atom) {
   const account = releaseAccountOf(atom.download_url)
   if (account === null) return 'download_url is not a GitHub release url'
@@ -78,5 +85,5 @@ export function atomFormProblem(path, atom, baseAtom, targetBranch) {
   const fileName = atomNameOfPath(path)
   if (atom.name !== fileName) return `the atom is named ${atom.name}, not ${fileName} as its file is`
   if (atom.kind !== undefined) return 'only plugins can be submitted; collections and adapters are listed by the org'
-  return publisherProblem(atom, baseAtom) ?? versionProblem(atom, baseAtom) ?? branchProblem(atom, targetBranch) ?? authorProblem(atom) ?? downloadProblem(atom)
+  return publisherProblem(atom, baseAtom) ?? versionProblem(atom, baseAtom) ?? branchProblem(atom, targetBranch) ?? authorProblem(atom) ?? conflictsProblem(atom) ?? downloadProblem(atom)
 }

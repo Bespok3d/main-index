@@ -329,6 +329,38 @@ test('a service a plugin on a published list provides is refused', async () => {
   assert.match(problems.join('\n'), /provides list-service, which another plugin already provides/)
 })
 
+test('two plugins in one pull request that provide the same service are both refused', async () => {
+  const headFiles = { ...demoAtomFile({ provides: ['new-service'] }), 'atoms/second-plugin.atom.json': JSON.stringify(demoAtom({ name: 'second-plugin', provides: ['new-service'] })) }
+  const problems = (await problemsOf(headFiles)).join('\n')
+  assert.match(problems, /demo-plugin\.atom\.json: it provides new-service, which another plugin already provides/)
+  assert.match(problems, /second-plugin\.atom\.json: it provides new-service, which another plugin already provides/)
+})
+
+test('a service one listed plugin hands over to a new plugin in the same pull request is not refused', async () => {
+  const listedDownloadUrl = `https://github.com/${AUTHOR}/listed-plugin/releases/download/v0.2.0/listed-plugin-0.2.0.b3`
+  const listedAtom = demoAtom({ name: 'listed-plugin', version: '0.2.0', download_url: listedDownloadUrl, provides: [] })
+  const headFiles = { ...demoAtomFile({ provides: ['atom-service'] }), 'atoms/listed-plugin.atom.json': JSON.stringify(listedAtom) }
+  const listedPackage = await demoPackage({ manifestChanges: { name: 'listed-plugin', version: '0.2.0' } })
+  assert.deepEqual(await problemsOf(headFiles, { served: { ...DEFAULT_SERVED, [listedDownloadUrl]: listedPackage } }), [])
+})
+
+test('conflicts the package agrees with pass', async () => {
+  const packageOptions = { manifestChanges: { conflicts: ['listed-plugin'] } }
+  assert.deepEqual(await problemsOf(demoAtomFile({ conflicts: ['listed-plugin'] }), { packageOptions }), [])
+  assert.deepEqual(await problemsOf(demoAtomFile({ conflicts: [] })), [])
+})
+
+test('conflicts that differ from the package are refused', async () => {
+  assert.match((await problemsOf(demoAtomFile({ conflicts: ['listed-plugin'] }))).join('\n'), /its package conflicts differ from the atom/)
+  const packageOptions = { manifestChanges: { conflicts: ['listed-plugin'] } }
+  assert.match((await problemsOf(demoAtomFile(), { packageOptions })).join('\n'), /its package conflicts differ from the atom/)
+})
+
+test('conflicts that are not a list of plugin names are refused', async () => {
+  assert.match((await problemsOf(demoAtomFile({ conflicts: 'listed-plugin' }))).join('\n'), /conflicts is not a list of plugin names/)
+  assert.match((await problemsOf(demoAtomFile({ conflicts: [{ name: 'listed-plugin' }] }))).join('\n'), /conflicts is not a list of plugin names/)
+})
+
 test('provides that is not a list of services is refused', async () => {
   assert.match((await problemsOf(demoAtomFile({ provides: 'list-service' }))).join('\n'), /provides is not a list of services/)
 })

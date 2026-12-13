@@ -89,12 +89,18 @@ function readableSignedManifest(packageBytes) {
   }
 }
 
+// The builder writes the manifest's conflicts into the atom, a missing list or a non-array as none.
+function conflictsOf(manifest) {
+  return Array.isArray(manifest.conflicts) ? manifest.conflicts : []
+}
+
 function manifestProblem(manifest, atom) {
   if (manifest === null) return 'its package manifest is not valid JSON'
   if (manifest.name !== atom.name) return `its package holds ${manifest.name}, not ${atom.name}`
   if (manifest.version !== atom.version) return `its package is version ${manifest.version}, not ${atom.version}`
   if (typeof manifest.publisher !== 'string' || manifest.publisher.toLowerCase() !== atom.publisher.toLowerCase()) return 'its package names a different publisher'
   if (atom.fingerprint !== undefined && manifest.fingerprint !== atom.fingerprint) return 'its package fingerprint differs from the atom'
+  if (JSON.stringify(conflictsOf(manifest)) !== JSON.stringify(atom.conflicts ?? [])) return 'its package conflicts differ from the atom'
   if (!Array.isArray(manifest.files) || manifest.files.length === 0) return 'its signed manifest lists no files'
   return null
 }

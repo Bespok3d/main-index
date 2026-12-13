@@ -7,8 +7,9 @@ name: submission-check
 # atom and its key. pull_request_target runs this file and the scripts as they are on the target branch,
 # so a submission cannot rewrite the check that judges it. The pull request's files are only fetched and
 # read as data by git; nothing from the pull request is checked out, installed or run, and the job holds
-# no secret and only read access. `edited` reruns the check when a pull request is moved to the other
-# branch, so a result from dev never stands for main.
+# no secret but the workflow's own read-only token. The check logs in to the GitHub API with it, so it is
+# not cut off by the API's limit for anonymous calls. `edited` reruns the check when a pull request is
+# moved to the other branch, so a result from dev never stands for main.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
@@ -52,4 +53,5 @@ jobs:
           B3D_TARGET_BRANCH: ${{ github.event.pull_request.base.ref }}
           B3D_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           B3D_BASE_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/verify-submission.mjs

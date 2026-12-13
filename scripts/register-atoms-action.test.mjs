@@ -56,7 +56,7 @@ function writeExecutable(path, contents) {
 const FAKE_GIT = `#!/bin/bash
 echo "git $*" >> "$ACTION_LOG"
 case "$1" in
-  clone) mkdir -p "$5/atoms" "$5/keys" "$5/scripts"; ln -s "$REPO_ROOT/scripts/key-fingerprint.mjs" "$5/scripts/"; if [ -n "$UPSTREAM_KEY" ]; then echo "$UPSTREAM_KEY" > "$5/keys/sample-publisher-publisher.pub.asc"; fi ;;
+  clone) mkdir -p "$5/atoms" "$5/keys" "$5/scripts"; ln -s "$REPO_ROOT/scripts/key-fingerprint.mjs" "$REPO_ROOT/scripts/bucket-key-path.mjs" "$5/scripts/"; if [ -n "$UPSTREAM_KEY" ]; then echo "$UPSTREAM_KEY" > "$5/keys/sample-publisher-publisher.pub.asc"; fi ;;
   add) echo "staged keys: $(ls keys)" >> "$ACTION_LOG" ;;
   diff) exit 1 ;;
   ls-remote) if [ -n "$EXISTING_BRANCH" ]; then printf '%s\\t%s\\n' "$EXISTING_BRANCH" "$3"; fi ;;
@@ -79,7 +79,7 @@ esac
 const FAKE_NODE = `#!/bin/bash
 case "$1" in
   */scripts/register-atoms.mjs) echo "register $2 $3 $4 as $B3D_SUBMISSION" >> "$ACTION_LOG"; exec "$REAL_NODE" "$@" ;;
-  scripts/key-fingerprint.mjs) exec "$REAL_NODE" "$@" ;;
+  scripts/key-fingerprint.mjs|scripts/bucket-key-path.mjs) exec "$REAL_NODE" "$@" ;;
 esac
 echo "assemble $*" >> "$ACTION_LOG"
 test "$1" = scripts/assemble.mjs || exit 2
@@ -310,6 +310,12 @@ test('a publisher key file is added to the key bucket under the source owner', (
   assert.equal(result.status, 0, result.stderr)
   assert.match(transcript, /git add atoms\/ keys\//)
   assert.match(transcript, /staged keys: sample-publisher-publisher\.pub\.asc/)
+})
+
+test('the script takes the key bucket path from the one the submission check uses', () => {
+  const script = readFileSync(submitAtomsScript, 'utf8')
+  assert.doesNotMatch(script, /-publisher\.pub\.asc/)
+  assert.match(script, /node scripts\/bucket-key-path\.mjs "\$owner"/)
 })
 
 test('a publisher key file never replaces a different key already in the bucket', () => {

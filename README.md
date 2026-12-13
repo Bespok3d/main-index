@@ -64,8 +64,9 @@ A submission PR changes only `atoms/*.atom.json`, plus `keys/<account>-publisher
 submission through the key bucket. It never includes a package, a generated `index.json`, or a
 signature. The `prospective-tier-assembly` check assembles a temporary unsigned index to catch
 unresolved services. The `submission-check` workflow runs this repository's own code on every PR
-from a fork: it checks the changed files, each atom's publisher and release, and the package
-signature against the publisher's key. The signed index is published only after an accepted atom
+from a fork: it checks the changed files, each atom's publisher, release and conflicts, the package
+signature against the publisher's key, and that no two plugins, in the index or in the PR, provide
+the same service. The signed index is published only after an accepted atom
 reaches upstream `main` or `dev`.
 
 `index.json` is published with a detached signature (`index.json.sig`) made by the org registry key,

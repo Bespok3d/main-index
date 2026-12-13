@@ -133,12 +133,13 @@ code and only reads your files. It refuses the pull request when:
   release;
 - the author is Bespok3d;
 - your key cannot be found under that account, or the package is not signed by it;
-- the package holds another plugin, version, publisher or source fingerprint than the atom says;
+- the package holds another plugin, version, publisher, source fingerprint or conflicts list than
+  the atom says, or `conflicts` is not a list of plugin names;
 - an added key file is not exactly one public key, or no atom in the pull request proves it is yours;
 - the version is not `MAJOR.MINOR.PATCH` (with `-pre` or `-pre.N` for Staging), or is not newer than
   the version already listed, or a Staging version goes to `main`;
 - a new plugin takes the name of a plugin already on a published list, or the plugin provides a
-  service another plugin already provides.
+  service another plugin already provides, including another plugin in the same pull request.
 
 The check runs again when you push a new commit or move the pull request to the other branch.
 

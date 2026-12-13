@@ -11,8 +11,9 @@ import { changedFiles, fileAt } from './submission-git.mjs'
 import { fetchBytes, packageProblem, publisherKeyFor, solePublicKeyFingerprint } from './submission-package.mjs'
 import { listedProviders, serviceProblem } from './submission-services.mjs'
 import { LIST_SIGNER_FINGERPRINT } from './list-signer.mjs'
+import { withGitHubToken } from './github-api-fetch.mjs'
 
-const NO_PROVIDERS = { atoms: [], listed: [], problems: [] }
+const NO_PROVIDERS = { atoms: [], listed: [], submitted: [], problems: [] }
 
 function parsedAtom(text) {
   if (text === null) return { atom: null, problem: 'the file cannot be read' }
@@ -77,7 +78,7 @@ export async function verifySubmission({ repoDir, baseSha, headSha, targetBranch
   const { problems, atomPaths, keyPaths } = classifyChanges(parseNameStatus(changedFiles(repoDir, baseSha, headSha)))
   const addedKeys = new Map(keyPaths.map((path) => [path, fileAt(repoDir, headSha, path)]))
   const context = { repoDir, baseSha, headSha, targetBranch, fetchImpl, builder }
-  const providers = atomPaths.length === 0 ? NO_PROVIDERS : await listedProviders(context)
+  const providers = atomPaths.length === 0 ? NO_PROVIDERS : await listedProviders(context, atomPaths)
   const sources = { ...context, providers, bucketKey: bucketKeyReader(context, addedKeys) }
   const checkedAtoms = await Promise.all(atomPaths.map((path) => checkedAtom(path, sources)))
   const keyProblems = await Promise.all(keyPaths.map((path) => keyProblem(path, addedKeys.get(path), checkedAtoms)))
@@ -107,7 +108,7 @@ async function main() {
     baseSha: requiredEnv('B3D_BASE_SHA'),
     headSha: requiredEnv('B3D_HEAD_SHA'),
     targetBranch: requiredEnv('B3D_TARGET_BRANCH'),
-    fetchImpl: fetch,
+    fetchImpl: withGitHubToken(fetch, process.env.GITHUB_TOKEN),
     builder: await importBuilderCore(),
   })
   problems.forEach((problem) => console.error(problem))

@@ -9,6 +9,15 @@ This file starts with the index as it stood for app alpha 33. Anything before th
 
 ## Unreleased
 
+### The submission check catches more
+
+A submitted plugin's list of plugins it cannot run beside must now match its signed package, as it
+does for its name and version. Two new plugins in one pull request can no longer claim the same
+service, and a plugin can now hand a service to a new plugin in the same pull request. The check
+now logs in to the GitHub API with the workflow's read-only access, so busy days no longer make it
+fail on the API's limit for anonymous calls. The release action and the check now read the key
+file's place from one spot, so they cannot drift apart.
+
 ### The index repository points to the Discord
 
 The README, the contributing guide and the issue page now link to the Bespok3d Discord, where
