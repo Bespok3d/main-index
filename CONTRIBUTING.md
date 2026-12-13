@@ -103,6 +103,10 @@ jobs:
 `selected-ids` stays empty: the builder reads the plugin from the tag. The `kind` step makes a
 version ending in `-pre` or `-pre.N` a prerelease and any other version Live.
 
+Do not edit the atom the builder writes: it lists only what your signed manifest says. A homepage or
+licence link goes in the manifest as `homepage` or `license` (a full URL). One added to the atom by
+hand is refused.
+
 ### Live or Staging: you choose
 
 - A Live release opens its pull request against `main`. Once merged, your plugin is in the Live list.
