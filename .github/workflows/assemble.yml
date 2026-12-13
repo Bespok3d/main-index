@@ -6,7 +6,7 @@ name: assemble-index
 # index.json from all atoms, sign it and commit it. The app fetches this index.json. index.json is at
 # the repo root (not under atoms/), so committing it does not re-trigger this workflow.
 #
-# Each branch signs its own index.json; the Staging app reads dev alongside Live's main. The work
+# Each branch signs its own index.json; the Staging app reads main and dev. The work
 # itself, and the job that alone holds the signing key, live in publish-index.yml.
 on:
   push:

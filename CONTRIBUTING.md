@@ -109,14 +109,17 @@ hand is refused.
 
 ### Live or Staging: you choose
 
-- A Live release opens its pull request against `main`. Once merged, your plugin is in the Live list.
-- A prerelease (a version ending in `-pre` or `-pre.N`) opens it against `dev`. Once merged, your
-  plugin is in the Staging list, so you and your testers can try it first.
+Both lists carry every channel (`lts`, `stable`, `rc`, `testing`, `experiment`). The channel says
+how stable the plugin is. The list says where it can run.
+
+- Live: the plugin needs only you and its users. An experiment goes here too. A normal release (any
+  version without `-pre`) opens its pull request against `main`.
+- Staging: the plugin needs something Live does not support yet, for example a service that runs as
+  root or a patched binary. A version ending in `-pre` or `-pre.N` opens its pull request against
+  `dev`. It is built and checked in the Staging app. When the Staging release goes live, release the
+  plugin again with a plain version to move it to Live.
 - Do not use a draft release. GitHub shows drafts only to people with write access to your
   repository, so nobody else can download it. The Action refuses to submit one.
-
-A maintainer may suggest trying Staging first when a plugin reaches past its `.b3` into the app,
-the printer daemon or other parts of Bespok3d. The choice stays yours.
 
 ### What happens to the pull request
 

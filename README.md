@@ -36,8 +36,12 @@ find its U1 base packages even when the app cannot fetch that sub-list separatel
 an entry whose required package has no published archive. The sub-list remains linked in `lists`.
 A Live plugin CI opens an atom PR against `main` and merges it once the submission check passes. A
 draft or prerelease opens an atom PR against `dev`; after merge the same `assemble-index` workflow
-signs `dev/index.json`. Live reads `main/index.json`;
-Staging also reads `dev/index.json` as a separate source. Neither index filters by release kind.
+signs `dev/index.json`. Live reads `main/index.json`; Staging reads `main/index.json` and
+`dev/index.json` as a separate source. Neither index filters by channel or release kind: both carry
+plugins on all five channels (`lts`, `stable`, `rc`, `testing`, `experiment`). Choose Live when the
+plugin needs only its author and its users, even an experiment. Choose Staging when the plugin needs
+something Live does not support yet, such as running as root or patching a binary; it goes to Live
+when the Staging release goes live.
 
 Adding/updating a plugin = a change to one `atoms/<name>.atom.json` (the org's plugin CIs register
 theirs from a branch of this repository; contributors submit theirs from a fork by pull request). Atom sub-categorization may be
@@ -141,16 +145,21 @@ afternoon, you can [buy me a coffee](https://buymeacoffee.com/unlucio).
 
 ## Release branches
 
+`main` is the Live index and `dev` is the Staging index. Both hold every channel. A package belongs
+on Staging only when it needs something the live Bespok3d infrastructure does not support yet. It
+stays on Staging until the Staging release goes live, then is released again with a plain version on
+Live.
+
 Assembly emits and signs the same `index.json` on `main` and `dev`, from that branch's atoms and
-lists. `release_kind` describes how the unit was published on GitHub; it never filters the catalog.
-The existing `channel` stability ceiling is unchanged. `verify-index.mjs` verifies the detached
+lists. `release_kind` records how the unit was published on GitHub; it never filters the catalog.
+The `channel` says how stable a plugin is and never picks the list. `verify-index.mjs` verifies the detached
 signature over the exact assembled bytes on either branch.
 
 Registration accepts `release-kind` and explicit `selected-ids`, reads only those unit atoms and
-writes the selected `<unit>.atom.json` on the chosen branch. A candidate cannot overwrite its
-incumbent Live atom on `main`. A candidate atom's version ends in `-pre`, or in `-pre.N` when it
+writes the selected `<unit>.atom.json` on the chosen branch. A Staging package cannot overwrite its
+incumbent Live atom on `main`. A Staging atom's version ends in `-pre`, or in `-pre.N` when it
 carries a build number; a Live atom's version is plain.
-Candidate registration opens a PR to `dev`; the PR workflow validates its prospective index, and
+Staging registration opens a PR to `dev`; the PR workflow validates its prospective index, and
 merging triggers signed dev assembly. `MAIN_INDEX_TOKEN` needs contents write and pull requests
 write for this step. Live registration opens a PR to `main` the same way and merges it once the
 `submission` check passes on its head commit. That check holds only while a ruleset on `main` requires
@@ -158,7 +167,7 @@ it, so the same token cannot merge or push around it. Such a ruleset also refuse
 the publish workflow pushes with the workflow's own token, which no ruleset can let past, so the index
 must first be pushed by a GitHub App the ruleset lets past.
 Draft-to-prerelease updates the same dev atom. Retries retain unrelated units and the publisher
-identity. Co-repositories keep their Live sub-list and register selected candidate atoms on dev.
+identity. Co-repositories keep their Live sub-list and register selected Staging atoms on dev.
 
 The PR assembly workflow checks the proposed atom set in the dev catalog without publication
 credentials; fixture tests use throwaway keys to verify its signature. Final public tooling pins
