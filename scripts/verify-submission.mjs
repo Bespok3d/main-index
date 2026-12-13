@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The check a pull request from a fork must pass before a maintainer merges it. It runs from the target
+// The check a pull request from a fork must pass before a maintainer merges it, and the one a Live
+// release of the org's own must pass before its pull request into main merges. It runs from the target
 // branch's own code and reads the pull request's files as data with git, never running them, so a
 // submission cannot change the check that judges it.
 import { importBuilderCore } from './assemble.mjs'
@@ -12,6 +13,7 @@ import { fetchBytes, packageProblem, publisherKeyFor, solePublicKeyFingerprint }
 import { listedProviders, serviceProblem } from './submission-services.mjs'
 import { LIST_SIGNER_FINGERPRINT } from './list-signer.mjs'
 import { withGitHubToken } from './github-api-fetch.mjs'
+import { verifyOrgRelease } from './submission-org.mjs'
 
 const NO_PROVIDERS = { atoms: [], listed: [], submitted: [], problems: [] }
 
@@ -96,21 +98,54 @@ function requiredEnv(name) {
   return value
 }
 
-async function main() {
-  // The head repository is empty when the fork it came from has been deleted; that pull request is still
-  // checked as one from outside.
-  if ((process.env.B3D_HEAD_REPO ?? '') === requiredEnv('B3D_BASE_REPO')) {
-    console.log('The pull request comes from this repository, not a fork: no submission to check.')
-    return
-  }
-  const problems = await verifySubmission({
+function pullRequestFromEnv(builder) {
+  return {
     repoDir: process.cwd(),
     baseSha: requiredEnv('B3D_BASE_SHA'),
     headSha: requiredEnv('B3D_HEAD_SHA'),
     targetBranch: requiredEnv('B3D_TARGET_BRANCH'),
     fetchImpl: withGitHubToken(fetch, process.env.GITHUB_TOKEN),
-    builder: await importBuilderCore(),
-  })
+    builder,
+  }
+}
+
+// B3D_RELEASE_LOGIN is the account MAIN_INDEX_TOKEN belongs to. A branch name proves nothing, since
+// that token may name its branch anything, so the account decides. Until the login is set, no pull
+// request can show it is not the release token's, and each one into main is held to an org release.
+function releaseTokenLogin() {
+  const login = (process.env.B3D_RELEASE_LOGIN ?? '').toLowerCase()
+  if (login === '') console.error('MAIN_INDEX_TOKEN_LOGIN is not set, so this pull request is checked as an org release.')
+  return login
+}
+
+function releaseTokenIsInvolved() {
+  const releaseLogin = releaseTokenLogin()
+  if (releaseLogin === '') return true
+  const involvedLogins = [requiredEnv('B3D_PR_AUTHOR'), requiredEnv('B3D_TRIGGERED_BY')]
+  return involvedLogins.some((login) => login.toLowerCase() === releaseLogin)
+}
+
+function isOrgRelease() {
+  return requiredEnv('B3D_TARGET_BRANCH') === 'main' && releaseTokenIsInvolved()
+}
+
+// The head repository is empty when the fork it came from has been deleted; that pull request is still
+// checked as one from outside. A pull request of this repository into main that the release token
+// opened, or whose newest change it made, is an org release: that token may merge it once this is
+// green, so it is held to what a release writes. Any other one is maintainer work that a person merges.
+async function problemsOfPullRequest() {
+  const fromThisRepo = (process.env.B3D_HEAD_REPO ?? '') === requiredEnv('B3D_BASE_REPO')
+  if (fromThisRepo && !isOrgRelease()) return null
+  const pullRequest = pullRequestFromEnv(await importBuilderCore())
+  return fromThisRepo ? verifyOrgRelease(pullRequest) : verifySubmission(pullRequest)
+}
+
+async function main() {
+  const problems = await problemsOfPullRequest()
+  if (problems === null) {
+    console.log('The pull request is maintainer work from this repository: no submission to check.')
+    return
+  }
   problems.forEach((problem) => console.error(problem))
   if (problems.length > 0) process.exit(1)
   console.log('The submission checks out.')

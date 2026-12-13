@@ -48,11 +48,11 @@ tests. That is what you change here.
    one specific question and stop.
 2. **Scope it to a user story** and implement only what it needs.
 3. **Write the change** to the rules above.
-4. **Run the gate and make it green:** `bash scripts/check.sh`. It runs `node --test` over the assemble,
-   assemble-sign, verify-index, and verify-lists tooling, the workflow-pinning check, the em-dash guard
+4. **Run the gate and make it green:** `bash scripts/check.sh`. It runs `node --test` over every
+   `scripts/*.test.mjs`, the workflow-pinning check, the em-dash guard
    over `scripts/` + `atoms/` + the lists + `index.json` + this README, and shellcheck. The gate uses the
-   shared detectors from the `@bespok3d/tooling` npm package, so run `npm install` once to fetch them and
-   the builder before running the gate.
+   shared detectors from the `@bespok3d/tooling` npm package, so run `npm ci --ignore-scripts` once to
+   fetch them and the builder, exactly as `package-lock.json` pins them, before running the gate.
 5. **On a gate failure, fix the cause.** Never hand-wave a real smell away. If a detector is genuinely
    wrong about a line, the fix is a per-instance justified allow at the smell
    (`# gate-allow <metric>: <reason>`, with a reason that survives "why is THIS one ok?"), never a blanket

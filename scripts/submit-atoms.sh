@@ -22,6 +22,8 @@ readonly PUSH_PAUSE_SECONDS=10
 # shellcheck disable=SC2016
 readonly FORKS_QUERY='query($endCursor: String) { viewer { repositories(first: 100, isFork: true, ownerAffiliations: OWNER, after: $endCursor) { nodes { nameWithOwner parent { nameWithOwner } } pageInfo { hasNextPage endCursor } } } }'
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+source "$script_dir/git-token-auth.sh"
 
 # The fork can carry any name, so it is found by its parent, not guessed as <login>/main-index.
 existing_fork() {
@@ -102,7 +104,7 @@ main() {
     git switch -c "$branch"
     read -r -a selected_ids <<< "$B3D_SELECTED_IDS"
     B3D_SUBMISSION=pull-request node "$script_dir/register-atoms.mjs" "$atoms_dir" atoms "$B3D_RELEASE_KIND" "${selected_ids[@]}"
-    env -u GH_TOKEN npm install --ignore-scripts
+    env -u GH_TOKEN npm ci --ignore-scripts
     add_publisher_key "$key_file"
     env -u GH_TOKEN -u REGISTRY_SIGNING_KEY node scripts/assemble.mjs
     git restore -- index.json index.json.sig
@@ -122,7 +124,8 @@ main() {
     fi
     require_upstream_parent "$fork_repo"
     fork_owner="${fork_repo%%/*}"
-    git remote add contributor "https://x-access-token:${GH_TOKEN}@github.com/${fork_repo}.git"
+    use_git_token "$GH_TOKEN"
+    git remote add contributor "https://github.com/${fork_repo}.git"
     push_branch "$branch" "$push_attempts"
     pull_request="$(open_pull_request "$branch" "$fork_owner")"
     if [ -n "$pull_request" ]; then

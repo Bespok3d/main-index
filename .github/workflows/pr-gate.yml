@@ -4,36 +4,30 @@ name: pr-gate
 
 # Every pull request and every push to dev or main runs this repo's own gate. main-index's gate reuses
 # the shared detectors, which ship in the public npm package @bespok3d/tooling pinned in package.json,
-# so `npm install` fetches them with no secret, which is what lets a pull request from a fork pass it.
+# so `npm ci` fetches them with no secret, which is what lets a pull request from a fork pass it.
 on:
   pull_request:
   push:
     branches: [dev, main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: main-index
-      - uses: actions/setup-node@v7
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
-      - name: Install the builder and the shared gate tools from npm
+      - name: Install the builder and the shared gate tools from the lockfile
         working-directory: main-index
-        run: npm install
-      # Passed in because the sign/verify round trip SKIPS without a key, and a test that skips in CI
-      # proves nothing about the key that actually signs the published index.
-      #
-      # A pull request from a fork gets an empty secrets context, so this is empty there and the round
-      # trip skips, printing its reason. That is deliberate: a fork cannot be handed the signing key, and
-      # the rest of the gate is the only check an outside contributor gets, so it still runs. A fork PR
-      # being green therefore says the index assembles, NOT that the real key signs it. The push to main
-      # is where that is proven, and nothing publishes from a fork PR.
+        run: npm ci --ignore-scripts
       - name: Run the gate
         working-directory: main-index
-        env:
-          REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
         run: bash scripts/check.sh

@@ -9,6 +9,27 @@ This file starts with the index as it stood for app alpha 33. Anything before th
 
 ## Unreleased
 
+### Live releases are checked before they reach the Live list
+
+A Live release of one of the org's own plugins used to write its entry straight into the Live list.
+It now opens a pull request, and merges it itself only once the submission check has passed on it,
+so no one has to click merge and nothing reaches the Live list unchecked. That check now also
+covers every pull request into the Live list that the release's account opened or last changed:
+such a pull request may only change plugin entries and sub-list links, every entry must name the
+org key, and every plugin must point to an org release whose package that key signed. A release whose check cannot be read is not
+merged either. The release's GitHub token
+is no longer written into a git address, where a log could show it.
+
+### The index signing key is kept away from downloaded code
+
+The key that signs the index is now used in a job of its own that runs no code from this
+repository or from npm, only GitHub's own pinned file transfer and the runner's gpg. The
+tools that build the index install exactly the versions recorded in the repository, with their
+install scripts switched off, and every GitHub Action is pinned to one exact commit. The test
+workflows no longer get the signing key at all, and they can only read the repository. The job
+that writes the signed index back into the repository runs no downloaded code either, and it
+commits only the exact files the signing job signed.
+
 ### The submission check catches more
 
 A submitted plugin's list of plugins it cannot run beside must now match its signed package, as it

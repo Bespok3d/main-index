@@ -55,11 +55,15 @@ test('it runs again when a pull request is moved to the other branch', () => {
   assert.match(workflow, /types: \[opened, synchronize, reopened, edited\]/)
 })
 
+test('only a pull request into main reports the submission check a Live release waits for', () => {
+  assert.match(workflow, /\n {4}name: \$\{\{ github\.event\.pull_request\.base\.ref == 'main' && 'submission' \|\| 'submission-dev' \}\}\n/)
+})
+
 test('it checks out the target branch only, without keeping a token', () => {
   assert.match(workflow, /ref: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/)
   assert.match(workflow, /persist-credentials: false/)
   assert.equal(workflow.match(/actions\/checkout@/g).length, 1)
-  assert.doesNotMatch(workflow, /head\.ref|ref: \$\{\{ github\.event\.pull_request\.head/)
+  assert.doesNotMatch(workflow, /ref: \$\{\{ (github\.event\.pull_request\.head|github\.head_ref)/)
 })
 
 test('it holds read access and no secret', () => {
@@ -74,7 +78,7 @@ test('the check logs in to the GitHub API with the read-only workflow token', ()
 })
 
 test('install scripts never run', () => {
-  assert.match(workflow, /npm install --ignore-scripts/)
+  assert.match(workflow, /npm ci --ignore-scripts/)
 })
 
 test('no workflow expression is written into a shell line', () => {
@@ -87,6 +91,9 @@ test('it runs the submission check with the pull request as data', () => {
   assert.match(fetchStep(), /git fetch --no-tags origin "pull\/\$\{PR_NUMBER\}\/head"/)
   assert.match(workflow, /run: node scripts\/verify-submission\.mjs/)
   assert.match(workflow, /B3D_HEAD_REPO: \$\{\{ github\.event\.pull_request\.head\.repo\.full_name \}\}/)
+  assert.match(workflow, /B3D_PR_AUTHOR: \$\{\{ github\.event\.pull_request\.user\.login \}\}/)
+  assert.match(workflow, /B3D_TRIGGERED_BY: \$\{\{ github\.event\.sender\.login \}\}/)
+  assert.match(workflow, /B3D_RELEASE_LOGIN: \$\{\{ vars\.MAIN_INDEX_TOKEN_LOGIN \}\}/)
   assert.match(workflow, /B3D_TARGET_BRANCH: \$\{\{ github\.event\.pull_request\.base\.ref \}\}/)
 })
 

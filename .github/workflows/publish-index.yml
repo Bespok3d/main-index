@@ -1,0 +1,197 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: publish-index
+
+# Assembles, signs and commits one branch's index.json, for assemble.yml and resign.yml.
+#
+# The registry signing key only ever enters the sign job, and that job runs nothing from this repo or
+# from npm: no checkout, no install, only the runner's own gpg over the bytes the assemble job handed
+# it. A compromised dependency in the assemble or verify job can therefore never read the key. The
+# verify job proves the pair with verify-index.mjs, so a signature that does not check out against keys/
+# never reaches the apps. Only the publish job may write to the repository, and it installs and runs
+# nothing from npm, so no dependency ever holds that write token either. It commits only the bytes whose
+# hashes the sign job recorded, so a dependency in the verify job cannot swap the pair it hands on.
+on:
+  workflow_call:
+    inputs:
+      branch:
+        description: The branch whose index.json is assembled, signed and committed.
+        required: true
+        type: string
+      commit-message:
+        required: true
+        type: string
+      rerun-workflow:
+        description: The calling workflow file, started again when the branch moves during a run.
+        required: true
+        type: string
+    secrets:
+      REGISTRY_SIGNING_KEY:
+        required: true
+
+permissions: {}
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      source-sha: ${{ steps.assemble.outputs.source-sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.branch }}
+          path: main-index
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - name: Install the builder from the lockfile
+        working-directory: main-index
+        run: npm ci --ignore-scripts
+      - name: Assemble the unsigned index
+        id: assemble
+        working-directory: main-index
+        run: |
+          node scripts/assemble.mjs
+          echo "source-sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-index-${{ inputs.branch }}
+          path: main-index/index.json
+          if-no-files-found: error
+          retention-days: 1
+          # A rerun of the whole workflow uploads the same name again within this run.
+          overwrite: true
+
+  sign:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      index-sha256: ${{ steps.signed.outputs.index-sha256 }}
+      signature-sha256: ${{ steps.signed.outputs.signature-sha256 }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-index-${{ inputs.branch }}
+      - name: Sign index.json with the registry key
+        env:
+          REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
+        run: |
+          if [ -z "$REGISTRY_SIGNING_KEY" ]; then
+            echo "::error::REGISTRY_SIGNING_KEY is not set, so the index cannot be signed."
+            exit 1
+          fi
+          GNUPGHOME="$(mktemp -d)"
+          export GNUPGHOME
+          trap 'gpgconf --kill gpg-agent; rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$REGISTRY_SIGNING_KEY" | gpg --batch --quiet --import
+          gpg --batch --yes --armor --detach-sign --digest-algo SHA512 --output index.json.sig index.json
+      - name: Record what was signed
+        id: signed
+        run: |
+          echo "index-sha256=$(sha256sum index.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          echo "signature-sha256=$(sha256sum index.json.sig | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: index-signature-${{ inputs.branch }}
+          path: index.json.sig
+          if-no-files-found: error
+          retention-days: 1
+          # A rerun of the whole workflow uploads the same name again within this run.
+          overwrite: true
+
+  verify:
+    needs: [assemble, sign]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.assemble.outputs.source-sha }}
+          path: main-index
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - name: Install the builder from the lockfile
+        working-directory: main-index
+        run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-index-${{ inputs.branch }}
+          path: main-index
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index-signature-${{ inputs.branch }}
+          path: main-index
+      # The signature has to verify over the exact bytes about to be committed, against the org public
+      # key checked in under keys/, and the new expiry must lie in the future.
+      - name: Verify the signed index
+        working-directory: main-index
+        run: node scripts/verify-index.mjs
+
+  publish:
+    needs: [assemble, sign, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.assemble.outputs.source-sha }}
+          path: main-index
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-index-${{ inputs.branch }}
+          path: main-index
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index-signature-${{ inputs.branch }}
+          path: main-index
+      # The verify job ran dependencies that could reach this run's artifacts, so the files committed are
+      # held to the hashes the sign job, which runs none, recorded.
+      - name: Check the files are the ones the sign job signed
+        working-directory: main-index
+        env:
+          INDEX_SHA256: ${{ needs.sign.outputs.index-sha256 }}
+          SIGNATURE_SHA256: ${{ needs.sign.outputs.signature-sha256 }}
+        run: printf '%s  index.json\n%s  index.json.sig\n' "$INDEX_SHA256" "$SIGNATURE_SHA256" | sha256sum --check --strict -
+      - name: Commit the signed index.json
+        working-directory: main-index
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEX_BRANCH: ${{ inputs.branch }}
+          SOURCE_SHA: ${{ needs.assemble.outputs.source-sha }}
+          COMMIT_MESSAGE: ${{ inputs.commit-message }}
+          RERUN_WORKFLOW: ${{ inputs.rerun-workflow }}
+        run: |
+          git config user.name "bespok3d-bot"
+          git config user.email "bot@bespok3d.local"
+          git add -f index.json index.json.sig
+          if git diff --cached --quiet; then
+            echo "index unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "$COMMIT_MESSAGE"
+          source scripts/git-token-auth.sh
+          use_git_token "$GH_TOKEN"
+          if git push origin "HEAD:refs/heads/${INDEX_BRANCH}"; then
+            echo "pushed index.json to ${INDEX_BRANCH}"
+            exit 0
+          fi
+          git fetch origin "$INDEX_BRANCH"
+          if [ "$(git rev-parse FETCH_HEAD)" = "$SOURCE_SHA" ]; then
+            echo "::error::index.json push to ${INDEX_BRANCH} failed while the branch stood still."
+            exit 1
+          fi
+          # A newer commit landed while this index was signed, so this index is already out of date. A
+          # run started by the workflow token through workflow_dispatch is the one event that token may
+          # start, and it assembles the newer commit.
+          echo "::notice::${INDEX_BRANCH} moved during this run; a fresh run assembles the newer commit."
+          gh workflow run "$RERUN_WORKFLOW" --repo "$GITHUB_REPOSITORY" --ref "$INDEX_BRANCH"

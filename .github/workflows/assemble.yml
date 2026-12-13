@@ -2,11 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 name: assemble-index
 
-# When an atom changes (a plugin's CI commits atoms/<name>.atom.json), rebuild the published
-# index.json from all atoms and commit it. The app fetches this index.json. index.json is at the
-# repo root (not under atoms/), so committing it does not re-trigger this workflow.
+# When an atom changes (a plugin's release merges atoms/<name>.atom.json), rebuild the published
+# index.json from all atoms, sign it and commit it. The app fetches this index.json. index.json is at
+# the repo root (not under atoms/), so committing it does not re-trigger this workflow.
 #
-# Each branch signs its own index.json; the Staging app reads dev alongside Live's main.
+# Each branch signs its own index.json; the Staging app reads dev alongside Live's main. The work
+# itself, and the job that alone holds the signing key, live in publish-index.yml.
 on:
   push:
     branches: [main, dev]
@@ -16,50 +17,23 @@ on:
       - scripts/assemble.mjs
       - scripts/release-kind.mjs
       - .github/workflows/assemble.yml
+      - .github/workflows/publish-index.yml
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
-  assemble:
-    runs-on: ubuntu-latest
+  publish:
+    # Shared with resign.yml, so two runs never race to commit the same branch's index.json.
+    concurrency:
+      group: index-${{ github.ref_name }}
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: main-index
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-      - name: Install the builder from npm
-        working-directory: main-index
-        run: npm install
-      - name: Commit index.json
-        working-directory: main-index
-        env:
-          REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
-        run: |
-          git config user.name "bespok3d-bot"
-          git config user.email "bot@bespok3d.local"
-          for attempt in 1 2 3 4 5; do
-            node scripts/assemble.mjs
-            # A missing REGISTRY_SIGNING_KEY makes assemble.mjs drop the signature and still succeed,
-            # which would publish an index the app cannot verify while the run stayed green. Checking
-            # only that a .sig EXISTS passes just as happily for a signature over different bytes,
-            # which the app reads as tampering and refuses outright, so the check is the real one: the
-            # signature has to verify over the exact bytes about to be committed, against the org
-            # public key checked in under keys/.
-            node scripts/verify-index.mjs
-            git add -f index.json index.json.sig
-            if git diff --cached --quiet; then
-              echo "index unchanged; nothing to commit"
-              break
-            fi
-            git commit -m "assemble index.json"
-            git push && { echo "pushed index.json (attempt ${attempt})"; break; }
-            [ "$attempt" = 5 ] && { echo "index.json push failed after ${attempt} attempts"; exit 1; }
-            # Resync to the branch this run is assembling, never a hardcoded main: a hardcoded reset
-            # on a dev run would discard the very atom commits that triggered it.
-            echo "index.json push rejected; resyncing to remote ${GITHUB_REF_NAME} (attempt ${attempt})"
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-          done
+      actions: write
+    uses: ./.github/workflows/publish-index.yml
+    with:
+      branch: ${{ github.ref_name }}
+      commit-message: assemble index.json
+      rerun-workflow: assemble.yml
+    secrets:
+      REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}

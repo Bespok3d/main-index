@@ -47,7 +47,8 @@ per-package signature is needed while the org is the sole publisher.
 | Role | signs `index.json` in CI |
 
 The **private** half lives only as the `REGISTRY_SIGNING_KEY` Actions secret on this repo; it is
-never committed. A revocation certificate is held offline by the maintainer.
+never committed. Only the sign job of `.github/workflows/publish-index.yml` receives it, and that job
+checks out nothing and installs nothing. A revocation certificate is held offline by the maintainer.
 
 ## `lixnix-publisher.pub.asc`: LixNix publisher key
 

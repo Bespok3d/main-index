@@ -34,12 +34,13 @@ Required packages from org-owned sub-lists are also copied into the signed root 
 entries, including their download URLs and transitive dependencies. An RFID install can therefore
 find its U1 base packages even when the app cannot fetch that sub-list separately; assembly refuses
 an entry whose required package has no published archive. The sub-list remains linked in `lists`.
-A Live plugin CI commits its atom to `main`. A draft or prerelease opens an atom PR against `dev`;
-after merge the same `assemble-index` workflow signs `dev/index.json`. Live reads `main/index.json`;
+A Live plugin CI opens an atom PR against `main` and merges it once the submission check passes. A
+draft or prerelease opens an atom PR against `dev`; after merge the same `assemble-index` workflow
+signs `dev/index.json`. Live reads `main/index.json`;
 Staging also reads `dev/index.json` as a separate source. Neither index filters by release kind.
 
 Adding/updating a plugin = a change to one `atoms/<name>.atom.json` (the org's plugin CIs register
-theirs directly; contributors submit theirs from a fork by pull request). Atom sub-categorization may be
+theirs from a branch of this repository; contributors submit theirs from a fork by pull request). Atom sub-categorization may be
 introduced later; for now they live flat under `atoms/`.
 
 ## Atom registration
@@ -52,8 +53,12 @@ The [register-atoms Action](.github/actions/register-atoms/action.yml) registers
 from the finalized `*.atom.json` files in `atoms-dir` (default `dist`). `release-kind` picks the
 branch on both paths: `live` targets `main`, `prerelease` targets `dev`. `draft` targets `dev` on the
 direct path only; the pull-request path refuses it, since nobody else can download a draft.
-`submission: direct` is the default maintainer path and requires `token` with upstream write access:
-a Live release pushes to `main` with a rebase retry, a candidate opens a PR to `dev`.
+`submission: direct` is the default maintainer path and requires `token` with contents write and pull
+requests write on this repository. It pushes a branch here and opens a PR: a candidate's PR to `dev`
+waits for a maintainer, and a Live release's PR to `main` is merged by the release itself once the
+`submission` check is green on it, so nothing reaches the Live catalog unchecked and nobody has to
+click merge. A PR into `dev` reports its own `submission-dev` check, so it cannot stand in for that
+one. The token is sent to git as an auth header, never written into a URL.
 `submission: pull-request` requires only `contributor-token`, a classic token owned by the publisher;
 do not pass the maintainer `token`. The Action finds that account's fork of this repository by its
 parent, or creates one, validates the prospective index assembly and pushes a branch named
@@ -67,20 +72,37 @@ unresolved services. The `submission-check` workflow runs this repository's own 
 from a fork: it checks the changed files, each atom's publisher, release and conflicts, the package
 signature against the publisher's key, that the atom carries exactly the fields the builder writes from
 its signed package, as the package says them (so it cannot claim a service, drop a dependency or hide
-a root flag), and that no two plugins, in
-the index or in the PR, provide the same service. The signed index is published only after an accepted atom
-reaches upstream `main` or `dev`.
+a root flag), and that no two plugins, in the index or in the PR, provide the same service. A PR of
+this repository into `main` that the release token's account (the `MAIN_INDEX_TOKEN_LOGIN` repository
+variable) opened or last changed is an org release and gets a stricter check. While that variable is
+unset, every PR of this repository into `main` gets it. Such a PR may only add or change
+`atoms/*.atom.json` and `lists/<repo>.json`, every atom must name the Bespok3d list key as publisher
+and carry a plain version newer than the listed one, every atom but a collection, which has no
+package of its own, must point to a Bespok3d release whose package that key signed, and every list
+reference must point to the latest release of the org repository it is named after. Any other PR
+from a branch of this repository is maintainer work and is merged by a person. The signed index is
+published only after an accepted atom reaches upstream `main` or `dev`.
 
 `index.json` is published with a detached signature (`index.json.sig`) made by the org registry key,
 whose public half is committed at `keys/bespok3d-list.pub.asc` and pinned in the app. The app checks
 that signature before it shows anything from this list, so index and signature are one artifact: an
-index committed without re-signing it reads as tampering, not as an unsigned list. The assemble
-workflow refuses to publish a pair that does not check out.
+index committed without re-signing it reads as tampering, not as an unsigned list.
+
+The [publish-index workflow](.github/workflows/publish-index.yml) assembles, signs and commits one
+branch's index for both the assemble and the re-sign workflows, in four jobs. The first installs the
+tooling from `package-lock.json` with `npm ci --ignore-scripts` and assembles the unsigned index. The
+second is the only job that holds `REGISTRY_SIGNING_KEY`: it checks out nothing and installs nothing,
+and signs the handed-over bytes with the runner's own gpg, so no dependency of this repository can
+ever read the key. The third verifies the pair against `keys/` with read-only access and refuses a
+pair that does not check out. The fourth is the only job that may write: it commits the verified pair
+and installs nothing, so no dependency ever holds that token either. Every action in every workflow
+is pinned to a full commit SHA.
 
 ## Local
 
 ```sh
-node scripts/assemble.mjs        # rebuild index.json from atoms/
+npm ci --ignore-scripts          # the builder and tooling, exactly as package-lock.json pins them
+node scripts/assemble.mjs        # rebuild index.json from atoms/ (signed only if REGISTRY_SIGNING_KEY is set)
 node scripts/verify-index.mjs    # prove index.json.sig checks out over index.json
 node --test scripts/*.test.mjs   # the repo's own tests
 
@@ -130,7 +152,11 @@ incumbent Live atom on `main`. A candidate atom's version ends in `-pre`, or in 
 carries a build number; a Live atom's version is plain.
 Candidate registration opens a PR to `dev`; the PR workflow validates its prospective index, and
 merging triggers signed dev assembly. `MAIN_INDEX_TOKEN` needs contents write and pull requests
-write for this step. Live registration remains on `main`.
+write for this step. Live registration opens a PR to `main` the same way and merges it once the
+`submission` check passes on its head commit. That check holds only while a ruleset on `main` requires
+it, so the same token cannot merge or push around it. Such a ruleset also refuses the signed index
+the publish workflow pushes with the workflow's own token, which no ruleset can let past, so the index
+must first be pushed by a GitHub App the ruleset lets past.
 Draft-to-prerelease updates the same dev atom. Retries retain unrelated units and the publisher
 identity. Co-repositories keep their Live sub-list and register selected candidate atoms on dev.
 
