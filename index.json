@@ -1802,7 +1802,7 @@
     {
       "name": "u1-base-filament-detect",
       "title": "U1 Base: filament detect",
-      "version": "0.1.1",
+      "version": "0.1.2-pre",
       "description": "Part of the U1 Base Layer. On its own it changes nothing you can see: it opens the printer's filament detection to plugins so that other plugins can use it.\n\nWhat it opens:\n• A plugin can register a reader for a spool tag the stock firmware does not know, so its own tags fill in the filament details instead of being ignored.\n• A plugin can ask how many filament channels the printer has, and can set the filament details for one of them.\n\nWith no plugin registered, filament detection behaves exactly as it does today. Install this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
       "tagline": "Opens the printer's filament detection to plugins. Alone it changes nothing.",
       "category": "tuning",
@@ -1810,10 +1810,12 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": true,
       "published_at": "2026-08-22",
-      "updated_at": "2026-10-29",
+      "updated_at": "2026-12-12",
       "author": "bespoked",
       "attributions": "# Attributions - u1-base-filament-detect\n\n**Plugin author:** Bespok3d\n\nThe patch in this package is the Bespok3d project's own work. It is applied to Snapmaker's Klipper\nfork, which is GPL-3.0, so the patch is GPL-3.0-only as well.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Snapmaker's Klipper fork | Snapmaker and the Klipper contributors | GPL-3.0 | yes | no |\n",
       "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-filament-detect/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
       "requires": {
         "capabilities": [
           "klipper-generic"
@@ -1825,10 +1827,10 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "homepage": null,
-      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.1/u1-base-filament-detect-0.1.1-CHANGELOG.md",
-      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.1/u1-base-filament-detect-0.1.1-README.md",
-      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.1/u1-base-filament-detect-0.1.1.b3",
-      "release_kind": "live",
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.2-pre/u1-base-filament-detect-0.1.2-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.2-pre/u1-base-filament-detect-0.1.2-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.2-pre/u1-base-filament-detect-0.1.2-pre.b3",
+      "fingerprint": "1101d6a29d497c3eff6b4e82c83e2d7c40e542aed99a400b6a1702d8a02925f4",
       "deps": []
     },
     {
@@ -2212,5 +2214,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T14:07:02.466Z"
+  "expires": "2027-01-12T14:15:02.601Z"
 }
