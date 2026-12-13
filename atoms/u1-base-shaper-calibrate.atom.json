@@ -1,0 +1,39 @@
+{
+  "name": "u1-base-shaper-calibrate",
+  "title": "U1 Base: shaper calibrate",
+  "version": "0.1.1-pre",
+  "description": "Part of the U1 Base Layer. It updates the printer's input shaper calculation so very low frequency noise in a measurement no longer skews the result.\n\nWhat changes:\n• Frequencies below the useful range are damped before the shaper is chosen, so calibration picks a shaper that matches how the printer really moves.\n\nInstall this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
+  "tagline": "Newer Klipper input shaper calculation, so calibration is not skewed by low frequency noise.",
+  "category": "tuning",
+  "channel": "stable",
+  "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+  "printer_specific": true,
+  "published_at": "2026-08-24",
+  "updated_at": "2026-12-12",
+  "author": "bespoked",
+  "attributions": "# Attributions - u1-base-shaper-calibrate\n\n**Plugin author:** Dmitry Butyugin (upstream Klipper commit) and paxx12 (Extended Firmware overlay `11-patch-klipper`), packaged by Bespok3d\n\nAn upstream Klipper input shaper fix the stock firmware predates.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Klipper | Kevin O'Connor and the Klipper contributors | GPL-3.0 | yes | yes |\n| shaper_calibrate low frequency damping | Dmitry Butyugin | GPL-3.0 | yes | yes |\n| Extended Firmware overlay `11-patch-klipper` | paxx12 | GPL-3.0 | no | yes |\n\nThese fragments come from the Extended Firmware overlay `11-patch-klipper`, GPL-3.0-only, and stay\nunder that licence. The licence text and the provenance note are in `vendor/klipper-motion-patches/`\nat the root of this repository. They were carried here unchanged from the `klipper-motion` plugin,\nwhich used to apply them itself.\n\nUpstream: https://github.com/Klipper3d/klipper\n\n",
+  "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-shaper-calibrate/doc/LICENSE",
+  "declares_root": false,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ]
+  },
+  "provides": [
+    "u1-base-shaper-calibrate"
+  ],
+  "conflicts": [],
+  "min_daemon_version": "0.14.0",
+  "homepage": null,
+  "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-shaper-calibrate-v0.1.1-pre/u1-base-shaper-calibrate-0.1.1-pre-CHANGELOG.md",
+  "require": [
+    {
+      "service": "migrate-patch",
+      "cardinality": "one"
+    }
+  ],
+  "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-shaper-calibrate-v0.1.1-pre/u1-base-shaper-calibrate-0.1.1-pre-README.md",
+  "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-shaper-calibrate-v0.1.1-pre/u1-base-shaper-calibrate-0.1.1-pre.b3",
+  "fingerprint": "5d756d5147bc55724e488c0fa14f43b98e50762e8ceb34ef661fe0da95ccd29e"
+}
