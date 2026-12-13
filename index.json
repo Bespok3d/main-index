@@ -201,6 +201,40 @@
       "deps": []
     },
     {
+      "name": "filaman-ui",
+      "title": "FilaMan card",
+      "version": "0.1.0-pre",
+      "description": "A FilaMan card in Fluidd and Mainsail: the spool FilaMan has on each extruder, with its colour and the filament left, a button to clear a spool and one to send the spools again. It only shows on a printer where FilaMan runs.",
+      "tagline": "FilaMan's spools on the Fluidd and Mainsail dashboard.",
+      "category": "filament",
+      "channel": "stable",
+      "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+      "printer_specific": false,
+      "published_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "author": "ManuelW77",
+      "attributions": "# Attributions - filaman-ui\n\n**Plugin author:** ManuelW77 (the FilaMan card), packaged as a UI plugin by Bespok3d\n\nShows FilaMan's spools in Fluidd and Mainsail.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| FilaMan card for Fluidd | ManuelW77 | GPL-3.0 | yes | yes |\n| FilaMan | ManuelW77 | see the filaman plugin | yes, for the card to show | no |\n| switchboard | unlucio and the Bespok3d contributors | GPL-3.0 | yes | no |\n\nThe card started as ManuelW77's floating FilaMan card for Fluidd. This package carries the same card as\na switchboard UI plugin, so it shows in Fluidd and in Mainsail. FilaMan itself comes from the\nfilaman plugin, and switchboard from the Fluidd or Mainsail plugin.\n",
+      "license_url": "https://github.com/Bespok3d/fluidd-plugin/blob/dev/filaman-ui/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
+      "requires": {
+        "capabilities": [
+          "klipper-generic"
+        ]
+      },
+      "provides": [],
+      "conflicts": [],
+      "min_daemon_version": "0.16.0",
+      "homepage": "https://github.com/Bespok3d/fluidd-plugin",
+      "changelog_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/plugin-filaman-ui-v0.1.0-pre/filaman-ui-0.1.0-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/plugin-filaman-ui-v0.1.0-pre/filaman-ui-0.1.0-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/plugin-filaman-ui-v0.1.0-pre/filaman-ui-0.1.0-pre.b3",
+      "fingerprint": "0a4cc4b897063c026395e567366c51478aaaaa926bc7e6ed0bc75247209bd97d",
+      "deps": [
+        "fluidd"
+      ]
+    },
+    {
       "name": "fluidd",
       "title": "Fluidd",
       "version": "0.3.0-pre",
@@ -1998,5 +2032,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T13:50:13.934Z"
+  "expires": "2027-01-12T13:53:35.452Z"
 }
