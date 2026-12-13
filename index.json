@@ -1507,6 +1507,85 @@
       ]
     },
     {
+      "name": "spools-and-tools",
+      "title": "Spools and Tools",
+      "version": "0.1.0-pre",
+      "description": "A panel in Fluidd and Mainsail for any tool changer: one card per tool, with the attached tool marked, Attach, Detach, Load and Unload buttons, the spool on each tool picked in the UI's own spool dialog, and the print tools each tool feeds. The printer is detected or picked in the config (Snapmaker U1, or any Klipper tool changer), and so are the integrations (Spoolman). The tools also show as AFC lanes, so the print screen of Fluidd and Mainsail maps a print's tools to the spools before it starts; the stock AFC panel is hidden, since the Spools and Tools panel already shows the spools. On the Snapmaker U1, a print started from Fluidd, Mainsail or the slicer tells the printer which extruders it uses, so the printer loads their filament itself.",
+      "tagline": "A Spools and Tools panel for any tool changer.",
+      "category": "filament",
+      "channel": "testing",
+      "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+      "printer_specific": false,
+      "published_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "author": "bespoked",
+      "attributions": "# Attributions - spools-and-tools\n\n**Plugin author:** Bespok3d\n\nA Spools and Tools panel for Fluidd and Mainsail.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Lucide icons | Lucide contributors | ISC | no | yes |\n| Extended Firmware overlay `31-feature-afc-lite` | paxx12 | GPL-3.0 | no | yes |\n\nThe panel draws a few Lucide icon shapes, copied into its bundled file.\n\nThe Klipper extras `AFC.py`, `spools_and_tools_afc_lane.py` and `spools_and_tools_afc_unit.py`\nare built from the Extended Firmware overlay `31-feature-afc-lite` (paxx12), GPL-3.0, changed\nhere to give one lane per tool of any tool changer.\n",
+      "license_url": "https://github.com/Bespok3d/spools-and-tools/blob/dev/spools-and-tools/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
+      "requires": {
+        "capabilities": [
+          "klipper-generic"
+        ]
+      },
+      "provides": [],
+      "conflicts": [
+        "afc-lite"
+      ],
+      "min_daemon_version": "0.16.0",
+      "config": [
+        {
+          "key": "SPOOLS_AND_TOOLS_PRINTER",
+          "label": "Printer",
+          "type": "select",
+          "options": [
+            "auto",
+            "generic",
+            "snapmaker-u1"
+          ],
+          "default": "auto",
+          "hint": "auto: the panel finds the printer itself. generic: any Klipper tool changer, one tool per extruder. snapmaker-u1: the Snapmaker U1.",
+          "userEditable": true,
+          "scope": "printer"
+        },
+        {
+          "key": "SPOOLS_AND_TOOLS_INTEGRATIONS",
+          "label": "Integrations",
+          "type": "select",
+          "options": [
+            "auto",
+            "spoolman",
+            "none"
+          ],
+          "default": "auto",
+          "hint": "auto: every integration the printer has is used. spoolman: only Spoolman. none: no spool manager.",
+          "userEditable": true,
+          "scope": "printer"
+        },
+        {
+          "key": "SPOOLS_AND_TOOLS_SPOOLMAN_UNREACHABLE",
+          "label": "When Spoolman does not answer",
+          "type": "select",
+          "options": [
+            "warn",
+            "try-others",
+            "nothing"
+          ],
+          "default": "warn",
+          "hint": "warn: the panel says so and offers to use the other sources. try-others: the panel uses the other sources at once. nothing: the panel keeps Spoolman.",
+          "userEditable": true,
+          "scope": "printer"
+        }
+      ],
+      "changelog_url": "https://github.com/Bespok3d/spools-and-tools/releases/download/plugin-spools-and-tools-v0.1.0-pre/spools-and-tools-0.1.0-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/spools-and-tools/releases/download/plugin-spools-and-tools-v0.1.0-pre/spools-and-tools-0.1.0-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/spools-and-tools/releases/download/plugin-spools-and-tools-v0.1.0-pre/spools-and-tools-0.1.0-pre.b3",
+      "fingerprint": "0f64016d4fced5fecf273778e64c4b2ae6bb1fbd1abbb718914429d449880ac5",
+      "deps": [
+        "fluidd"
+      ]
+    },
+    {
       "name": "tailscale",
       "title": "Tailscale",
       "version": "0.1.3-pre",
@@ -2050,5 +2129,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T13:56:27.590Z"
+  "expires": "2027-01-12T14:00:58.452Z"
 }
