@@ -1902,6 +1902,107 @@
       "deps": []
     },
     {
+      "name": "u1-base-resonance-tester",
+      "title": "U1 Base: resonance tester",
+      "version": "0.1.2-pre",
+      "description": "Part of the U1 Base Layer. It brings the printer's resonance measurement up to date with newer Klipper code, so input shaper calibration measures what the printer really does.\n\nWhat changes:\n• TEST_RESONANCES can use an accelerometer other than the stock one, and its acceleration per hertz can be set from the command.\n• A gentler sweeping vibrations test runs alongside the pulse test.\n• The sweep uses the frequency range the printer is set up for instead of a fixed one.\n\nInstall this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
+      "tagline": "Newer Klipper resonance measurement, for more accurate input shaper calibration.",
+      "category": "tuning",
+      "channel": "stable",
+      "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+      "printer_specific": true,
+      "published_at": "2026-08-24",
+      "updated_at": "2026-12-12",
+      "author": "bespoked",
+      "attributions": "# Attributions - u1-base-resonance-tester\n\n**Plugin author:** MRX8024, Dmitry Butyugin and Kevin O'Connor (upstream Klipper commits) and paxx12 (Extended Firmware overlay `11-patch-klipper`), packaged by Bespok3d\n\nUpstream Klipper resonance measurement fixes the stock firmware predates, plus one Snapmaker specific fixup.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Klipper | Kevin O'Connor and the Klipper contributors | GPL-3.0 | yes | yes |\n| resonance_tester chip selection and accel_per_hz | MRX8024 | GPL-3.0 | yes | yes |\n| resonance_tester sweeping vibrations test | Dmitry Butyugin | GPL-3.0 | yes | yes |\n| Extended Firmware overlay `11-patch-klipper` | paxx12 | GPL-3.0 | no | yes |\n\nThese fragments come from the Extended Firmware overlay `11-patch-klipper`, GPL-3.0-only, and stay\nunder that licence. The licence text and the provenance note are in `vendor/klipper-motion-patches/`\nat the root of this repository. They were carried here unchanged from the `klipper-motion` plugin,\nwhich used to apply them itself.\n\nUpstream: https://github.com/Klipper3d/klipper\n\n",
+      "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-resonance-tester/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
+      "requires": {
+        "capabilities": [
+          "klipper-generic"
+        ]
+      },
+      "provides": [
+        "u1-base-resonance-tester"
+      ],
+      "conflicts": [],
+      "min_daemon_version": "0.14.0",
+      "homepage": null,
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-resonance-tester-v0.1.2-pre/u1-base-resonance-tester-0.1.2-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-resonance-tester-v0.1.2-pre/u1-base-resonance-tester-0.1.2-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-resonance-tester-v0.1.2-pre/u1-base-resonance-tester-0.1.2-pre.b3",
+      "fingerprint": "14d521c2dd1cf507d9c3f35ee1080aaa28220c65eb2f7e1d371730d29ca06c6e",
+      "deps": [
+        "u1-base-toolhead",
+        "u1-base-shaper-calibrate"
+      ]
+    },
+    {
+      "name": "u1-base-shaper-calibrate",
+      "title": "U1 Base: shaper calibrate",
+      "version": "0.1.0",
+      "description": "Part of the U1 Base Layer. It updates the printer's input shaper calculation so very low frequency noise in a measurement no longer skews the result.\n\nWhat changes:\n• Frequencies below the useful range are damped before the shaper is chosen, so calibration picks a shaper that matches how the printer really moves.\n\nInstall this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
+      "tagline": "Newer Klipper input shaper calculation, so calibration is not skewed by low frequency noise.",
+      "category": "tuning",
+      "channel": "stable",
+      "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+      "printer_specific": true,
+      "published_at": "2026-08-24",
+      "updated_at": "2026-08-24",
+      "author": "bespoked",
+      "attributions": "# Attributions - u1-base-shaper-calibrate\n\n**Plugin author:** Dmitry Butyugin (upstream Klipper commit) and paxx12 (Extended Firmware overlay `11-patch-klipper`), packaged by Bespok3d\n\nAn upstream Klipper input shaper fix the stock firmware predates.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Klipper | Kevin O'Connor and the Klipper contributors | GPL-3.0 | yes | yes |\n| shaper_calibrate low frequency damping | Dmitry Butyugin | GPL-3.0 | yes | yes |\n| Extended Firmware overlay `11-patch-klipper` | paxx12 | GPL-3.0 | no | yes |\n\nThese fragments come from the Extended Firmware overlay `11-patch-klipper`, GPL-3.0-only, and stay\nunder that licence. The licence text and the provenance note are in `vendor/klipper-motion-patches/`\nat the root of this repository. They were carried here unchanged from the `klipper-motion` plugin,\nwhich used to apply them itself.\n\nUpstream: https://github.com/Klipper3d/klipper\n\n",
+      "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-shaper-calibrate/doc/LICENSE",
+      "requires": {
+        "capabilities": [
+          "klipper-generic"
+        ]
+      },
+      "provides": [
+        "u1-base-shaper-calibrate"
+      ],
+      "conflicts": [],
+      "min_daemon_version": "0.14.0",
+      "homepage": null,
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-shaper-calibrate-v0.1.0/u1-base-shaper-calibrate-0.1.0-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-shaper-calibrate-v0.1.0/u1-base-shaper-calibrate-0.1.0-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-shaper-calibrate-v0.1.0/u1-base-shaper-calibrate-0.1.0.b3",
+      "deps": []
+    },
+    {
+      "name": "u1-base-toolhead",
+      "title": "U1 Base: toolhead",
+      "version": "0.1.1",
+      "description": "Part of the U1 Base Layer. It brings the printer's motion planner up to date with newer Klipper code, so fast moves stay accurate and a little quieter.\n\nWhat changes:\n• Improved cornering maths keeps fast direction changes accurate.\n• A move can ask the planner to hold the speed down going into the next corner.\n• The planner reacts a touch sooner, trimming small stutters on detailed models.\n\nInstall this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
+      "tagline": "Newer Klipper motion planning, for smoother and quieter moves.",
+      "category": "tuning",
+      "channel": "stable",
+      "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+      "printer_specific": true,
+      "published_at": "2026-08-24",
+      "updated_at": "2026-12-07",
+      "author": "bespoked",
+      "attributions": "# Attributions - u1-base-toolhead\n\n**Plugin author:** Kevin O'Connor and Dmitry Butyugin (upstream Klipper commits) and paxx12 (Extended Firmware overlay `11-patch-klipper`), packaged by Bespok3d\n\nUpstream Klipper motion planner fixes the stock firmware predates.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Klipper | Kevin O'Connor and the Klipper contributors | GPL-3.0 | yes | yes |\n| toolhead cornering and lookahead commits | Kevin O'Connor and Dmitry Butyugin | GPL-3.0 | yes | yes |\n| Extended Firmware overlay `11-patch-klipper` | paxx12 | GPL-3.0 | no | yes |\n\nThese fragments come from the Extended Firmware overlay `11-patch-klipper`, GPL-3.0-only, and stay\nunder that licence. The licence text and the provenance note are in `vendor/klipper-motion-patches/`\nat the root of this repository. They were carried here unchanged from the `klipper-motion` plugin,\nwhich used to apply them itself. The two `-v2.2` fragments were rebased onto Snapmaker firmware 2.2.0\nby the Bespok3d project on 2026-12-07; each says so in its header.\n\nUpstream: https://github.com/Klipper3d/klipper\n\n",
+      "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-toolhead/doc/LICENSE",
+      "requires": {
+        "capabilities": [
+          "klipper-generic"
+        ]
+      },
+      "provides": [
+        "u1-base-toolhead"
+      ],
+      "conflicts": [],
+      "min_daemon_version": "0.14.0",
+      "homepage": null,
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.1/u1-base-toolhead-0.1.1-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.1/u1-base-toolhead-0.1.1-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.1/u1-base-toolhead-0.1.1.b3",
+      "fingerprint": "f5f47ffd256cfdc24a0fa9149512cae1c006fd9eb32eed4b8bd6ccdb85846956",
+      "release_kind": "live",
+      "deps": []
+    },
+    {
       "name": "u1-gcode-colors",
       "title": "U1 G-code Preview Colors",
       "version": "0.1.3-pre",
@@ -2219,5 +2320,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T14:20:57.414Z"
+  "expires": "2027-01-12T14:23:55.762Z"
 }
