@@ -1,0 +1,73 @@
+{
+  "name": "moonraker-notify",
+  "title": "Print Notifications",
+  "version": "0.1.1-pre",
+  "description": "Sends a push notification when a print finishes, fails, or errors, using Moonraker's [notifier] and the Apprise library. Apprise speaks to about a hundred services from one address: Telegram, Discord, Slack, ntfy, Pushover, email, Matrix, Home Assistant, and more. Paste the Apprise URL for your service (e.g. tgram://{bot_token}/{chat_id}, or ntfy://ntfy.sh/ followed by a topic name only you know) and pick which events to be told about. The Apprise library is baked into the package and linked into Moonraker's interpreter at install; no pip ever runs on the printer.",
+  "tagline": "Get a ping on your phone or chat when a print finishes or fails.",
+  "category": "system",
+  "channel": "stable",
+  "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+  "printer_specific": false,
+  "published_at": "2026-06-09",
+  "updated_at": "2026-12-13",
+  "author": "bespoked",
+  "attributions": "# Attributions - moonraker-notify\n\n**Plugin author:** Bespok3d, vendoring Apprise (Chris Caron) and its dependencies; Apprise on the U1 was first done in the Extended Firmware overlay `12-patch-moonraker` (paxx12)\n\nSends print notifications through Moonraker's notifier.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Apprise | Chris Caron (caronc) and contributors | BSD-2-Clause | yes | yes |\n| Python-Markdown | the Python-Markdown project | BSD-3-Clause | yes | yes |\n| Click | the Pallets project | BSD-3-Clause | yes | yes |\n| Requests | Kenneth Reitz and the Requests contributors | Apache-2.0 | yes | yes |\n| urllib3 | Andrey Petrov and the urllib3 contributors | MIT | yes | yes |\n| charset-normalizer | Ahmed Tahri and contributors | MIT | yes | yes |\n| idna | Kim Davies and contributors | BSD-3-Clause | yes | yes |\n| certifi | Kenneth Reitz and the certifi contributors | MPL-2.0 | yes | yes |\n| PyYAML | Ingy dot Net, Kirill Simonov and contributors | MIT | yes | yes |\n| OAuthLib | the OAuthLib contributors | BSD-3-Clause | yes | yes |\n| Requests-OAuthlib | the Requests-OAuthlib contributors | ISC | yes | yes |\n\nApprise and its dependencies are shipped inside this plugin so Moonraker's `[notifier]` can import\nthem. Upstream: https://github.com/caronc/apprise\n\nPorted from the Extended Firmware overlay `12-patch-moonraker` (paxx12), GPL-3.0.\n\n## Copyright notices\n\nReproduced because these licences require the notice to travel with the code. The full licence texts\nare in `LICENSES/` at the root of this repo. Each line is read from the package's own licence file\ninside `files/site-packages/*.dist-info/`.\n\n| Component | Licence | Copyright notice, as the component states it |\n| --- | --- | --- |\n| Apprise | BSD-2-Clause | `Copyright (c) 2026, Chris Caron <lead2gold@gmail.com>` |\n| Python-Markdown | BSD-3-Clause | `Copyright 2004 Manfred Stienstra (the original version)`, `Copyright 2004, 2005, 2006 Yuri Takhteyev (v. 0.2-1.6b)`, `Copyright 2007, 2008 The Python Markdown Project (v. 1.7 and later)` |\n| Click | BSD-3-Clause | `Copyright 2014 Pallets` |\n| Requests | Apache-2.0 | `Copyright 2019 Kenneth Reitz` |\n| urllib3 | MIT | `Copyright (c) 2008-2020 Andrey Petrov and contributors.` |\n| charset-normalizer | MIT | `Copyright (c) 2025 TAHRI Ahmed R.` |\n| idna | BSD-3-Clause | `Copyright (c) 2013-2026, Kim Davies and contributors.` |\n| certifi | MPL-2.0 | the package states no copyright line, and MPL-2.0 does not require one |\n| PyYAML | MIT | `Copyright (c) 2006-2016 Kirill Simonov`, `Copyright (c) 2017-2021 Ingy döt Net` |\n| OAuthLib | BSD-3-Clause | `Copyright (c) The OAuthlib Community` |\n| Requests-OAuthlib | ISC | `Copyright (c) 2014 Kenneth Reitz.` |\n",
+  "license_url": "https://github.com/Bespok3d/u1-extras/blob/dev/moonraker-notify/doc/LICENSE",
+  "declares_root": false,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ],
+    "variables": [
+      {
+        "name": "APPRISE_URL",
+        "description": "Apprise URL for your notification service (e.g. tgram://{bot_token}/{chat_id})",
+        "required": true
+      }
+    ]
+  },
+  "provides": [
+    "moonraker-notify"
+  ],
+  "conflicts": [],
+  "min_daemon_version": "0.10.33",
+  "config": [
+    {
+      "key": "NOTIFY_NAME",
+      "label": "Notifier name",
+      "type": "text",
+      "default": "phone",
+      "hint": "A label for this destination; you can install more than one.",
+      "userEditable": true
+    },
+    {
+      "key": "APPRISE_URL",
+      "label": "Apprise URL",
+      "type": "text",
+      "required": true,
+      "placeholder": "tgram://{bot_token}/{chat_id}",
+      "secret": true,
+      "hint": "Your service's Apprise URL. See github.com/caronc/apprise for the format per service. Anyone who knows an ntfy topic name can read it, so pick one nobody can guess.",
+      "userEditable": true
+    },
+    {
+      "key": "NOTIFY_EVENTS",
+      "label": "Notify on",
+      "type": "select",
+      "options": [
+        "complete,error,cancelled",
+        "error,cancelled",
+        "*"
+      ],
+      "default": "complete,error,cancelled",
+      "hint": "Which print events trigger a notification.",
+      "userEditable": true
+    }
+  ],
+  "changelog_url": "https://github.com/Bespok3d/u1-extras/releases/download/plugin-moonraker-notify-v0.1.1-pre/moonraker-notify-0.1.1-pre-CHANGELOG.md",
+  "require": [],
+  "doc_url": "https://github.com/Bespok3d/u1-extras/releases/download/plugin-moonraker-notify-v0.1.1-pre/moonraker-notify-0.1.1-pre-README.md",
+  "download_url": "https://github.com/Bespok3d/u1-extras/releases/download/plugin-moonraker-notify-v0.1.1-pre/moonraker-notify-0.1.1-pre.b3",
+  "fingerprint": "2b19154494f4e608821b708c6f382deeceff1db06c04172c1859ce533f11b07e"
+}
