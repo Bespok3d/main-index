@@ -1324,7 +1324,7 @@
     {
       "name": "spoolman",
       "title": "Spoolman Bridge",
-      "version": "0.1.41-pre",
+      "version": "0.2.0-pre",
       "description": "Spoolman for the U1 multi-tool: the active spool follows the tag the printer reads or the spool you pick, color and material reach the screen and AFC panel, tags are matched by their hardware UID, and you can record which printer each spool is on. Filament length per print is logged automatically.",
       "tagline": "Zero-config Spoolman: active spool always tracked.",
       "category": "filament",
@@ -1332,13 +1332,58 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": false,
       "published_at": "2025-09-20",
-      "updated_at": "2026-08-17",
+      "updated_at": "2026-12-01",
       "author": "bespoked",
       "attributions": "# Attributions - spoolman\n\n**Plugin author:** Bespok3d (unlucio). This is a Klipper and Moonraker helper that talks to a Spoolman server; Spoolman itself is Daniel Hultgren (Donkie) and contributors, and none of its code is here\n\nConnects the printer to a Spoolman filament server.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Spoolman | Daniel Hultgren (Donkie) and contributors | AGPL-3.0 | yes | no |\n\nSpoolman runs on your own machine or server; nothing from it ships inside this plugin. The Moonraker\nproxy component here is written from scratch. Upstream: https://github.com/Donkie/Spoolman\n",
       "license_url": "https://github.com/Bespok3d/spoolman-klipper-helper/blob/main/spoolman/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
       "requires": {
         "capabilities": [
           "klipper-generic"
+        ],
+        "variables": [
+          {
+            "name": "SPOOLMAN_SERVER",
+            "description": "Whole Spoolman address, protocol and all, e.g. https://spoolman.example.org or http://192.168.1.50:8000",
+            "required": true
+          },
+          {
+            "name": "SPOOLMAN_MODE",
+            "description": "How the active spool is chosen: auto (RFID first) or manual.",
+            "required": false,
+            "default": "auto"
+          },
+          {
+            "name": "SPOOLMAN_LOGGING",
+            "description": "Log verbosity: error, info, warn, verbose, or debug.",
+            "required": false,
+            "default": "info"
+          },
+          {
+            "name": "SPOOLMAN_TRACK_LOCATION",
+            "description": "Write this printer's name into a loaded spool's Spoolman location, and clear it on unload.",
+            "required": false,
+            "default": "false"
+          },
+          {
+            "name": "SPOOLMAN_LOCATION",
+            "description": "This printer's name, written to a loaded spool's Spoolman location field.",
+            "required": false,
+            "default": ""
+          },
+          {
+            "name": "SPOOLMAN_OVERRIDES_TAG",
+            "description": "Who wins when a lane has both an RFID tag and a spool picked in Spoolman. Off, the tag wins. On, Spoolman wins.",
+            "required": false,
+            "default": "false"
+          },
+          {
+            "name": "SPOOLMAN_SUBTYPE_SOURCES",
+            "description": "Where the sub-type is read from, first match wins: a sub_type field you added in Spoolman, the variant field the extended firmware writes, or the filament name itself.",
+            "required": false,
+            "default": "sub_type,variant,name_inferred"
+          }
         ]
       },
       "provides": [
@@ -1536,9 +1581,10 @@
           "scope": "global"
         }
       ],
-      "changelog_url": "https://github.com/Bespok3d/spoolman-klipper-helper/releases/download/plugin-spoolman-v0.1.41-pre/spoolman-0.1.41-pre-CHANGELOG.md",
-      "doc_url": "https://github.com/Bespok3d/spoolman-klipper-helper/releases/download/plugin-spoolman-v0.1.41-pre/spoolman-0.1.41-pre-README.md",
-      "download_url": "https://github.com/Bespok3d/spoolman-klipper-helper/releases/download/plugin-spoolman-v0.1.41-pre/spoolman-0.1.41-pre.b3",
+      "changelog_url": "https://github.com/Bespok3d/spoolman-klipper-helper/releases/download/plugin-spoolman-v0.2.0-pre/spoolman-0.2.0-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/spoolman-klipper-helper/releases/download/plugin-spoolman-v0.2.0-pre/spoolman-0.2.0-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/spoolman-klipper-helper/releases/download/plugin-spoolman-v0.2.0-pre/spoolman-0.2.0-pre.b3",
+      "fingerprint": "be5e2c441cd2f1d82d0e3acddc4bcd91e1215a93fb0160d162d987dccc4a0eea",
       "deps": [
         "rfid-ntag"
       ]
@@ -2166,5 +2212,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T14:03:58.405Z"
+  "expires": "2027-01-12T14:07:02.466Z"
 }
