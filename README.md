@@ -82,8 +82,8 @@ node scripts/assemble.mjs        # rebuild index.json from atoms/
 node scripts/verify-index.mjs    # prove index.json.sig checks out over index.json
 node --test scripts/*.test.mjs   # the repo's own tests
 
-# Every sub-list this index links to, checked the way the app checks it. Needs a token that can read
-# the org's plugin repos, because they are private.
+# Every sub-list this index links to, checked the way the app checks it. The token goes to the GitHub
+# API alone, for a list named by a github: ref; a release-asset list is read without it.
 GITHUB_TOKEN=$(gh auth token) node scripts/verify-lists.mjs
 ```
 

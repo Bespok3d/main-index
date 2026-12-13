@@ -10,15 +10,11 @@ import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { importBuilderCore } from './assemble.mjs'
+import { withGitHubToken } from './github-api-fetch.mjs'
 import { SERVED_LIST_HEADERS, servedListUrl } from './list-ref-url.mjs'
 
-function readerHeaders() {
-  const token = process.env.GITHUB_TOKEN
-  return token ? { ...SERVED_LIST_HEADERS, Authorization: `Bearer ${token}` } : SERVED_LIST_HEADERS
-}
-
 async function fetchServed(url) {
-  const response = await fetch(url, { headers: readerHeaders() })
+  const response = await withGitHubToken(fetch, process.env.GITHUB_TOKEN)(url, { headers: SERVED_LIST_HEADERS })
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`${url} answered ${response.status}`)
 

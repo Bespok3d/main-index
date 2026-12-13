@@ -73,3 +73,39 @@ test('a list signed over other bytes is reported as refused, not as unsigned', a
 
   assert.match(verdict, /does not check out/)
 })
+
+// The token reads the org's private repos, so it must reach the GitHub API alone. A release-asset list is
+// served from github.com and handed on to a download host, and either could keep a token sent to it.
+async function authorizationsSentFor(listUrl) {
+  const realFetch = globalThis.fetch
+  const realToken = process.env.GITHUB_TOKEN
+  const authorizationByUrl = new Map()
+  globalThis.fetch = async function recordingFetch(url, request) {
+    authorizationByUrl.set(url, request?.headers?.Authorization)
+    if (url.endsWith('.sig')) return { status: 404, ok: false }
+
+    return { status: 200, ok: true, arrayBuffer: async () => new ArrayBuffer(0) }
+  }
+  process.env.GITHUB_TOKEN = 'reader-token'
+  try {
+    await verdictForList(listUrl, '', await importBuilderCore())
+
+    return authorizationByUrl
+  } finally {
+    globalThis.fetch = realFetch
+    if (realToken === undefined) delete process.env.GITHUB_TOKEN
+    else process.env.GITHUB_TOKEN = realToken
+  }
+}
+
+test('the token goes with a list read from the GitHub API', async () => {
+  const sent = await authorizationsSentFor(A_LIST)
+
+  assert.deepEqual([...sent.values()], ['Bearer reader-token', 'Bearer reader-token'])
+})
+
+test('the token never goes to the host a release-asset list is served from', async () => {
+  const sent = await authorizationsSentFor('https://github.com/Bespok3d/networking/releases/latest/download/index.json')
+
+  assert.deepEqual([...sent.values()], [undefined, undefined])
+})
