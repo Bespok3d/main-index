@@ -55,7 +55,7 @@ function versionProblem(atom, baseAtom) {
 
 // A Staging build reaches users of the Live index only through main, so it belongs on dev.
 function branchProblem(atom, targetBranch) {
-  return targetBranch === 'main' && atom.version.includes('-pre') ? 'a Staging build (-pre) goes to dev, not main' : null
+  return targetBranch === 'main' && atom.version.includes('-pre') ? 'a Staging version (-pre) goes to dev, the Staging list, not main' : null
 }
 
 function authorProblem(atom) {

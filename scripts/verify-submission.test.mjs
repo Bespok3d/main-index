@@ -210,7 +210,7 @@ test('Bespok3d as the author is refused', async () => {
 test('a Staging build goes to dev, a Live release to either branch', async () => {
   const stagingAtom = demoAtomFile({ version: '0.1.0-pre' })
   const stagingPackage = { manifestChanges: { version: '0.1.0-pre' } }
-  assert.match((await problemsOf(stagingAtom, { packageOptions: stagingPackage, targetBranch: 'main' })).join('\n'), /a Staging build \(-pre\) goes to dev, not main/)
+  assert.match((await problemsOf(stagingAtom, { packageOptions: stagingPackage, targetBranch: 'main' })).join('\n'), /a Staging version \(-pre\) goes to dev, the Staging list, not main/)
   assert.deepEqual(await problemsOf(stagingAtom, { packageOptions: stagingPackage, targetBranch: 'dev' }), [])
   assert.deepEqual(await problemsOf(demoAtomFile(), { targetBranch: 'main' }), [])
 })
