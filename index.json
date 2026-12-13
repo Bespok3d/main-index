@@ -1975,7 +1975,7 @@
     {
       "name": "u1-base-toolhead",
       "title": "U1 Base: toolhead",
-      "version": "0.1.1",
+      "version": "0.1.2-pre",
       "description": "Part of the U1 Base Layer. It brings the printer's motion planner up to date with newer Klipper code, so fast moves stay accurate and a little quieter.\n\nWhat changes:\n• Improved cornering maths keeps fast direction changes accurate.\n• A move can ask the planner to hold the speed down going into the next corner.\n• The planner reacts a touch sooner, trimming small stutters on detailed models.\n\nInstall this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
       "tagline": "Newer Klipper motion planning, for smoother and quieter moves.",
       "category": "tuning",
@@ -1983,10 +1983,12 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": true,
       "published_at": "2026-08-24",
-      "updated_at": "2026-12-07",
+      "updated_at": "2026-12-12",
       "author": "bespoked",
       "attributions": "# Attributions - u1-base-toolhead\n\n**Plugin author:** Kevin O'Connor and Dmitry Butyugin (upstream Klipper commits) and paxx12 (Extended Firmware overlay `11-patch-klipper`), packaged by Bespok3d\n\nUpstream Klipper motion planner fixes the stock firmware predates.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Klipper | Kevin O'Connor and the Klipper contributors | GPL-3.0 | yes | yes |\n| toolhead cornering and lookahead commits | Kevin O'Connor and Dmitry Butyugin | GPL-3.0 | yes | yes |\n| Extended Firmware overlay `11-patch-klipper` | paxx12 | GPL-3.0 | no | yes |\n\nThese fragments come from the Extended Firmware overlay `11-patch-klipper`, GPL-3.0-only, and stay\nunder that licence. The licence text and the provenance note are in `vendor/klipper-motion-patches/`\nat the root of this repository. They were carried here unchanged from the `klipper-motion` plugin,\nwhich used to apply them itself. The two `-v2.2` fragments were rebased onto Snapmaker firmware 2.2.0\nby the Bespok3d project on 2026-12-07; each says so in its header.\n\nUpstream: https://github.com/Klipper3d/klipper\n\n",
       "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-toolhead/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
       "requires": {
         "capabilities": [
           "klipper-generic"
@@ -1998,11 +2000,10 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "homepage": null,
-      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.1/u1-base-toolhead-0.1.1-CHANGELOG.md",
-      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.1/u1-base-toolhead-0.1.1-README.md",
-      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.1/u1-base-toolhead-0.1.1.b3",
-      "fingerprint": "f5f47ffd256cfdc24a0fa9149512cae1c006fd9eb32eed4b8bd6ccdb85846956",
-      "release_kind": "live",
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.2-pre/u1-base-toolhead-0.1.2-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.2-pre/u1-base-toolhead-0.1.2-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-toolhead-v0.1.2-pre/u1-base-toolhead-0.1.2-pre.b3",
+      "fingerprint": "d7995e5143146eac6f102a25b0d1d1ef4bb3f7d36983c1291bd12081686a9125",
       "deps": []
     },
     {
@@ -2323,5 +2324,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T14:26:52.591Z"
+  "expires": "2027-01-12T14:34:00.765Z"
 }
