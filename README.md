@@ -44,27 +44,29 @@ introduced later; for now they live flat under `atoms/`.
 
 ## Atom registration
 
-The [publisher guide](https://github.com/Bespok3d/b3-builder/blob/main/doc/publishing-a-plugin.md)
-has separate full paths for a root plugin and a repository of plugin directories, including signed
-package inspection and the development-build key publication step. Check the public file on GitHub.
+Plugin authors outside the org: [CONTRIBUTING.md](CONTRIBUTING.md#submit-a-plugin) has the whole
+path, from signing key to merged pull request. Help is on the
+[Bespok3d Discord](https://discord.gg/ErHMzNCHrE).
 
 The [register-atoms Action](.github/actions/register-atoms/action.yml) registers the `selected-ids`
 from the finalized `*.atom.json` files in `atoms-dir` (default `dist`). `release-kind` picks the
-branch on both paths: `live` targets `main`, `prerelease` and `draft` target `dev`.
+branch on both paths: `live` targets `main`, `prerelease` targets `dev`. `draft` targets `dev` on the
+direct path only; the pull-request path refuses it, since nobody else can download a draft.
 `submission: direct` is the default maintainer path and requires `token` with upstream write access:
 a Live release pushes to `main` with a rebase retry, a candidate opens a PR to `dev`.
-`submission: pull-request` requires only `contributor-token`, owned by the publisher; do not pass the
-maintainer `token`. The Action creates or reuses that account's fork, validates the prospective index
-assembly, pushes a unique branch there, and opens a PR against the `Bespok3d/main-index` branch its
-release kind picks. The branch is
-`atom-submission/<source-owner>-<source-repo>-<run-id>-<run-attempt>` and its commit is signed off.
-The PR title is `Submit atoms from <source-owner>/<source-repo>`; its body names that source and
-states that prospective assembly passed. An unchanged atom set produces no PR.
+`submission: pull-request` requires only `contributor-token`, a classic token owned by the publisher;
+do not pass the maintainer `token`. The Action finds that account's fork of this repository by its
+parent, or creates one, validates the prospective index assembly and pushes a branch named
+`atom-submission/<source-owner>-<source-repo>-<release-kind>-<plugin names>`, so a rerun updates the
+same PR. Its commit is signed off. An unchanged atom set produces no PR.
 
-An atom PR changes only `atoms/*.atom.json`. It never includes a package, a generated `index.json`,
-or a signature. The PR check assembles a temporary unsigned index to catch unresolved services;
-the signed index is published only after an accepted atom reaches upstream `main` or `dev`. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the DCO and review contract.
+A submission PR changes only `atoms/*.atom.json`, plus `keys/<account>-publisher.pub.asc` on a first
+submission through the key bucket. It never includes a package, a generated `index.json`, or a
+signature. The `prospective-tier-assembly` check assembles a temporary unsigned index to catch
+unresolved services. The `submission-check` workflow runs this repository's own code on every PR
+from a fork: it checks the changed files, each atom's publisher and release, and the package
+signature against the publisher's key. The signed index is published only after an accepted atom
+reaches upstream `main` or `dev`.
 
 `index.json` is published with a detached signature (`index.json.sig`) made by the org registry key,
 whose public half is committed at `keys/bespok3d-list.pub.asc` and pinned in the app. The app checks

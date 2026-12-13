@@ -17,6 +17,21 @@ one location does not stop the walk. No matching key anywhere means the signatur
 which the app shows rather than papering over. Registering a key here therefore requires the exact
 `<account-lowercased>-publisher.pub.asc` filename, or the app will not find it.
 
+## Adding a key to the bucket
+
+A publisher outside the org adds their key through their first plugin submission: the
+`register-atoms` Action's `publisher-key-file` input puts it in the same pull request as the atom,
+named after the account that owns the plugin repository. The `submission-check` workflow then
+requires:
+
+- the file is new: a pull request never replaces or deletes a key already here;
+- it holds exactly one public key, and that key is not the list key;
+- an atom in the same pull request, released from that same account, names this key's fingerprint
+  as its publisher, and its package is signed by this key.
+
+A maintainer approves the key by merging that pull request. A lost or replaced key is changed by a
+maintainer by hand, after checking with the publisher.
+
 ## `bespok3d-list.pub.asc` - official list signing key
 
 This is the **public** half of the key that signs this registry's `index.json`. The Bespok3d

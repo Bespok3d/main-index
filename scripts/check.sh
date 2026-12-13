@@ -34,13 +34,20 @@ run_check "assemble workflow" node --test scripts/assemble-workflow.test.mjs
 run_check "resign workflow" node --test scripts/resign-workflow.test.mjs
 run_check "release rehearsal" node --test scripts/release-rehearsal.test.mjs
 run_check "release kind" node --test scripts/release-kind.test.mjs
-run_check "register atoms"  node --test scripts/register-atoms-action.test.mjs
+run_check "register action" node --test scripts/register-atoms-action.test.mjs
+run_check "register atoms"  node --test scripts/register-atoms.test.mjs
+run_check "list signer"    node --test scripts/list-signer.test.mjs
+run_check "submission check"    node --test scripts/verify-submission.test.mjs
+run_check "submission workflow" node --test scripts/submission-workflow.test.mjs
+run_check "submission version"  node --test scripts/submission-version.test.mjs
+run_check "submission package"  node --test scripts/submission-package.test.mjs
 
 workflow_pinning_check "$REPO_ROOT"
 # The atoms and lists carry the plugin descriptions users read in the app, so RULE ZERO covers the
 # index data, not just the scripts.
 em_dash_check "$REPO_ROOT/scripts" "$REPO_ROOT/atoms" "$REPO_ROOT/lists" \
-    "$REPO_ROOT/index.json" "$REPO_ROOT/README.md"
+    "$REPO_ROOT/index.json" "$REPO_ROOT/README.md" "$REPO_ROOT/CONTRIBUTING.md" \
+    "$REPO_ROOT/keys/README.md" "$REPO_ROOT/CHANGELOG.md"
 shellcheck_repo "$REPO_ROOT/scripts"
 
 gate_summary || exit 1

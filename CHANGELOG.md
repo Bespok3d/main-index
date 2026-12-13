@@ -27,15 +27,28 @@ pinned it are gone.
 A Staging atom's version may now end in `-pre.N` (for example `1.2.3-pre.4`) as well as `-pre`.
 Before, registration refused such an atom as a version that did not match its release kind.
 
-### Atoms can be submitted by pull request
+### Anyone can submit a plugin by pull request
 
-Registering atoms used to need a token with write access to this repository. The `register-atoms`
-Action now also takes `submission: pull-request`: a `contributor-token` owned by the publisher is
-enough, and the Action forks this repository, checks the prospective assembly before anything is
-written, pushes one run-specific branch to the fork and opens a pull request. The release kind
-picks the branch as it does for the org: a Live release targets `main`, a prerelease or draft
-targets `dev`. The `prospective-tier-assembly` check assembles every pull request to either branch
-with no secrets. The direct maintainer path (`submission: direct`) is unchanged.
+A plugin author outside the org can now list a plugin without any access to this repository. Their
+release workflow uses the `register-atoms` Action with `submission: pull-request` and their own
+token: it finds or creates their fork, whatever its name, checks that the index still assembles,
+waits for a new fork to be ready, and opens a pull request. A Live release goes to `main`, a
+prerelease to `dev`: the author decides. Running the release again updates the same pull request
+instead of opening a new one. On a first submission it can also add the author's public key to the
+key bucket. `CONTRIBUTING.md` walks an author through it, token included.
+
+Every such pull request is checked by a new `submission-check` workflow before a maintainer merges
+it. It refuses a pull request that touches anything but its atoms and a new key, claims the
+Bespok3d key or a publisher that is not a full key fingerprint, names Bespok3d as the author, moves a
+listed plugin to another publisher, points at a release outside GitHub or at an address GitHub would
+read as another account's, or whose package is not signed by the key it names. It also refuses a
+version that is not newer than the one listed, a Staging version sent to `main`, a package larger
+than 256 MiB, a new plugin named like a plugin on a published list, and a plugin that provides a
+service another plugin already provides. It runs again when the pull request is
+moved to the other branch. Registration itself now refuses a publisher that is not a full key
+fingerprint, and a pull request that claims the Bespok3d key. The Action refuses to submit a draft
+release, which nobody else could download, and compares a key already in the bucket by fingerprint,
+so the same key exported again still matches.
 
 ### The key bucket has a lookup contract
 
