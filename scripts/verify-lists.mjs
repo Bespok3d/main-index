@@ -10,13 +10,11 @@ import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { importBuilderCore } from './assemble.mjs'
-import { servedListUrl } from './list-ref-url.mjs'
-
-const GITHUB_RAW_HEADERS = { Accept: 'application/vnd.github.raw', 'X-GitHub-Api-Version': '2022-11-28' }
+import { SERVED_LIST_HEADERS, servedListUrl } from './list-ref-url.mjs'
 
 function readerHeaders() {
   const token = process.env.GITHUB_TOKEN
-  return token ? { ...GITHUB_RAW_HEADERS, Authorization: `Bearer ${token}` } : GITHUB_RAW_HEADERS
+  return token ? { ...SERVED_LIST_HEADERS, Authorization: `Bearer ${token}` } : SERVED_LIST_HEADERS
 }
 
 async function fetchServed(url) {

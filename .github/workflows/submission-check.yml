@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: submission-check
+
+# A plugin submitted by pull request from a fork is checked here before a maintainer merges it: its
+# publisher is the author's own key, its release is signed by that key, and it changes nothing but its
+# atom and its key. pull_request_target runs this file and the scripts as they are on the target branch,
+# so a submission cannot rewrite the check that judges it. The pull request's files are only fetched and
+# read as data by git; nothing from the pull request is checked out, installed or run, and the job holds
+# no secret and only read access. `edited` reruns the check when a pull request is moved to the other
+# branch, so a result from dev never stands for main.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  submission:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: main-index
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: Install the target branch's dependencies
+        working-directory: main-index
+        run: npm install --ignore-scripts
+      - name: Fetch the pull request's commits as data
+        working-directory: main-index
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          B3D_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "pull/${PR_NUMBER}/head"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$B3D_HEAD_SHA" ]; then
+            echo "::error::The pull request moved on after this run started; the run for its newest commit checks it."
+            exit 1
+          fi
+      - name: Check the submission
+        working-directory: main-index
+        env:
+          B3D_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          B3D_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          B3D_TARGET_BRANCH: ${{ github.event.pull_request.base.ref }}
+          B3D_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          B3D_BASE_REPO: ${{ github.repository }}
+        run: node scripts/verify-submission.mjs

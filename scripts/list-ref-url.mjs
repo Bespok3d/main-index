@@ -19,6 +19,10 @@ export function listRefOwner(url) {
   return ref === null ? undefined : ref[1]
 }
 
+// The headers a served list is read with: the contents API answers with the raw file only when asked
+// for it, and the release asset shape ignores them.
+export const SERVED_LIST_HEADERS = { Accept: 'application/vnd.github.raw', 'X-GitHub-Api-Version': '2022-11-28' }
+
 // The address the exact published bytes are fetched from, the way the app fetches them. The detached
 // signature is always the same address with .sig appended, in both shapes.
 export function servedListUrl(url) {
