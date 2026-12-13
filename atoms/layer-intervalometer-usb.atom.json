@@ -27,5 +27,9 @@
   "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866760375",
   "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/866760393",
   "fingerprint": "6931cf6de402912b06ce49eaa89ce841054f75ed2ba437cc23b64f94d9215577",
-  "release_kind": "live"
+  "release_kind": "live",
+  "declares_root": true,
+  "runas_classes": [
+    "root"
+  ]
 }
