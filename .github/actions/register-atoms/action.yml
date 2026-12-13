@@ -16,21 +16,24 @@ branding:
 # Candidate atoms enter dev through a PR; Live releases update main only after promotion.
 # Org repos register directly. A contributor explicitly selects pull-request submission and supplies
 # their own token, which can create or use their fork but cannot write to this upstream repository.
-# Their release kind picks the branch the same way: Live to main, prerelease and draft to dev.
+# Their release kind picks the branch the same way: Live to main, prerelease to dev. A draft is refused
+# there, because nobody outside the contributor's repository can download a draft's package.
+# The contributor path lives in scripts/submit-atoms.sh, and the trusted submission-check workflow
+# re-checks every such pull request before a maintainer merges it.
 
 inputs:
   token:
     description: MAIN_INDEX_TOKEN with contents write and pull requests write on Bespok3d/main-index
     required: false
   contributor-token:
-    description: contributor-owned token with permission to create or use a fork and open a pull request
+    description: the contributor's personal access token (classic) with the public_repo and workflow scopes, used to create or use their fork and open the pull request
     required: false
   submission:
     description: direct or pull-request
     required: false
     default: direct
   release-kind:
-    description: Release membership, live, prerelease or draft
+    description: Release membership, live, prerelease or draft (draft is direct submission only)
     default: live
   selected-ids:
     description: Space-separated IDs to register, other built units stay untouched
@@ -39,6 +42,10 @@ inputs:
     description: dir holding the built *.atom.json files, relative to the checkout (the b3-builder out dir)
     required: false
     default: dist
+  publisher-key-file:
+    description: pull-request only. Armored public key, relative to the checkout, to add to the key bucket as keys/<owner>-publisher.pub.asc
+    required: false
+    default: ''
 
 runs:
   using: composite
@@ -49,13 +56,19 @@ runs:
         B3D_SUBMISSION: ${{ inputs.submission }}
         MAIN_INDEX_TOKEN: ${{ inputs.token }}
         CONTRIBUTOR_TOKEN: ${{ inputs.contributor-token }}
+        B3D_PUBLISHER_KEY_FILE: ${{ inputs.publisher-key-file }}
+        B3D_RELEASE_KIND: ${{ inputs.release-kind }}
       run: |
         set -euo pipefail
         case "$B3D_SUBMISSION" in
-          direct) [ -n "$MAIN_INDEX_TOKEN" ] || { echo "direct submission requires token" >&2; exit 1; } ;;
+          direct)
+            [ -n "$MAIN_INDEX_TOKEN" ] || { echo "direct submission requires token" >&2; exit 1; }
+            [ -z "${B3D_PUBLISHER_KEY_FILE:-}" ] || { echo "publisher-key-file is only for pull-request submission" >&2; exit 1; }
+            ;;
           pull-request)
             [ -n "$CONTRIBUTOR_TOKEN" ] || { echo "pull-request submission requires contributor-token" >&2; exit 1; }
             [ -z "$MAIN_INDEX_TOKEN" ] || { echo "pull-request submission must not receive the upstream token" >&2; exit 1; }
+            [ "$B3D_RELEASE_KIND" != draft ] || { echo "a draft release cannot be submitted, because nobody else can download it; release it as prerelease or live" >&2; exit 1; }
             ;;
           *) echo "submission must be direct or pull-request" >&2; exit 1 ;;
         esac
@@ -118,49 +131,7 @@ runs:
         GH_TOKEN: ${{ inputs.contributor-token }}
         B3D_RELEASE_KIND: ${{ inputs.release-kind }}
         B3D_SELECTED_IDS: ${{ inputs.selected-ids }}
-        B3D_ACTION_PATH: ${{ github.action_path }}
         B3D_ATOMS_DIR: ${{ inputs.atoms-dir }}
-      run: |
-        set -euo pipefail
-        shopt -s nullglob
-        atoms_dir="$(realpath "$B3D_ATOMS_DIR")"
-        register_script="$(realpath "$B3D_ACTION_PATH/../../../scripts/register-atoms.mjs")"
-        atoms=("$atoms_dir"/*.atom.json)
-        [ ${#atoms[@]} -gt 0 ] || { echo "no *.atom.json in ${B3D_ATOMS_DIR}; nothing to submit" >&2; exit 1; }
-        index_branch=dev
-        [ "$B3D_RELEASE_KIND" = live ] && index_branch=main
-        fork_owner="$(gh api user --jq .login)"
-        fork_owner_id="$(gh api user --jq .id)"
-        [ -n "$fork_owner" ] || { echo "contributor token has no GitHub owner" >&2; exit 1; }
-        fork_repo="${fork_owner}/main-index"
-        scratch="$(mktemp -d)"
-        trap 'rm -rf "$scratch"' EXIT
-        git clone --branch "$index_branch" https://github.com/Bespok3d/main-index.git "$scratch/main-index"
-        branch="atom-submission/${GITHUB_REPOSITORY//\//-}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-        cd "$scratch/main-index"
-        git switch -c "$branch"
-        read -r -a selected_ids <<< "$B3D_SELECTED_IDS"
-        node "$register_script" "$atoms_dir" atoms "$B3D_RELEASE_KIND" "${selected_ids[@]}"
-        # The contributor's token stays out of the dependency install and the assembly run.
-        env -u GH_TOKEN npm install --ignore-scripts
-        env -u GH_TOKEN -u REGISTRY_SIGNING_KEY node scripts/assemble.mjs
-        git restore -- index.json index.json.sig
-        git config user.name "$fork_owner"
-        git config user.email "${fork_owner_id}+${fork_owner}@users.noreply.github.com"
-        git add atoms/
-        if git diff --cached --quiet; then
-          echo "atoms unchanged; nothing to submit"
-          exit 0
-        fi
-        git commit -s -m "submit atoms from ${GITHUB_REPOSITORY}"
-        if ! gh api "repos/${fork_repo}" --jq .full_name >/dev/null 2>&1; then
-          gh repo fork Bespok3d/main-index --clone=false --remote=false
-        fi
-        fork_parent="$(gh api "repos/${fork_repo}" --jq .parent.full_name)"
-        [ "$fork_parent" = Bespok3d/main-index ] || { echo "${fork_repo} is not a fork of Bespok3d/main-index" >&2; exit 1; }
-        git remote add contributor "https://x-access-token:${GH_TOKEN}@github.com/${fork_repo}.git"
-        existing_branch="$(git ls-remote contributor "refs/heads/${branch}" | cut -f1)"
-        git push "--force-with-lease=refs/heads/${branch}:${existing_branch}" contributor "HEAD:refs/heads/${branch}"
-        gh pr create --repo Bespok3d/main-index --base "$index_branch" --head "${fork_owner}:${branch}" \
-          --title "Submit atoms from ${GITHUB_REPOSITORY}" \
-          --body "Generated atoms from ${GITHUB_REPOSITORY}. Prospective index assembly passed."
+        B3D_PUBLISHER_KEY_FILE: ${{ inputs.publisher-key-file }}
+        B3D_SUBMIT_SCRIPT: ${{ github.action_path }}/../../../scripts/submit-atoms.sh
+      run: bash "$B3D_SUBMIT_SCRIPT"

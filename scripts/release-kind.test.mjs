@@ -12,8 +12,11 @@ import { registerAtoms } from './register-atoms.mjs'
 const { generateKey } = createRequire(import.meta.resolve('@bespok3d/builder'))('openpgp')
 const builder = await importBuilderCore()
 
+const FIXTURE_PUBLISHER = 'ebea5883b6b78915f54ce04155d4a458dd7e71ba'
+const ANOTHER_PUBLISHER = '0123456789abcdef0123456789abcdef01234567'
+
 function atom(name, version, releaseKind) {
-  return { name, version, publisher: 'fixture', download_url: `https://fixture.invalid/${name}-${version}.b3`, ...(releaseKind ? { release_kind: releaseKind } : {}) }
+  return { name, version, publisher: FIXTURE_PUBLISHER, download_url: `https://fixture.invalid/${name}-${version}.b3`, ...(releaseKind ? { release_kind: releaseKind } : {}) }
 }
 
 function atomAt(directory, name) {
@@ -77,7 +80,7 @@ test('registration refuses a candidate publisher change before replacing the inc
   const target = mkdtempSync(join(tmpdir(), 'publisher-target-'))
   const incumbent = atom('selected', '1.0.0')
   writeFileSync(join(target, 'selected.atom.json'), JSON.stringify(incumbent))
-  stageAtom(source, { ...atom('selected', '2.0.0-pre', 'draft'), publisher: 'another-key' })
+  stageAtom(source, { ...atom('selected', '2.0.0-pre', 'draft'), publisher: ANOTHER_PUBLISHER })
   assert.throws(() => registerAtoms(source, target, 'draft', ['selected']), /publisher identity changed/)
   assert.deepEqual(atomAt(target, 'selected'), incumbent)
 })
