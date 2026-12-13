@@ -89,6 +89,10 @@ function readableSignedManifest(packageBytes) {
   }
 }
 
+function sameJson(atomValue, packageValue) {
+  return JSON.stringify(atomValue) === JSON.stringify(packageValue)
+}
+
 // The builder writes the manifest's conflicts into the atom, a missing list or a non-array as none.
 function conflictsOf(manifest) {
   return Array.isArray(manifest.conflicts) ? manifest.conflicts : []
@@ -100,9 +104,29 @@ function manifestProblem(manifest, atom) {
   if (manifest.version !== atom.version) return `its package is version ${manifest.version}, not ${atom.version}`
   if (typeof manifest.publisher !== 'string' || manifest.publisher.toLowerCase() !== atom.publisher.toLowerCase()) return 'its package names a different publisher'
   if (atom.fingerprint !== undefined && manifest.fingerprint !== atom.fingerprint) return 'its package fingerprint differs from the atom'
-  if (JSON.stringify(conflictsOf(manifest)) !== JSON.stringify(atom.conflicts ?? [])) return 'its package conflicts differ from the atom'
+  if (!sameJson(atom.conflicts ?? [], conflictsOf(manifest))) return 'its package conflicts differ from the atom'
   if (!Array.isArray(manifest.files) || manifest.files.length === 0) return 'its signed manifest lists no files'
   return null
+}
+
+// The atom fields the builder writes beside the ones it derives from the manifest: the raw service
+// requirements, where the package and its readme are, and the source fingerprint.
+const ATOM_ONLY_FIELDS = ['require', 'doc_url', 'download_url', 'fingerprint']
+// The store tells a user whether a plugin runs as root from these fields, so they must say what the
+// signed manifest says. An atom alone could otherwise hide a plugin that runs as root.
+const ROOT_FLAG_FIELDS = ['declares_root', 'runas_classes']
+
+// The builder's own derivation of the catalog fields is the list of fields an atom may carry, so a
+// field the index has no use for, or one the signed package does not give, cannot ride in on a fork.
+// A root flag the builder derives must be in the atom as derived: left out, the store could not say
+// the plugin runs as root.
+function entryFieldsProblem(manifest, atom, builder) {
+  const derivedEntry = builder.sharedEntryFields(manifest)
+  const knownFields = new Set([...Object.keys(derivedEntry), ...ATOM_ONLY_FIELDS])
+  const unknownField = Object.keys(atom).find((field) => !knownFields.has(field))
+  if (unknownField !== undefined) return `the atom carries ${unknownField}, which this index's builder does not write from its signed package`
+  const forgedFlag = ROOT_FLAG_FIELDS.find((field) => field in derivedEntry && !sameJson(atom[field], derivedEntry[field]))
+  return forgedFlag === undefined ? null : `its ${forgedFlag} differs from what its signed package says about running as root`
 }
 
 // Why the app would not install this package as the atom's, or null.
@@ -112,5 +136,6 @@ export async function packageProblem(packageBytes, atom, armoredKey, builder) {
   if (signed === null) return 'its package is not signed'
   const verified = await Promise.resolve().then(() => builder.verifyDetached(signed.manifestBytes, signed.armoredSignature, armoredKey)).catch(() => false)
   if (!verified) return 'its package signature does not check out against the publisher key'
-  return manifestProblem(jsonOrNull(signed.manifestBytes.toString('utf8')), atom)
+  const manifest = jsonOrNull(signed.manifestBytes.toString('utf8'))
+  return manifestProblem(manifest, atom) ?? entryFieldsProblem(manifest, atom, builder)
 }

@@ -126,11 +126,11 @@ async function withSubmissionRepo(headFiles, { deletedPaths = [], submodulePaths
 }
 
 // The problems the check finds in such a pull request, with `served` laid over what the network serves.
-async function problemsOf(headFiles, { served = DEFAULT_SERVED, packageOptions = {}, targetBranch = 'dev', ...repoChanges } = {}) {
+async function problemsOf(headFiles, { served = DEFAULT_SERVED, packageOptions = {}, targetBranch = 'dev', builderCore = builder, ...repoChanges } = {}) {
   const publishedLists = { [PUBLISHED_LIST_URL]: JSON.stringify(PUBLISHED_LIST), [CONTENTS_LIST_URL]: JSON.stringify(CONTENTS_LIST) }
   const networkFiles = { [DOWNLOAD_URL]: await demoPackage(packageOptions), ...publishedLists, ...served }
   const fetchImpl = fakeFetch(networkFiles)
-  return withSubmissionRepo(headFiles, repoChanges, (repoDir, baseSha, headSha) => verifySubmission({ repoDir, baseSha, headSha, targetBranch, fetchImpl, builder }))
+  return withSubmissionRepo(headFiles, repoChanges, (repoDir, baseSha, headSha) => verifySubmission({ repoDir, baseSha, headSha, targetBranch, fetchImpl, builder: builderCore }))
 }
 
 function demoAtomFile(atomChanges) {
@@ -200,7 +200,7 @@ test('Bespok3d as the author is refused', async () => {
   assert.match((await problemsOf(demoAtomFile({ author: 'bespoked' }))).join('\n'), /the author is Bespok3d/)
   assert.match((await problemsOf(demoAtomFile({ author: 'Bespok 3D' }))).join('\n'), /the author is Bespok3d/)
   assert.match((await problemsOf(demoAtomFile({ author: ['bespoked'] }))).join('\n'), /the author is not a name/)
-  assert.deepEqual(await problemsOf(demoAtomFile({ author: 'someone' })), [])
+  assert.deepEqual(await problemsOf(demoAtomFile({ author: 'someone' }), { packageOptions: { manifestChanges: { author: 'someone' } } }), [])
 })
 
 test('a Staging build goes to dev, a Live release to either branch', async () => {
@@ -281,6 +281,46 @@ test('a package holding another plugin, version, publisher or source is refused'
   ]
   const problems = await Promise.all(cases.map(([manifestChanges]) => problemsOf(demoAtomFile(), { packageOptions: { manifestChanges } })))
   cases.forEach(([, expected], position) => assert.match(problems[position].join('\n'), expected))
+})
+
+test('an atom field its signed package does not give is refused', async () => {
+  assert.match((await problemsOf(demoAtomFile({ homepage: 'https://example.com' }))).join('\n'), /carries homepage, which this index's builder does not write from its signed package/)
+  assert.match((await problemsOf(demoAtomFile({ hidden_note: 'trust me' }))).join('\n'), /carries hidden_note/)
+  const packageOptions = { manifestChanges: { homepage: 'https://example.com' } }
+  assert.deepEqual(await problemsOf(demoAtomFile({ homepage: 'https://example.com' }), { packageOptions }), [])
+})
+
+const ROOT_FLAG_FIELDS = ['declares_root', 'runas_classes']
+
+// A builder that derives no root flag, the way the builders before the root flags do.
+const flaglessBuilder = {
+  ...builder,
+  sharedEntryFields(manifest) {
+    const derivedEntry = builder.sharedEntryFields(manifest)
+    return Object.fromEntries(Object.entries(derivedEntry).filter(([field]) => !ROOT_FLAG_FIELDS.includes(field)))
+  },
+}
+
+test('an atom saying its plugin does not run as root is refused when the builder derives no such flag', async () => {
+  const options = { builderCore: flaglessBuilder }
+  assert.match((await problemsOf(demoAtomFile({ declares_root: false }), options)).join('\n'), /carries declares_root/)
+  assert.match((await problemsOf(demoAtomFile({ runas_classes: [] }), options)).join('\n'), /carries runas_classes/)
+})
+
+// A builder that derives the root flags from the signed manifest, the way a newer builder does.
+const rootDerivingBuilder = {
+  ...builder,
+  sharedEntryFields(manifest) {
+    return { ...builder.sharedEntryFields(manifest), declares_root: true, runas_classes: ['root'] }
+  },
+}
+
+test('a root flag must say what the signed package says', async () => {
+  const options = { builderCore: rootDerivingBuilder }
+  assert.match((await problemsOf(demoAtomFile({ declares_root: false }), options)).join('\n'), /its declares_root differs from what its signed package says about running as root/)
+  assert.match((await problemsOf(demoAtomFile({ declares_root: true, runas_classes: [] }), options)).join('\n'), /its runas_classes differs/)
+  assert.match((await problemsOf(demoAtomFile(), options)).join('\n'), /its declares_root differs/)
+  assert.deepEqual(await problemsOf(demoAtomFile({ declares_root: true, runas_classes: ['root'] }), options), [])
 })
 
 test('an added key no atom of the pull request proves is refused', async () => {

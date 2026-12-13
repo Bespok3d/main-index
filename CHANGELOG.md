@@ -18,6 +18,10 @@ now logs in to the GitHub API with the workflow's read-only access, so busy days
 fail on the API's limit for anonymous calls. The release action and the check now read the key
 file's place from one spot, so they cannot drift apart.
 
+A submitted plugin can no longer hide that it runs as root. The check now accepts only the fields
+the builder writes from the signed package, and whether a plugin runs as root must match what that
+package says.
+
 ### The sub-list check keeps its token to GitHub
 
 The tool that checks every published sub-list sent its GitHub token to every host a list is served
