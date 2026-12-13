@@ -1,0 +1,33 @@
+{
+  "name": "u1-tool-park",
+  "title": "U1 Tool Park",
+  "version": "0.1.0-pre",
+  "description": "Puts the tool back in its dock when the Snapmaker U1 leaves it on the carrier. The stock U1 parks only when a print finishes. With this plugin the tool also goes back after you cancel a print, and after you load or unload filament from the screen, one tool or several. Nothing changes during a print or while it is paused.",
+  "tagline": "The tool goes back to its dock after a cancel, a load or an unload.",
+  "category": "printing",
+  "channel": "testing",
+  "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
+  "printer_specific": true,
+  "published_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "author": "bespoked",
+  "attributions": "# Attributions - u1-tool-park\n\n**Plugin author:** Bespok3d\n\nParks the Snapmaker U1 tool after a cancelled print and after a filament load or unload from the screen.\n\nNo third-party code ships in this package.\n",
+  "license_url": "https://github.com/Bespok3d/u1-extras/blob/dev/u1-tool-park/doc/LICENSE",
+  "declares_root": false,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ]
+  },
+  "provides": [
+    "u1-tool-park"
+  ],
+  "conflicts": [],
+  "min_daemon_version": "0.10.1",
+  "changelog_url": "https://github.com/Bespok3d/u1-extras/releases/download/plugin-u1-tool-park-v0.1.0-pre/u1-tool-park-0.1.0-pre-CHANGELOG.md",
+  "require": [],
+  "doc_url": "https://github.com/Bespok3d/u1-extras/releases/download/plugin-u1-tool-park-v0.1.0-pre/u1-tool-park-0.1.0-pre-README.md",
+  "download_url": "https://github.com/Bespok3d/u1-extras/releases/download/plugin-u1-tool-park-v0.1.0-pre/u1-tool-park-0.1.0-pre.b3",
+  "fingerprint": "a91cbfcceb18d317b4d8c21c31d6496ead75353601d4887b9f5fa178ad8cac67"
+}
