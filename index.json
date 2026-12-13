@@ -666,7 +666,7 @@
     {
       "name": "panda-breath",
       "title": "Panda Breath",
-      "version": "0.2.0-pre",
+      "version": "0.2.1-pre",
       "description": "Drives a BIQU Panda Breath chamber-heating device as a standard Klipper heater. Adds Klipper extras (panda_breath.py and its guard) that talk to the Panda Breath over its OEM WebSocket protocol, plus a [heater_generic] so you control chamber heat from the web UI and slicer like any other heater, with M141/M191, device alarms as Klipper errors, and a watchdog that switches the device off when Klipper or the link fails. Point it at your Panda Breath's host. The Panda Breath hardware is separate.",
       "tagline": "Chamber heating with a BIQU Panda Breath, as a Klipper heater.",
       "category": "sensors",
@@ -674,13 +674,28 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": false,
       "published_at": "2026-06-09",
-      "updated_at": "2026-11-21",
+      "updated_at": "2026-11-25",
       "author": "bespoked",
       "attributions": "# Attributions - panda-breath\n\n**Plugin author:** justinh-rahb (BIQU / BIGTREETECH hardware), packaged by Bespok3d; Panda Breath support on the U1 was first done by @justinh-rahb in the Extended Firmware overlay `37-feature-panda-breath`\n\nDrives a BIQU Panda Breath chamber heater.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| pandabreath-klipper | justinh-rahb | GPL-3.0 | yes | yes |\n| Panda Breath hardware | BIQU / BIGTREETECH | hardware | yes | no |\n\n`panda_breath.py` is shipped inside this plugin at pinned commit\n`2fc8c03b918519060f0a2cc6b40a56fbc232e74f`, unchanged apart from normalising a dash character.\nUpstream: https://github.com/justinh-rahb/pandabreath-klipper\n\nPorted from the Extended Firmware overlay `37-feature-panda-breath`, GPL-3.0, whose commits are by\npaxx12 and one further contributor recorded in that project's own history; the chamber-heater work is\ncredited to @justinh-rahb.\n",
       "license_url": "https://github.com/Bespok3d/panda-breath/blob/dev/panda-breath/doc/LICENSE",
+      "declares_root": false,
+      "runas_classes": [],
       "requires": {
         "capabilities": [
           "klipper-generic"
+        ],
+        "variables": [
+          {
+            "name": "PANDA_HOST",
+            "description": "Hostname or IP of the Panda Breath device",
+            "required": true
+          },
+          {
+            "name": "USE_U1_CAVITY_THERMOMETER",
+            "description": "Snapmaker U1 only: M191 also goes on when the U1 cavity thermometer reaches the target (true) or waits for the Panda Breath only (false)",
+            "required": false,
+            "default": "false"
+          }
         ]
       },
       "provides": [
@@ -694,7 +709,7 @@
           "label": "Panda Breath host",
           "type": "text",
           "default": "PandaBreath.local",
-          "hint": "Hostname or IP of the Panda Breath. If .local does not resolve, use the IP.",
+          "hint": "Hostname or IP address of the Panda Breath. The printer tries it as you type. If it says nothing answered the printer, type the Panda Breath's IP address instead.",
           "userEditable": true
         },
         {
@@ -713,12 +728,34 @@
           "default": "false",
           "hint": "Snapmaker U1 only. On: M191 goes on as soon as the Panda Breath or the U1 cavity thermometer reaches the target, whichever is first. Off: only the Panda Breath counts.",
           "userEditable": true
+        },
+        {
+          "key": "M191_WAIT_LIMIT",
+          "label": "If M191 waits too long",
+          "type": "select",
+          "options": [
+            "off",
+            "warn",
+            "stop"
+          ],
+          "default": "off",
+          "hint": "off: M191 waits until the chamber is warm, however long it takes. warn: after the minutes below, the console shows a warning, the Panda Breath keeps heating and the print goes on. stop: after the minutes below, the heat goes off and the print stops.",
+          "userEditable": true
+        },
+        {
+          "key": "M191_WAIT_LIMIT_MINUTES",
+          "label": "M191 wait limit, minutes",
+          "type": "number",
+          "default": "30",
+          "hint": "Used only when \"If M191 waits too long\" is warn or stop.",
+          "required": true,
+          "userEditable": true
         }
       ],
-      "changelog_url": "https://github.com/Bespok3d/panda-breath/releases/download/plugin-panda-breath-v0.2.0-pre/panda-breath-0.2.0-pre-CHANGELOG.md",
-      "doc_url": "https://github.com/Bespok3d/panda-breath/releases/download/plugin-panda-breath-v0.2.0-pre/panda-breath-0.2.0-pre-README.md",
-      "download_url": "https://github.com/Bespok3d/panda-breath/releases/download/plugin-panda-breath-v0.2.0-pre/panda-breath-0.2.0-pre.b3",
-      "fingerprint": "b6306c050f76875c37daa74ed4d85aba28d102f7f5be09d22ad7cea132e273e4",
+      "changelog_url": "https://github.com/Bespok3d/panda-breath/releases/download/plugin-panda-breath-v0.2.1-pre/panda-breath-0.2.1-pre-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/panda-breath/releases/download/plugin-panda-breath-v0.2.1-pre/panda-breath-0.2.1-pre-README.md",
+      "download_url": "https://github.com/Bespok3d/panda-breath/releases/download/plugin-panda-breath-v0.2.1-pre/panda-breath-0.2.1-pre.b3",
+      "fingerprint": "0e6f4071cb716932b345477e3b38c3b1e769900ac7eaf02512c26d0d9210f424",
       "deps": []
     },
     {
@@ -2129,5 +2166,5 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0"
     }
   ],
-  "expires": "2027-01-12T14:00:58.452Z"
+  "expires": "2027-01-12T14:03:58.405Z"
 }
