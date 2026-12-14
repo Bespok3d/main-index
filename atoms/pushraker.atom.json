@@ -1,7 +1,7 @@
 {
   "name": "pushraker",
   "title": "pushraker",
-  "version": "0.4.6",
+  "version": "0.4.8",
   "description": "Push and email notifications for your print jobs: started, first layer, progress, paused, upcoming pause, complete, cancelled, errors, filament and calibrations, with a camera picture or the model preview. Sent through ntfy, Pushover, Gotify, Telegram, Discord, a webhook or email.\n\nEvery notification's title and text are editable templates, and you can write your own notifications that fire when a condition you set is true, or from G-code. Set it up on its own settings page (Notifications, under the printer's links).\n\nThe print-end and cancel pictures are taken before the printer parks: pushraker's macros run at the start of PRINT_END and CANCEL_PRINT, without changing the printer's own macros.",
   "tagline": "Notifications for your print jobs, with pictures, fully customizable.",
   "category": "printing",
@@ -32,8 +32,8 @@
       "description": "Run at the start of CANCEL_PRINT: lifts the toolhead and reports the cancel, so the snapshot shows the part."
     }
   ],
-  "sw_version": "pushraker 0.4.6",
-  "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.6/pushraker-bespok3d-0.4.6-CHANGELOG.md",
+  "sw_version": "pushraker 0.4.8",
+  "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-CHANGELOG.md",
   "endpoints": [
     {
       "label": "Notifications",
@@ -41,7 +41,7 @@
     }
   ],
   "require": [],
-  "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.6/pushraker-bespok3d-0.4.6-README.md",
-  "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.6/pushraker-bespok3d-0.4.6-signed.b3",
-  "fingerprint": "bd0a32a13b93453437ea54a4ebfd230cd0e80695cb8f25cebf022313ee976803"
+  "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-README.md",
+  "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-signed.b3",
+  "fingerprint": "a32ee459a68388ebe2d7210470fbb54b33dde9bfa8be7ef9a5316430d4e88537"
 }
