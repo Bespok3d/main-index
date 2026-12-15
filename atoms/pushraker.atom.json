@@ -13,6 +13,8 @@
   "author": "noon92",
   "attributions": "# Attributions - pushraker\n\n**Plugin author:** noon92\n\npushraker itself, and the Python packages it needs that the printer does not already have, ship inside this package, unmodified from PyPI: Apprise (BSD-2-Clause), Jinja2 and MarkupSafe (BSD-3-Clause), requests (Apache-2.0), Pillow (MIT-CMU) and their dependencies. Each carries its licence in its own `.dist-info` folder.\n",
   "license_url": "https://github.com/noon92/pushraker/blob/main/LICENSE",
+  "declares_root": false,
+  "runas_classes": [],
   "requires": {
     "capabilities": [
       "klipper-generic"
@@ -43,5 +45,5 @@
   "require": [],
   "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-README.md",
   "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-signed.b3",
-  "fingerprint": "a32ee459a68388ebe2d7210470fbb54b33dde9bfa8be7ef9a5316430d4e88537"
+  "fingerprint": "7348be0db28ffd578debca938bbcb30da394683f6c1a22fd2abb491f9d4855cc"
 }
