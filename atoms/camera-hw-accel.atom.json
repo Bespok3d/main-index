@@ -1,7 +1,7 @@
 {
   "name": "camera-hw-accel",
   "title": "Camera HW Accel",
-  "version": "0.1.14-pre",
+  "version": "0.1.14-pre.1",
   "description": "Tap into the SoC's video pipeline instead of CPU-encoding every frame. MJPEG over HTTP at /webcam, WebRTC at /webrtc; works on any browser, smooth 30fps even with two cameras attached.\n\nTo have these auto-registered as cameras in Fluidd and Mainsail (so you don't have to add them by hand under Settings → Cameras), also install [webcam-builtin](b3d://bespok3d/webcam-builtin) for the built-in MIPI camera and [webcam-usb](b3d://bespok3d/webcam-usb) for the external USB camera.",
   "tagline": "HW-accelerated MJPEG and WebRTC streaming for MIPI & USB cameras.",
   "category": "camera",
@@ -66,7 +66,7 @@
       "userEditable": true
     }
   ],
-  "changelog_url": "https://github.com/Bespok3d/u1-hw-camera/releases/download/plugin-camera-hw-accel-v0.1.14-pre/camera-hw-accel-0.1.14-pre-CHANGELOG.md",
+  "changelog_url": "https://github.com/Bespok3d/u1-hw-camera/releases/download/plugin-camera-hw-accel-v0.1.14-pre.1/camera-hw-accel-0.1.14-pre.1-CHANGELOG.md",
   "endpoints": [
     {
       "label": "Camera 1",
@@ -78,7 +78,7 @@
     }
   ],
   "require": [],
-  "doc_url": "https://github.com/Bespok3d/u1-hw-camera/releases/download/plugin-camera-hw-accel-v0.1.14-pre/camera-hw-accel-0.1.14-pre-README.md",
-  "download_url": "https://github.com/Bespok3d/u1-hw-camera/releases/download/plugin-camera-hw-accel-v0.1.14-pre/camera-hw-accel-0.1.14-pre.b3",
-  "fingerprint": "93ea0d726379e6cf2b3c35e363b47f893b2e903ec2c12c7e44ab23e42109efa2"
+  "doc_url": "https://github.com/Bespok3d/u1-hw-camera/releases/download/plugin-camera-hw-accel-v0.1.14-pre.1/camera-hw-accel-0.1.14-pre.1-README.md",
+  "download_url": "https://github.com/Bespok3d/u1-hw-camera/releases/download/plugin-camera-hw-accel-v0.1.14-pre.1/camera-hw-accel-0.1.14-pre.1.b3",
+  "fingerprint": "31f9efc82e645763e8386c9d22b92f8900e4c2c53cf61e5e14cd41da2b58182d"
 }
