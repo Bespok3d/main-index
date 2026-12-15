@@ -1,9 +1,9 @@
 {
   "name": "u1-audio",
   "title": "U1 Audio",
-  "version": "0.3.1",
-  "description": "USB Audio Class chimes for print start, completion, pause and errors, with Radio Browser search, countries and favorites.",
-  "tagline": "Print chimes and internet radio over USB Audio.",
+  "version": "1.0.0",
+  "description": "Print chimes, internet radio, podcasts, equalizer and optional Spotify and YouTube Music players with USB and Bluetooth output.",
+  "tagline": "Print chimes, radio, music and podcasts on your U1.",
   "category": "system",
   "channel": "stable",
   "publisher": "84a6f3d59b1fbc697fa031fd82d4f380f1f8a753",
@@ -11,6 +11,10 @@
   "published_at": "",
   "updated_at": "",
   "author": "AlphaStudioDE",
+  "declares_root": true,
+  "runas_classes": [
+    "root"
+  ],
   "requires": {
     "capabilities": [
       "snapmaker-u1"
@@ -19,10 +23,8 @@
   "provides": [],
   "conflicts": [],
   "require": [],
-  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.3.1/README.md",
-  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v0.3.1/u1-audio-0.3.1-signed.b3",
-  "fingerprint": "0a11df3824599271dafe917d42cb5a5d41c64c66a2894b40b2cdc9f70dbcef70",
-  "release_kind": "live",
-  "homepage": "https://github.com/AlphaStudioDE/U1-Audio",
-  "license_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.3.1/LICENSE"
+  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v1.0.0/README.md",
+  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v1.0.0/u1-audio-1.0.0-signed.b3",
+  "fingerprint": "67087ee02794c30ea699d515d1c2fc6ebd3358fe7b4b1778ab9f866a70edb135",
+  "release_kind": "live"
 }
