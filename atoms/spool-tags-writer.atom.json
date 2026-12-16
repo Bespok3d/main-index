@@ -1,0 +1,41 @@
+{
+  "name": "spool-tags-writer",
+  "title": "Spool Tags Writer",
+  "version": "1.0.6",
+  "description": "Lets the Snapmaker U1's RFID reader write NFC spool tags as well as read them. It is the printer side of Spool Tags, a free OrcaSlicer add-on: pick a filament there, put the spool on a head, and this plugin writes an OpenSpool tag as the reader sees it, checking every page. It can also wipe a tag back to blank. It never writes while printing, and normal spool reading carries on as before. Also stops the false \"top cover has been disconnected\" alert after a Klipper restart. Install Bespok3d's \"All the Tags\" collection (Material Tags) first: it brings the RFID Spool Reader this plugin builds on. Tags: tested with NTAG215 stickers, 25 mm (https://link.amazon/B0g6Gnuwk). Other NTAG215 or NTAG216 tags should work; NTAG213 is too small. Guide and the OrcaSlicer add-on: https://layerlab.store/pages/spool-tags",
+  "tagline": "Write NFC spool tags with the U1's own RFID reader.",
+  "category": "filament",
+  "channel": "stable",
+  "publisher": "3d341f456e89ae6b9b491754b597286cf2aa4516",
+  "printer_specific": true,
+  "published_at": "2026-12-10",
+  "updated_at": "2026-12-15",
+  "author": "LayerLab",
+  "attributions": "# Attributions - Spool Tags Writer\n\n**Plugin author:** LayerLab\n\nUses the card hooks added to the U1's fm175xx_reader by Bespok3d's u1-base-fm175xx-reader plugin (GPL-3.0). No upstream code ships in this package.\n\nquiet_cover.py works with Snapmaker's purifier module (Snapmaker/u1-klipper, GPL-3.0); no upstream code ships.\n",
+  "declares_root": false,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "rfid-spi"
+    ]
+  },
+  "provides": [],
+  "conflicts": [],
+  "min_daemon_version": "0.14.0",
+  "homepage": "https://layerlab.store/pages/spool-tags",
+  "changelog_url": "spool-tags-writer/doc/CHANGELOG.md",
+  "require": [
+    {
+      "service": "u1-base-fm175xx-reader",
+      "cardinality": "one"
+    },
+    {
+      "service": "rfid-service",
+      "cardinality": "one"
+    }
+  ],
+  "doc_url": "https://github.com/LayerLabAU/bespok3d-plugins/blob/main/spool-tags-writer/doc/README.md",
+  "download_url": "https://api.github.com/repos/LayerLabAU/bespok3d-plugins/releases/assets/889243167",
+  "fingerprint": "975d45678053fc55886892dc6a4c18aa155ca07ebb98e9a4f8ef1c92bc42347a",
+  "release_kind": "live"
+}
