@@ -1,0 +1,35 @@
+{
+  "name": "print-companion-home",
+  "title": "Print Companion Home",
+  "version": "0.1.46-pre",
+  "description": "Open Print Companion from the printer address. Stock Fluidd stays at /index.html#/.",
+  "tagline": "Use Print Companion as the U1 home page.",
+  "category": "ui",
+  "channel": "experiment",
+  "publisher": "32bdc4b3d88d172c26056647854c2d351eb1b188",
+  "printer_specific": true,
+  "published_at": "",
+  "updated_at": "",
+  "author": "IVde",
+  "attributions": "Print Companion Home by IVde.",
+  "min_app_version": "0.7.8",
+  "license_url": "https://github.com/manwhocode/print-companion/blob/main/LICENSE",
+  "declares_root": true,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "snapmaker-u1"
+    ]
+  },
+  "provides": [
+    "print-companion-home"
+  ],
+  "conflicts": [],
+  "icon": "icon.png",
+  "min_daemon_version": "0.16.0",
+  "min_jinni_version": "0.3.0",
+  "require": [],
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/v0.1.46-pre/print-companion-home-0.1.46-pre-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/v0.1.46-pre/print-companion-home-0.1.46-pre.b3",
+  "fingerprint": "e635feaab118d08c002ceef85d9346eb473d684c437a68511371a938cb8726d6"
+}

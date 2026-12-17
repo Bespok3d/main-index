@@ -1,0 +1,43 @@
+{
+  "name": "print-companion",
+  "title": "Print Companion",
+  "version": "0.1.46-pre",
+  "description": "On-printer filament inventory, print status and maintenance for Snapmaker U1. Check for 384 MiB available RAM before upload. Remove standalone before switching.",
+  "tagline": "Spools and print management for Snapmaker U1.",
+  "category": "ui",
+  "channel": "testing",
+  "publisher": "32bdc4b3d88d172c26056647854c2d351eb1b188",
+  "printer_specific": true,
+  "published_at": "",
+  "updated_at": "",
+  "author": "IVde",
+  "attributions": "Print Companion by IVde. Built on Fluidd and Snapmaker Fluidd. See doc/LICENSE and files/licenses.",
+  "min_app_version": "0.7.8",
+  "license_url": "https://github.com/manwhocode/print-companion/blob/main/LICENSE",
+  "declares_root": true,
+  "runas_classes": [
+    "klipper"
+  ],
+  "requires": {
+    "capabilities": [
+      "snapmaker-u1"
+    ]
+  },
+  "provides": [
+    "print-companion"
+  ],
+  "conflicts": [],
+  "icon": "icon.png",
+  "min_daemon_version": "0.16.0",
+  "min_jinni_version": "0.3.0",
+  "endpoints": [
+    {
+      "label": "Print Companion",
+      "path": "/print-companion/#/u1-filaments"
+    }
+  ],
+  "require": [],
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/v0.1.46-pre/print-companion-0.1.46-pre-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/v0.1.46-pre/print-companion-0.1.46-pre.b3",
+  "fingerprint": "806da5edae71e23e1d285c54acd4b4bc8718809196b07bc838fc061d76da5757"
+}
