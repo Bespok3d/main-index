@@ -1,11 +1,11 @@
 {
   "name": "print-companion",
   "title": "Print Companion",
-  "version": "0.1.46-pre",
-  "description": "On-printer filament inventory, print status and maintenance for Snapmaker U1. Check for 384 MiB available RAM before upload. Remove standalone before switching.",
-  "tagline": "Spools and print management for Snapmaker U1.",
+  "version": "0.2.0-pre.17",
+  "description": "Single accounting worker, authenticated direct API and responsive dashboard.",
+  "tagline": "Dashboard for Snapmaker U1.",
   "category": "ui",
-  "channel": "testing",
+  "channel": "experiment",
   "publisher": "32bdc4b3d88d172c26056647854c2d351eb1b188",
   "printer_specific": true,
   "published_at": "",
@@ -26,7 +26,9 @@
   "provides": [
     "print-companion"
   ],
-  "conflicts": [],
+  "conflicts": [
+    "print-companion-standalone"
+  ],
   "icon": "icon.png",
   "min_daemon_version": "0.16.0",
   "min_jinni_version": "0.3.0",
@@ -36,8 +38,21 @@
       "path": "/print-companion/#/u1-filaments"
     }
   ],
-  "require": [],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/v0.1.46-pre/print-companion-0.1.46-pre-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/v0.1.46-pre/print-companion-0.1.46-pre.b3",
-  "fingerprint": "806da5edae71e23e1d285c54acd4b4bc8718809196b07bc838fc061d76da5757"
+  "require": [
+    {
+      "service": "print-companion-inventory",
+      "cardinality": "one"
+    },
+    {
+      "service": "print-companion-usage",
+      "cardinality": "one"
+    },
+    {
+      "service": "print-companion-profiles",
+      "cardinality": "one"
+    }
+  ],
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-v0.2.0-pre.17/print-companion-0.2.0-pre.17-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-v0.2.0-pre.17/print-companion-0.2.0-pre.17.b3",
+  "fingerprint": "04cfe8ef31ecd72fa4eba4cc683d789487869e7e6c6fdbadc7be4b2c1e621d62"
 }
