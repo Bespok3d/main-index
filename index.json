@@ -604,8 +604,8 @@
     {
       "name": "print-scheduler",
       "title": "Print Scheduler",
-      "version": "0.7.1",
-      "description": "Pick a sliced file that is already on the printer, pick when it should start, and the printer starts it for you at that time.\n\nThe scheduler refuses far more often than it starts. It will not start a job on a printer that is not idle, it will not start a job whose time has already passed, and it records a reason for every job it did not start. It cannot see the bed, so the person scheduling a job is the one promising the bed will be clear.",
+      "version": "0.7.2",
+      "description": "Pick a sliced file that is already on the printer, pick when it should start, and the printer starts it for you at that time.\n\nEach job carries its own choices where the printer offers them: whether the bed is levelled first and whether a timelapse is recorded. A multi colour file is matched to the toolheads by colour and material, or you choose the toolheads yourself, and a file the machine cannot run is refused when you schedule it, not at six in the morning. On a Snapmaker U1 a scheduled print starts the way one started from the screen does: each toolhead it uses loads its filament from the side feeder first, and a file sliced for another nozzle is refused at the start. Before you save, the page says when the print should finish, from how long your own printer takes to get ready, and warns when two jobs would overlap. The page is in English and Brazilian Portuguese.\n\nThe scheduler refuses far more often than it starts. It will not start a job on a printer that is not idle, it will not start a job whose time has already passed, and it records a reason for every job it did not start. It cannot see the bed, so the person scheduling a job is the one promising the bed will be clear.",
       "tagline": "Start a print at a time you choose.",
       "category": "printing",
       "channel": "testing",
@@ -616,9 +616,30 @@
       "author": "Mauker",
       "attributions": "# Attributions - print-scheduler\n\n**Plugin author:** Mauker\n\nThis plugin ships no third-party code. Its documentation includes one third-party icon, noted below.\n\nThe idea, and the two warnings it is built to answer, come from jneilliii's OctoPrint-PrintScheduler\n(https://github.com/jneilliii/OctoPrint-PrintScheduler, AGPL-3.0). No code from it is used here: that\nplugin targets OctoPrint and this one targets Klipper through Moonraker.\n\nThe optional Mainsail sidebar snippet in `doc/README.md` carries an icon path from Material Design Icons (https://pictogrammers.com/library/mdi/, Apache-2.0), the set Mainsail itself uses. It is documentation for the user's own config file rather than anything this plugin installs.\n\nThe nginx authentication subrequest follows the pattern established by the Bespok3d plugin\n`u1-remote-screen`, whose own location file credits paxx12's Extended Firmware overlay\n`61-app-remote-screen` (GPL-3.0). The block here is written against Moonraker's documented\n`/access/user` endpoint rather than copied.\n",
       "license_url": "https://github.com/Mauker1/B3_Print_Scheduler/blob/main/LICENSE",
+      "declares_root": true,
+      "runas_classes": [
+        "root"
+      ],
       "requires": {
         "capabilities": [
           "klipper-generic"
+        ],
+        "variables": [
+          {
+            "name": "START_TOLERANCE_MINUTES",
+            "description": "How many minutes late a job may still start. It is a retry budget for a printer that is briefly unreachable, not permission to start late.",
+            "required": true
+          },
+          {
+            "name": "SETTLED_JOBS_KEPT",
+            "description": "How many finished and cancelled jobs to show in the list. Older ones are dropped from the list automatically. Nothing scheduled is ever dropped.",
+            "required": false
+          },
+          {
+            "name": "LANGUAGE",
+            "description": "Which language this plugin's page starts in for everybody who has not chosen their own.",
+            "required": false
+          }
         ]
       },
       "provides": [],
@@ -659,15 +680,17 @@
           "userEditable": true
         }
       ],
-      "changelog_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/838390001",
+      "changelog_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/915419463",
       "endpoints": [
         {
           "label": "Print scheduler",
           "path": "/print-scheduler/"
         }
       ],
-      "doc_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/838390071",
-      "download_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/838389952",
+      "doc_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/915419458",
+      "download_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/915419466",
+      "fingerprint": "95fc59c9362e0d9c764e3e60f16f9a31bf77a53a746f21ab659b8212dc72a6cc",
+      "release_kind": "live",
       "deps": []
     },
     {
