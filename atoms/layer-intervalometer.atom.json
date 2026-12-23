@@ -1,8 +1,8 @@
 {
   "name": "layer-intervalometer",
   "title": "Layer Intervalometer",
-  "version": "0.8.1",
-  "description": "An intervalometer whose interval is one layer, or a few seconds: the printer presses your own camera's shutter during the print, so the timelapse comes from a real camera rather than the built-in one.\n\nSwitch Take pictures on in the plugin's settings, plug the box into the printer, and every print gets a picture at each new layer, every few layers, or every few seconds, as you choose, or as many as a video of the length you choose needs, the empty bed at layer 0 included, and one more when the print is over, however it ended. It starts switched off. A free-running timer, started and stopped from the page, takes a picture every so often whether a print is running or not, for timelapses of anything at the bench. A minimum gap keeps two pictures from coming too close for your camera. The box fires the camera the way it can be fired: a shutter cable, infrared, a small servo pressing the button, or a phone over Bluetooth. A USB webcam on the printer, a camera on your network with a snapshot address, a UniFi Protect camera, or any camera Home Assistant shows can take the pictures too, with no box: they are kept on the printer, a folder per print, to view, download, or hand straight to the free video maker with Make the video. The page shows what the box is, how the print is going, and for each recent print the shots asked for, sent and missed, with the reason, kept across restarts. With the companion package layer-intervalometer-park and one line in the slicer, it can also move the head out of the way for each picture, and on a Snapmaker U1 for every frame of the printer's own timelapse too. With the companion package layer-intervalometer-usb, a camera plugged into the printer by its own USB cable takes the pictures, with no box. It reads the print's progress and sends no G-code, except, when parked pictures are on, the values of its own park macro; it changes nothing else on the printer.",
+  "version": "0.9.1",
+  "description": "An intervalometer whose interval is one layer, or a few seconds: the printer presses your own camera's shutter during the print, so the timelapse comes from a real camera rather than the built-in one.\n\nSwitch Take pictures on in the plugin's settings, plug the box into the printer, and every print gets a picture at each new layer, every few layers, or every few seconds, as you choose, or as many as a video of the length you choose needs, the empty bed at layer 0 included, and one more when the print is over, however it ended. It starts switched off. A free-running timer, started and stopped from the page, takes a picture every so often whether a print is running or not, for timelapses of anything at the bench. A minimum gap keeps two pictures from coming too close for your camera. The box fires the camera the way it can be fired: a shutter cable, infrared, a small servo pressing the button, or a phone over Bluetooth. A USB webcam on the printer, a camera on your network with a snapshot address, a UniFi Protect camera, or any camera Home Assistant shows can take the pictures too, with no box: they are kept on the printer, a folder per print, to view, download, or hand straight to the free video maker with Make the video. The page shows what the box is, how the print is going, and for each recent print the shots asked for, sent and missed, with the reason, kept across restarts. With the companion package layer-intervalometer-park and one line in the slicer, it can also move the head out of the way for each picture, and on a Snapmaker U1 for every frame of the printer's own timelapse too; after the picture the head goes straight on to where the next layer starts, so it does not cross the print on its way to a prime tower (some filament profiles need one slicer setting changed for this, as the guide says), or back to the print first, as you choose. With the companion package layer-intervalometer-usb, a camera plugged into the printer by its own USB cable takes the pictures, with no box. It reads the print's progress and sends no G-code, except, when parked pictures are on, the values of its own park macro; it changes nothing else on the printer.",
   "tagline": "One photo per layer, on your own camera.",
   "category": "camera",
   "channel": "testing",
@@ -26,7 +26,7 @@
   "conflicts": [],
   "min_daemon_version": "0.14.0",
   "config": [],
-  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/902741989",
+  "changelog_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/930372022",
   "endpoints": [
     {
       "label": "Layer intervalometer",
@@ -34,8 +34,8 @@
     }
   ],
   "require": [],
-  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/902741991",
-  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/902742013",
-  "fingerprint": "b427f4e9db3f6fe21a2678676969a7d44c44e400627c61b72c3d5a1c0dc4cc51",
+  "doc_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/930372019",
+  "download_url": "https://api.github.com/repos/Mauker1/Layer_Intervalometer/releases/assets/930372017",
+  "fingerprint": "56ebf1b124ce9248a1c430ec86506fea8e8cae2cf5ab2a14939288851f521c84",
   "release_kind": "live"
 }
