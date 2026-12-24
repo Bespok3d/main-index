@@ -1,0 +1,42 @@
+{
+  "name": "print-companion-maintenance",
+  "title": "Companion Maintenance",
+  "version": "0.2.0-pre.21",
+  "description": "Track service history, intervals and reminders.",
+  "tagline": "Maintenance for Snapmaker U1.",
+  "category": "ui",
+  "channel": "experiment",
+  "publisher": "32bdc4b3d88d172c26056647854c2d351eb1b188",
+  "printer_specific": true,
+  "published_at": "",
+  "updated_at": "",
+  "author": "IVde",
+  "attributions": "Print Companion by IVde. Built on Fluidd and Snapmaker Fluidd. See doc/LICENSE and files/licenses.",
+  "min_app_version": "0.7.8",
+  "license_url": "https://github.com/manwhocode/print-companion/blob/main/LICENSE",
+  "declares_root": false,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "snapmaker-u1"
+    ]
+  },
+  "provides": [
+    "print-companion-maintenance"
+  ],
+  "conflicts": [
+    "print-companion-standalone"
+  ],
+  "icon": "icon.png",
+  "min_daemon_version": "0.16.0",
+  "min_jinni_version": "0.3.0",
+  "require": [
+    {
+      "service": "print-companion",
+      "cardinality": "one"
+    }
+  ],
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-maintenance-v0.2.0-pre.21/print-companion-maintenance-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-maintenance-v0.2.0-pre.21/print-companion-maintenance-0.2.0-pre.21.b3",
+  "fingerprint": "85168de0003ef19b9bc59da620f55ffb16ad7a2510dc5fb3b3f4a487539fab68"
+}
