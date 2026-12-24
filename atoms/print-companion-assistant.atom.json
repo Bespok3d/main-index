@@ -1,7 +1,7 @@
 {
   "name": "print-companion-assistant",
   "title": "Companion Assistant",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Ask GPT and review explicitly confirmed actions.",
   "tagline": "Assistant for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-assistant-v0.2.0-pre.17/print-companion-assistant-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-assistant-v0.2.0-pre.17/print-companion-assistant-0.2.0-pre.17.b3",
-  "fingerprint": "dddb0c913916341a35af0ab803dca6b8527db2544a480b8b9153d149dc307976"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-assistant-v0.2.0-pre.21/print-companion-assistant-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-assistant-v0.2.0-pre.21/print-companion-assistant-0.2.0-pre.21.b3",
+  "fingerprint": "84824bf9516f7d6e44cbf2c755b86a97fb0cb925c4f3723a0f522ae30cb85f25"
 }

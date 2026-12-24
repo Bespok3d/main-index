@@ -1,7 +1,7 @@
 {
   "name": "print-companion-feeders",
   "title": "Companion Feeder settings",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Read feeder and motion settings until dynamic configuration is available.",
   "tagline": "Feeder settings for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-feeders-v0.2.0-pre.17/print-companion-feeders-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-feeders-v0.2.0-pre.17/print-companion-feeders-0.2.0-pre.17.b3",
-  "fingerprint": "c464cfbfe35968519f5f0aa39737d62a5ae8c7ba3f6033cb4202c146934be7cc"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-feeders-v0.2.0-pre.21/print-companion-feeders-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-feeders-v0.2.0-pre.21/print-companion-feeders-0.2.0-pre.21.b3",
+  "fingerprint": "62a9b9e82cb35a514db16a811ea96cf15fd5a40af6918d02bf0751c3dcdf5881"
 }

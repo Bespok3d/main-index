@@ -1,7 +1,7 @@
 {
   "name": "print-companion-telegram",
   "title": "Companion Telegram",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Manage printer and live camera from the linked Telegram chat.",
   "tagline": "Telegram for Snapmaker U1.",
   "category": "ui",
@@ -40,7 +40,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-telegram-v0.2.0-pre.17/print-companion-telegram-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-telegram-v0.2.0-pre.17/print-companion-telegram-0.2.0-pre.17.b3",
-  "fingerprint": "57523dd77d0de3f3778628c0c38c2a8d5156a2a5f985b1a5766ec85b9ce4949d"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-telegram-v0.2.0-pre.21/print-companion-telegram-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-telegram-v0.2.0-pre.21/print-companion-telegram-0.2.0-pre.21.b3",
+  "fingerprint": "6f1e395dd5ed846e739c7e36244f10b506259387aef78af37dd368649652157c"
 }

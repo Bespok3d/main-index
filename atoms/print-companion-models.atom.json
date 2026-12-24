@@ -1,7 +1,7 @@
 {
   "name": "print-companion-models",
   "title": "Companion Calibration models",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Serve checked calibration files and optional tower packs.",
   "tagline": "Calibration models for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-models-v0.2.0-pre.17/print-companion-models-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-models-v0.2.0-pre.17/print-companion-models-0.2.0-pre.17.b3",
-  "fingerprint": "c38fc0b420cf50b35156bc297c2e113ac5cb5dcd89f2c502e29235afc247b50d"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-models-v0.2.0-pre.21/print-companion-models-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-models-v0.2.0-pre.21/print-companion-models-0.2.0-pre.21.b3",
+  "fingerprint": "cdd4118ce64c844b99a68c3e2cf65997aeef1f726e6605400087951db1bb61a5"
 }

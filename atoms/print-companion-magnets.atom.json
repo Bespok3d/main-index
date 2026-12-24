@@ -1,7 +1,7 @@
 {
   "name": "print-companion-magnets",
   "title": "Companion Magnet pauses",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Prepare layer pauses and guarded parking. Requires new U1 events for motion.",
   "tagline": "Magnet pauses for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-magnets-v0.2.0-pre.17/print-companion-magnets-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-magnets-v0.2.0-pre.17/print-companion-magnets-0.2.0-pre.17.b3",
-  "fingerprint": "2db0cb9686a2ffaf0fc3f967e701b1feeb6ecf4871e84133982bf0bdd80f6dc7"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-magnets-v0.2.0-pre.21/print-companion-magnets-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-magnets-v0.2.0-pre.21/print-companion-magnets-0.2.0-pre.21.b3",
+  "fingerprint": "da7ec3e5bd78a96e9722631794751158f2e4caf0de83a42ea20b58b12f5894c9"
 }

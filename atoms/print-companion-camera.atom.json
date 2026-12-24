@@ -1,7 +1,7 @@
 {
   "name": "print-companion-camera",
   "title": "Companion Camera",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Local camera sessions, light and asynchronous completion photos.",
   "tagline": "Camera for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-camera-v0.2.0-pre.17/print-companion-camera-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-camera-v0.2.0-pre.17/print-companion-camera-0.2.0-pre.17.b3",
-  "fingerprint": "ee2b7fa09735b88a709821fe7f07583f1125c5bd0a73d3509fdd4176bc7f0701"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-camera-v0.2.0-pre.21/print-companion-camera-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-camera-v0.2.0-pre.21/print-companion-camera-0.2.0-pre.21.b3",
+  "fingerprint": "1309a0058b98ab0b5a45cf0bbf27ecdf200dc6a8381e640b4ebb70ee0ae214ea"
 }

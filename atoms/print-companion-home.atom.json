@@ -1,7 +1,7 @@
 {
   "name": "print-companion-home",
   "title": "Companion Home",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Open Companion from the root web page, with a fallback to Fluidd.",
   "tagline": "Home for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-home-v0.2.0-pre.17/print-companion-home-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-home-v0.2.0-pre.17/print-companion-home-0.2.0-pre.17.b3",
-  "fingerprint": "61253f977e1373ecd7fcb53081488c76452c07d0723eff623301743bbc5a289d"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-home-v0.2.0-pre.21/print-companion-home-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-home-v0.2.0-pre.21/print-companion-home-0.2.0-pre.21.b3",
+  "fingerprint": "fde06c30f1422d9559ae3df1a5d5fb8cfdfed9c1ca61741c54105fe78f3fcd86"
 }

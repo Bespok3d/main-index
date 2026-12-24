@@ -1,7 +1,7 @@
 {
   "name": "print-companion-drying",
   "title": "Companion Drying",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Drying profiles. Heating requires U1 start guards and sensor events.",
   "tagline": "Drying for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-drying-v0.2.0-pre.17/print-companion-drying-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-drying-v0.2.0-pre.17/print-companion-drying-0.2.0-pre.17.b3",
-  "fingerprint": "6fee64bc1160b4466bc2106e8b3f971d775a6dba0d94fc233a9ef1027056fd5a"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-drying-v0.2.0-pre.21/print-companion-drying-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-drying-v0.2.0-pre.21/print-companion-drying-0.2.0-pre.21.b3",
+  "fingerprint": "30022c3320948a627762c7cc939f9ca126a4043f556e1d21cec2b00dfd54b0b7"
 }

@@ -1,7 +1,7 @@
 {
   "name": "print-companion-speedtest",
   "title": "Companion Speed test",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Measure U1 connectivity with synthetic traffic to Cloudflare.",
   "tagline": "Speed test for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-speedtest-v0.2.0-pre.17/print-companion-speedtest-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-speedtest-v0.2.0-pre.17/print-companion-speedtest-0.2.0-pre.17.b3",
-  "fingerprint": "3de47f9c24eac134736b16916b209b31e263971f90280f46f4f99a7459e5f335"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-speedtest-v0.2.0-pre.21/print-companion-speedtest-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-speedtest-v0.2.0-pre.21/print-companion-speedtest-0.2.0-pre.21.b3",
+  "fingerprint": "55f4de5a887995f9f05931a3b8b65f2fad066d6df59dd2a32f88c531c6dd4af8"
 }

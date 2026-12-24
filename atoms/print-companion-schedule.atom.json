@@ -1,7 +1,7 @@
 {
   "name": "print-companion-schedule",
   "title": "Companion Scheduling",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Schedule delayed prints and timed pauses.",
   "tagline": "Scheduling for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-schedule-v0.2.0-pre.17/print-companion-schedule-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-schedule-v0.2.0-pre.17/print-companion-schedule-0.2.0-pre.17.b3",
-  "fingerprint": "671e14f5fdfff316e298236582bcd5fe8043a84f0b7ac4767913e60f59e3ee9c"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-schedule-v0.2.0-pre.21/print-companion-schedule-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-schedule-v0.2.0-pre.21/print-companion-schedule-0.2.0-pre.21.b3",
+  "fingerprint": "70c44c2c2b9cacf9cdb1cc7293302472f9ce788a90f74572cc1ca60169f75413"
 }

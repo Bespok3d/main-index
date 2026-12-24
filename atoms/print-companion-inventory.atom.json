@@ -1,7 +1,7 @@
 {
   "name": "print-companion-inventory",
   "title": "Companion Inventory",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Spool database, colours, remaining weight, backup and restore.",
   "tagline": "Inventory for Snapmaker U1.",
   "category": "ui",
@@ -31,7 +31,7 @@
   "min_daemon_version": "0.16.0",
   "min_jinni_version": "0.3.0",
   "require": [],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-inventory-v0.2.0-pre.17/print-companion-inventory-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-inventory-v0.2.0-pre.17/print-companion-inventory-0.2.0-pre.17.b3",
-  "fingerprint": "0c7a31b69291e5f4275dd0fdc0352798349df1545b526ffdc4c4b90e50c102f4"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-inventory-v0.2.0-pre.21/print-companion-inventory-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-inventory-v0.2.0-pre.21/print-companion-inventory-0.2.0-pre.21.b3",
+  "fingerprint": "89da158de950d3a75596dd62fbdf65b8e096d4b3ac91113233c3c568dff6cbc2"
 }

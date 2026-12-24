@@ -1,7 +1,7 @@
 {
   "name": "print-companion-usage",
   "title": "Companion Usage",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Account for plastic, cost and filament errors once per job.",
   "tagline": "Usage for Snapmaker U1.",
   "category": "ui",
@@ -31,7 +31,7 @@
   "min_daemon_version": "0.16.0",
   "min_jinni_version": "0.3.0",
   "require": [],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-usage-v0.2.0-pre.17/print-companion-usage-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-usage-v0.2.0-pre.17/print-companion-usage-0.2.0-pre.17.b3",
-  "fingerprint": "b3eaf7b52edc2aec540c9f05b46db956cda427b31880cffd3a0525ff92fb3a32"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-usage-v0.2.0-pre.21/print-companion-usage-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-usage-v0.2.0-pre.21/print-companion-usage-0.2.0-pre.21.b3",
+  "fingerprint": "95ab51fd7c5d223913d8bb35a0f30ebe0fc2442cd287d2c0f2a8c8b57c08a851"
 }

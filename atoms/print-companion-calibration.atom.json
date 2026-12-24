@@ -1,7 +1,7 @@
 {
   "name": "print-companion-calibration",
   "title": "Companion Calibration",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Manage native calibration jobs and their results.",
   "tagline": "Calibration for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-calibration-v0.2.0-pre.17/print-companion-calibration-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-calibration-v0.2.0-pre.17/print-companion-calibration-0.2.0-pre.17.b3",
-  "fingerprint": "72b9529cc0f96fcae34ba75fae492734dffa1d178bd38ed46b02159784a31d74"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-calibration-v0.2.0-pre.21/print-companion-calibration-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-calibration-v0.2.0-pre.21/print-companion-calibration-0.2.0-pre.21.b3",
+  "fingerprint": "27f2a58c4af8d8b4b65b4e44ed7ad92f6f8430a517d335086963196ee18285ae"
 }

@@ -1,7 +1,7 @@
 {
   "name": "print-companion-runtime",
   "title": "Companion Node.js runtime",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Shared JavaScript executable for Alexa announcements and Telegram live video.",
   "tagline": "Node.js runtime for Snapmaker U1.",
   "category": "ui",
@@ -31,7 +31,7 @@
   "min_daemon_version": "0.16.0",
   "min_jinni_version": "0.3.0",
   "require": [],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-runtime-v0.2.0-pre.17/print-companion-runtime-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-runtime-v0.2.0-pre.17/print-companion-runtime-0.2.0-pre.17.b3",
-  "fingerprint": "adc67452e487d2c41a312d7cd1ff67a574e0c824755f335c58afa184f7bc480e"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-runtime-v0.2.0-pre.21/print-companion-runtime-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-runtime-v0.2.0-pre.21/print-companion-runtime-0.2.0-pre.21.b3",
+  "fingerprint": "256067707aa003cc0eca9df6a09342a70b4f324cc70341edf913e751ecc2ba53"
 }

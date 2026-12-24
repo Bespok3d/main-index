@@ -1,7 +1,7 @@
 {
   "name": "print-companion",
   "title": "Print Companion",
-  "version": "0.2.0-pre.17",
+  "version": "0.2.0-pre.21",
   "description": "Single accounting worker, authenticated direct API and responsive dashboard.",
   "tagline": "Dashboard for Snapmaker U1.",
   "category": "ui",
@@ -52,7 +52,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-v0.2.0-pre.17/print-companion-0.2.0-pre.17-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-v0.2.0-pre.17/print-companion-0.2.0-pre.17.b3",
-  "fingerprint": "04cfe8ef31ecd72fa4eba4cc683d789487869e7e6c6fdbadc7be4b2c1e621d62"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-v0.2.0-pre.21/print-companion-0.2.0-pre.21-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-v0.2.0-pre.21/print-companion-0.2.0-pre.21.b3",
+  "fingerprint": "3e8c14b6c4dc453e3ffa34c6206be6b8ed1c4e0eb59058e2f7b3bd7c516bceeb"
 }
