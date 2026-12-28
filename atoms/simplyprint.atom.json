@@ -1,0 +1,47 @@
+{
+  "name": "simplyprint",
+  "title": "SimplyPrint Bridge",
+  "version": "0.2.15",
+  "description": "Connects your U1 to SimplyPrint, the cloud print farm manager: watch and control prints from anywhere, queue jobs, and keep the U1 alongside your other printers. The connector already ships inside the U1's stock Moonraker, switched off; this plugin switches it on. After install a setup code appears as a notice in Fluidd or Mainsail: type it in at simplyprint.io to link the printer. Optional spool auto-assign: paste your SimplyPrint company ID and API key (Pro plan or higher) into simplyprint_spools.conf in Fluidd's Configuration tab and any spool whose NFC tag is saved in SimplyPrint is assigned to the right head as soon as that head reads the tag. Needs one of the Bespok3d RFID tag plugins. Uninstall to switch it all off again. Unofficial: made by LayerLab, not by SimplyPrint, and not supported by them.",
+  "tagline": "Put your U1 in SimplyPrint, spools assigned from their tags.",
+  "category": "system",
+  "channel": "stable",
+  "publisher": "3d341f456e89ae6b9b491754b597286cf2aa4516",
+  "printer_specific": false,
+  "published_at": "2026-12-08",
+  "updated_at": "2026-12-09",
+  "author": "LayerLab",
+  "attributions": "# Attributions - simplyprint\n\n**Plugin author:** LayerLab\n\nSwitches on SimplyPrint in the U1's Moonraker.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Moonraker `simplyprint` component (in Snapmaker's u1-moonraker) | Eric Callahan (Arksine) and contributors, Snapmaker | GPL-3.0 | yes | no |\n\nThis package ships one config file and one small Moonraker component of its own (`simplyprint_spools.py`, spool auto-assign, GPL-3.0). The connector it enables is the one already on the printer.\n",
+  "declares_root": false,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ],
+    "variables": [
+      {
+        "name": "SIMPLYPRINT_COMPANY_ID",
+        "description": "For spool auto-assign: your SimplyPrint company ID (shown on SimplyPrint's API settings page). Optional: leave as none and paste it later into simplyprint_spools.conf in Fluidd's Configuration tab instead.",
+        "required": false,
+        "default": "none"
+      },
+      {
+        "name": "SIMPLYPRINT_API_KEY",
+        "description": "For spool auto-assign: a SimplyPrint API key (Account settings > API, Pro plan or higher). Saved in this printer's Moonraker config. Optional: leave as none and paste it later into simplyprint_spools.conf in Fluidd's Configuration tab instead.",
+        "required": false,
+        "default": "none"
+      }
+    ]
+  },
+  "provides": [
+    "simplyprint"
+  ],
+  "conflicts": [],
+  "min_daemon_version": "0.10.1",
+  "changelog_url": "simplyprint/doc/CHANGELOG.md",
+  "require": [],
+  "doc_url": "https://github.com/LayerLabAU/bespok3d-plugins/blob/main/simplyprint/doc/README.md",
+  "download_url": "https://api.github.com/repos/LayerLabAU/bespok3d-plugins/releases/assets/889243164",
+  "fingerprint": "1bdaf83f3d4fd45ae3f21dd555eb98d14b6b92fed147b48f7b7139b374f43c24",
+  "release_kind": "live"
+}
