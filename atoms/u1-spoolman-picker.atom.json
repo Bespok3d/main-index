@@ -1,0 +1,54 @@
+{
+  "name": "u1-spoolman-picker",
+  "title": "Spoolman Picker",
+  "version": "0.2.0-pre",
+  "description": "Add a Spoolman tab to Filament Details. See colours, remaining grams and tool assignments, then choose a roll for an untagged tool. Requires Spoolman Bridge and the supported U1 firmware build. Uses a reversible GUI mount.",
+  "tagline": "Assign Spoolman rolls from the stock Snapmaker U1 touchscreen.",
+  "category": "filament",
+  "channel": "experiment",
+  "publisher": "3c08b9be917c6fb8decb2bca9d81010ed4efb824",
+  "printer_specific": true,
+  "published_at": "2026-12-28",
+  "updated_at": "2026-12-28",
+  "author": "AgentKosticka",
+  "declares_root": true,
+  "runas_classes": [],
+  "requires": {
+    "capabilities": [
+      "snapmaker-u1"
+    ]
+  },
+  "provides": [
+    "u1-spoolman-picker"
+  ],
+  "conflicts": [],
+  "min_daemon_version": "0.12.24",
+  "min_jinni_version": "0.2.0",
+  "homepage": "https://github.com/AgentKosticka/u1-spoolman-picker",
+  "config": [
+    {
+      "key": "PICKER_MODE",
+      "label": "Spoolman tab",
+      "type": "select",
+      "options": [
+        "enabled",
+        "disabled"
+      ],
+      "default": "enabled",
+      "hint": "Requires stock UI and Spoolman Bridge. Change only when idle.",
+      "required": true,
+      "userEditable": true,
+      "scope": "printer"
+    }
+  ],
+  "require": [
+    {
+      "service": "spoolman-service",
+      "cardinality": "one"
+    }
+  ],
+  "doc_url": "https://github.com/AgentKosticka/u1-spoolman-picker/blob/main/package/doc/README.md",
+  "download_url": "https://github.com/AgentKosticka/u1-spoolman-picker/releases/download/plugin-u1-spoolman-picker-v0.2.0-pre/u1-spoolman-picker-0.2.0-pre.b3",
+  "fingerprint": "c8b07b7834c8a3dbd9d94fd9b128492235de8a34356a66228e73b43b9d3740aa",
+  "release_kind": "prerelease"
+}
