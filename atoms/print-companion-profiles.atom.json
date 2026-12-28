@@ -1,7 +1,7 @@
 {
   "name": "print-companion-profiles",
   "title": "Companion Print profiles",
-  "version": "0.2.0-pre.21",
+  "version": "0.2.0-pre.22",
   "description": "Spool limits, temperature and K profiles. Selective boost awaits motion events.",
   "tagline": "Print profiles for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-profiles-v0.2.0-pre.21/print-companion-profiles-0.2.0-pre.21-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-profiles-v0.2.0-pre.21/print-companion-profiles-0.2.0-pre.21.b3",
-  "fingerprint": "f37642feeca48eafc54932e434c9ee2777140c05db028ca6e8cc2f29db9b781a"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-profiles-v0.2.0-pre.22/print-companion-profiles-0.2.0-pre.22-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-profiles-v0.2.0-pre.22/print-companion-profiles-0.2.0-pre.22.b3",
+  "fingerprint": "d10d6ca7d1d97168fb9ea2c7ed5022ee980ca2b95d25778bb012284e8529e711"
 }

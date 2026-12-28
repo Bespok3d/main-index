@@ -1,7 +1,7 @@
 {
   "name": "print-companion-night",
   "title": "Companion Night mode",
-  "version": "0.2.0-pre.21",
+  "version": "0.2.0-pre.22",
   "description": "Control supported fans while respecting thermal interlocks.",
   "tagline": "Night mode for Snapmaker U1.",
   "category": "ui",
@@ -36,7 +36,7 @@
       "cardinality": "one"
     }
   ],
-  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-night-v0.2.0-pre.21/print-companion-night-0.2.0-pre.21-README.md",
-  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-night-v0.2.0-pre.21/print-companion-night-0.2.0-pre.21.b3",
-  "fingerprint": "ed711600df499582fa0451bef338de7faa0a33705cdc61cdd3d974c50f9acfab"
+  "doc_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-night-v0.2.0-pre.22/print-companion-night-0.2.0-pre.22-README.md",
+  "download_url": "https://github.com/manwhocode/print-companion/releases/download/plugin-print-companion-night-v0.2.0-pre.22/print-companion-night-0.2.0-pre.22.b3",
+  "fingerprint": "07d231a5b3431c618f36d76f9e5c7ea2953c274cd6c39dfdd8260ca07fafd977"
 }
