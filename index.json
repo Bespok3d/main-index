@@ -696,7 +696,7 @@
     {
       "name": "pushraker",
       "title": "pushraker",
-      "version": "0.4.8",
+      "version": "0.4.9",
       "description": "Push and email notifications for your print jobs: started, first layer, progress, paused, upcoming pause, complete, cancelled, errors, filament and calibrations, with a camera picture or the model preview. Sent through ntfy, Pushover, Gotify, Telegram, Discord, a webhook or email.\n\nEvery notification's title and text are editable templates, and you can write your own notifications that fire when a condition you set is true, or from G-code. Set it up on its own settings page (Notifications, under the printer's links).\n\nThe print-end and cancel pictures are taken before the printer parks: pushraker's macros run at the start of PRINT_END and CANCEL_PRINT, without changing the printer's own macros.",
       "tagline": "Notifications for your print jobs, with pictures, fully customizable.",
       "category": "printing",
@@ -729,17 +729,17 @@
           "description": "Run at the start of CANCEL_PRINT: lifts the toolhead and reports the cancel, so the snapshot shows the part."
         }
       ],
-      "sw_version": "pushraker 0.4.8",
-      "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-CHANGELOG.md",
+      "sw_version": "pushraker 0.4.9",
+      "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.9/pushraker-bespok3d-0.4.9-CHANGELOG.md",
       "endpoints": [
         {
           "label": "Notifications",
           "path": "/server/pushraker/page"
         }
       ],
-      "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-README.md",
-      "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.8/pushraker-bespok3d-0.4.8-signed.b3",
-      "fingerprint": "7348be0db28ffd578debca938bbcb30da394683f6c1a22fd2abb491f9d4855cc",
+      "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.9/pushraker-bespok3d-0.4.9-README.md",
+      "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.9/pushraker-bespok3d-0.4.9-signed.b3",
+      "fingerprint": "a3096abb7d71da2f39999590804d100bf84624dd121eb8b91c97f8df695529e5",
       "deps": []
     },
     {
@@ -1090,7 +1090,7 @@
     {
       "name": "u1-audio",
       "title": "U1 Audio",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "description": "Print chimes, internet radio, podcasts, equalizer and optional Spotify and YouTube Music players with USB and Bluetooth output.",
       "tagline": "Print chimes, radio, music and podcasts on your U1.",
       "category": "system",
@@ -1111,9 +1111,9 @@
       },
       "provides": [],
       "conflicts": [],
-      "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v1.0.0/README.md",
-      "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v1.0.0/u1-audio-1.0.0-signed.b3",
-      "fingerprint": "67087ee02794c30ea699d515d1c2fc6ebd3358fe7b4b1778ab9f866a70edb135",
+      "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v2.0.0/audio/README.md",
+      "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v2.0.0/u1-audio-2.0.0-signed.b3",
+      "fingerprint": "716ef0101ecf059e333a9bdd300f73b7e29c2daf17f2336a288a9b48635fe179",
       "release_kind": "live",
       "deps": []
     },
