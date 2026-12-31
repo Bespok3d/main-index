@@ -604,8 +604,8 @@
     {
       "name": "print-scheduler",
       "title": "Print Scheduler",
-      "version": "0.7.2",
-      "description": "Pick a sliced file that is already on the printer, pick when it should start, and the printer starts it for you at that time.\n\nEach job carries its own choices where the printer offers them: whether the bed is levelled first and whether a timelapse is recorded. A multi colour file is matched to the toolheads by colour and material, or you choose the toolheads yourself, and a file the machine cannot run is refused when you schedule it, not at six in the morning. On a Snapmaker U1 a scheduled print starts the way one started from the screen does: each toolhead it uses loads its filament from the side feeder first, and a file sliced for another nozzle is refused at the start. Before you save, the page says when the print should finish, from how long your own printer takes to get ready, and warns when two jobs would overlap. The page is in English and Brazilian Portuguese.\n\nThe scheduler refuses far more often than it starts. It will not start a job on a printer that is not idle, it will not start a job whose time has already passed, and it records a reason for every job it did not start. It cannot see the bed, so the person scheduling a job is the one promising the bed will be clear.",
+      "version": "0.8.0",
+      "description": "Pick a sliced file that is already on the printer, pick when it should start, and the printer starts it for you at that time.\n\nEach job carries its own choices where the printer offers them: whether the bed is levelled first and whether a timelapse is recorded. A multi colour file is matched to the toolheads by colour and material, or you choose the toolheads yourself, and a file the machine cannot run is refused when you schedule it, not at six in the morning. On a Snapmaker U1 a scheduled print starts the way one started from the screen does: each toolhead it uses loads its filament from the side feeder first, and a file sliced for another nozzle is refused at the start. The nozzle a file needs is shown on every job, and you are warned while scheduling when another one is fitted. Before you save, the page says when the print should finish, from how long your own printer takes to get ready, and warns when two jobs would overlap. The page is in English and Brazilian Portuguese. The schedule can also be read and changed through Moonraker, so interfaces such as Fluidd and Mainsail can add a scheduler of their own. Installing restarts Moonraker, so do it between prints.\n\nThe scheduler refuses far more often than it starts. It will not start a job on a printer that is not idle, it will not start a job whose time has already passed, and it records a reason for every job it did not start. It cannot see the bed, so the person scheduling a job is the one promising the bed will be clear.",
       "tagline": "Start a print at a time you choose.",
       "category": "printing",
       "channel": "testing",
@@ -680,23 +680,23 @@
           "userEditable": true
         }
       ],
-      "changelog_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/915419463",
+      "changelog_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/978458235",
       "endpoints": [
         {
           "label": "Print scheduler",
           "path": "/print-scheduler/"
         }
       ],
-      "doc_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/915419458",
-      "download_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/915419466",
-      "fingerprint": "95fc59c9362e0d9c764e3e60f16f9a31bf77a53a746f21ab659b8212dc72a6cc",
+      "doc_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/978458238",
+      "download_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/978458249",
+      "fingerprint": "ce6a023d9d64874b945af66f0404d532cb6cdea6d0422ed698b0a670240af943",
       "release_kind": "live",
       "deps": []
     },
     {
       "name": "pushraker",
       "title": "pushraker",
-      "version": "0.4.9",
+      "version": "0.4.10",
       "description": "Push and email notifications for your print jobs: started, first layer, progress, paused, upcoming pause, complete, cancelled, errors, filament and calibrations, with a camera picture or the model preview. Sent through ntfy, Pushover, Gotify, Telegram, Discord, a webhook or email.\n\nEvery notification's title and text are editable templates, and you can write your own notifications that fire when a condition you set is true, or from G-code. Set it up on its own settings page (Notifications, under the printer's links).\n\nThe print-end and cancel pictures are taken before the printer parks: pushraker's macros run at the start of PRINT_END and CANCEL_PRINT, without changing the printer's own macros.",
       "tagline": "Notifications for your print jobs, with pictures, fully customizable.",
       "category": "printing",
@@ -729,17 +729,17 @@
           "description": "Run at the start of CANCEL_PRINT: lifts the toolhead and reports the cancel, so the snapshot shows the part."
         }
       ],
-      "sw_version": "pushraker 0.4.9",
-      "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.9/pushraker-bespok3d-0.4.9-CHANGELOG.md",
+      "sw_version": "pushraker 0.4.10",
+      "changelog_url": "https://github.com/noon92/pushraker/releases/download/v0.4.10/pushraker-bespok3d-0.4.10-CHANGELOG.md",
       "endpoints": [
         {
           "label": "Notifications",
           "path": "/server/pushraker/page"
         }
       ],
-      "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.9/pushraker-bespok3d-0.4.9-README.md",
-      "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.9/pushraker-bespok3d-0.4.9-signed.b3",
-      "fingerprint": "a3096abb7d71da2f39999590804d100bf84624dd121eb8b91c97f8df695529e5",
+      "doc_url": "https://github.com/noon92/pushraker/releases/download/v0.4.10/pushraker-bespok3d-0.4.10-README.md",
+      "download_url": "https://github.com/noon92/pushraker/releases/download/v0.4.10/pushraker-bespok3d-0.4.10-signed.b3",
+      "fingerprint": "e601b97c880501dedad3562f158e2053e512d9a4d64f89004e9740722c39716c",
       "deps": []
     },
     {
