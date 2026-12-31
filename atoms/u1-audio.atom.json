@@ -1,7 +1,7 @@
 {
   "name": "u1-audio",
   "title": "U1 Audio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Print chimes, internet radio, podcasts, equalizer and optional Spotify and YouTube Music players with USB and Bluetooth output.",
   "tagline": "Print chimes, radio, music and podcasts on your U1.",
   "category": "system",
@@ -23,8 +23,8 @@
   "provides": [],
   "conflicts": [],
   "require": [],
-  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v1.0.0/README.md",
-  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v1.0.0/u1-audio-1.0.0-signed.b3",
-  "fingerprint": "67087ee02794c30ea699d515d1c2fc6ebd3358fe7b4b1778ab9f866a70edb135",
+  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v2.0.0/audio/README.md",
+  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v2.0.0/u1-audio-2.0.0-signed.b3",
+  "fingerprint": "716ef0101ecf059e333a9bdd300f73b7e29c2daf17f2336a288a9b48635fe179",
   "release_kind": "live"
 }
